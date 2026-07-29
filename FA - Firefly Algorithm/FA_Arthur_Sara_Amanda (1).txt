@@ -1,0 +1,324 @@
+Transcrição de: FA_Arthur_Sara_Amanda (1).mp4
+============================================================
+
+--- Texto completo ---
+
+Olá, pessoal! Tudo bem? O nosso grupo é formado por mim, Arthur, pela Amanda e pela Sarah. E hoje vamos apresentar uma técnica de otimização muito interessante, que foge um pouco dos métodos mais tradicionais que costumamos ver e estudar. É o algoritmo do Vagaloom, ou Firefly Algorithm. Eu vou abrir a nossa apresentação na introdução, focando na teoria por trás dele. Ou seja, de onde veio essa ideia, qual a lógica biológica por trás dela e como a gente traduz a natureza para a computação. Vamos lá? Antes de falar do Vagaloom em si, a gente precisa dar um passo para trás e olhar para a inteligência de enxame. Na natureza, se você pega uma única formiga ou um único peixe, eles têm cérebros minúsculos e comportamentos muito simples. Mas quando você os coloca em grupo, algo mágico acontece. Eles conseguem resolver problemas complexos, de sobrevivência, como me encontrar ao caminho mais curto até a comida ou fugir de predadores de forma sincronizada. Na ciência da computação, nós percebemos que poderíamos copiar esse modelo matemático e a ideia aqui é criar vários agentes virtuais simples, que trabalhando juntos conseguem resolver os chamados problemas NP difíceis. Um exemplo clássico é o problema do caixeiro viajante, onde achar a melhor rota na força bruta demoraria anos para o computador. Mas a inteligência de enxame consegue achar uma rota excelente em questão de segundos. O algoritmo do vagalum é um desses métodos bio-inspirados. Ele foi proposto no final de 2007 pelo pesquisador Xinxie Yang, lá na Universidade de Cambridge. A grande sacada que o Dr. Yang teve é que o maior diferencial desse algoritmo frente aos outros, como o clássico enxame de partículas PSO, é como ele lida com problemas multimodais. O que é isso? Imagine que tem várias soluções que parecem boas, como se um mapa cheio de montanhas altas, mas você quer encontrar o pico mais alto de todos. Muitos algoritmos sobem na primeira montanha que encontram e ficam presos lá. É o que a gente chama de ótimo local. Já o algoritmo do vagalum, pelo sua própria natureza de funcionamento, consegue se dividir, explorar várias montanhas ao mesmo tempo e garantir que o grupo encontre a melhor solução global possível. E como ele faz isso? Bom, a resposta a gente vai encontrar nas noites de verão. Pois é, a inspiração veio do comportamento dos vagalumes e da bioluminescência. Essa luz que eles emitem não é em feat, ela é a principal ferramenta da comunicação deles. Na vida real, os vagalumes usam a luz para três coisas básicas. Atrair parceiros para reprodução. Atrair presos. Até tem uma espécie em que as fêmeas, se não me engano a espécie é fotures, que elas imitam o piscar de outras espécies só para atrair os machos e devorá-los. E também serve como aviso de que eles têm um gosto ruim para os predadores, claro. O algoritmo abstraiu todas essas funções complexas para uma única ideia principal. A luz gera atração. Só que a biologia sozinha não explica o algoritmo. A física desempenha um papel crucial aqui, especificamente a questão da visibilidade limitada. Nós sabemos pela física que a luz perde força muito rápido no espaço, obedecendo a lei do inverso do quadrado e também é absorvida pela neblina e pelo ar. Na prática, o vagalume só enxerga o outro a poucas centenas de metros. Por que isso é alma do algoritmo? Porque se todos os vagalumes artificiais enxergassem o mapa inteiro, eles iriam todos correr imediatamente para o ponto mais brilhante que vissem e a exploração acabaria cedo demais. Essa miopia natural ela faz com que eles formem pequenos subgrupos de busca, vasculhando o cenário inteiro de forma muito mais rica e evitando ficar preso em soluções ruins. Para pegar todo esse cenário da natureza e transformar em linhas de código, o autor resumiu o comportamento em três regras idealizadas e essenciais. A primeira é a atração unisex. Se a gente fosse programar o algoritmo considerando vagalumes machos, fêmeas, rituais de acasalamento e espécies diferentes, o programa ficaria extremamente pesado e ineficiente. Como nós da computação, como a gente é da computação e queremos resolver um problema matemático e não criar um simulador de biologia, nós eliminamos o sexo da jogada. Todo vagalume atrai e é atraído por qualquer outro da população. A única coisa que importa de fato para eles é quem tem a luz mais forte. A segunda regra ela define o motor de movimento do enxame. A dinâmica é muito simples, quem brilha menos se move na direção de quem brilha mais. É um movimento determinístico. Só que, como vimos na regra da física, se o vagalume A está muito longe do vagalume B, a atração ela despenca e o passo que um dá em direção ao outro ele muda. E tem um detalhe genial nisso. O vagalume que brilha mais, ou seja, aquele que é o rei do pedaço, que chama mais atenção na sua vizinhança. Como ele não vê ninguém mais brilhante para seguir, a regra diz que ele vai dar um passo aleatório, ou um passo no escuro. Essa injeção de aleatoriedade é o que impede a estagnação e faz o algoritmo descobrir novas coisas. A terceira e última regra responde a pergunta final. O que afinal faz um vagalume brilhar no nosso computador? Na natureza, a gente sabe que há química, mas no nosso código, o brilho é ditado diretamente pela função objetivo do nosso problema. Imagina que a gente está tentando otimizar uma rede de roteadores para ter o menor delay possível. A função objetivo mede esse delay. Se um vagalume está em uma configuração de rede ruim, ou seja, muito delay, a luz dele é fraca. Se outro vagalume pôs em uma configuração excelente, ou seja, tem pouco delay, a luz dele fica fortíssima. Ou seja, o brilho é simplesmente a tradução matemática da qualidade da solução. E ao seguir a luz, o enxame está literalmente trilhando o caminho até a melhor resposta possível para nosso problema. Bom, com essas três abstrações, a gente sai da biologia e entra na computação de fato. Para mostrar como transformamos essa ideia de distância e luz em equações e pseudocódigo, eu vou passar a palavra agora para a Sarah. Muito obrigado. Olá, meu nome é Sarah e eu vou estar apresentando aqui um pouco sobre como a matemática funciona e vou falar também um pouco sobre o algoritmo. Lembrando a gente começar, um vagalume vai ser atraído pelo brilho. O brilho aqui a gente vai estar apresentando de i. Então o brilho de um vagalume vai ser definido pela função objetivo. Na natureza, a luz do vagalume perde a força por dois motivos. Ele se espalha com uma distância e é absorvida pela neblina. E para a gente estar representando isso, que vai ser uma forma um pouco parecida que vai funcionar, a gente vai usar uma função gaussiana. Para começar, um vagalume vai ser atraído pelo brilho. O brilho a gente vai representando aqui de i. E o brilho de um vagalume é definido pela função objetivo f de x. Então na natureza, um vagalume vai perder a força por dois motivos. Ele se espalha com uma distância e vai ser absorvida pela neblina do ar. Na matemática, ela vai funcionar mais ou menos assim. E para a gente representar isso, a gente vai usar uma função gaussiana. Então a gente tem aqui uma função que está representando a intensidade da luz a uma distância r. O i₀ é a intensidade original. Então é a intensidade do vagalume, como se não tivesse sofrido nada. E a gente aqui vai ter o gama, que é o coeficiente de absorção de luz. É como se fosse a neblina no ar. Que a luz, o vagalume, ele deve ser absorvida pela essa neblina. Então para representar isso aqui, vai ser com o gama. A gente tem aqui a forma da atratividade. A atratividade ainda mais é que a força que um vagalume vai se aproximar do outro. Então quanto mais distante for, menor vai ser esse resultado aqui. Então o vagalume não vai se sentir tão atraído pela uma luz que ele mal consegue ver. Eu vou explicar melhor um pouco mais para frente sobre essa fórmula aqui. Aqui a gente tem a equação da distância, que vai ser uma distância eucidiana. Então vai ser a diferença aqui entre o vagalume I e o vagalume J. Que é essa fórmula aqui da distância. Ela vai ser aplicada tanto aqui na atratividade, que ele vai estar multiplicando a distância pelo gama, quanto também aqui na fórmula da intensidade. E agora aqui a gente tem a equação do movimento, que vai ser a equação que vai definir o quanto. Que um vagalume vai se movimentar até o outro. Então o XI aqui vai ser a posição atual do vagalume, que vai se mover. Então esse segundo termo aqui é daquela forma da atratividade, que ele vai dizer a força da atração. Então se estiver perto e brilhante, ele dá um passo maior naquela direção. E aqui vai ser a direção, que é a diferença entre o vagalume J e o vagalume I. E essa diferença aqui vai dar a direção, que vai ser uma explicada aqui pela força. E a gente tem aqui uma parte estocástica, que o alfa vai dar alguns passos aleatórios. Porque quando o vagalume I está se aproximando do vagalume J, ele não vai se aproximar exatamente em linha reta. Tem essa parte aqui que ele vai dar uma desviada ali do caminho. Esse é um valor aleatório de 0 e 1. Isso é para que o vagalume não vai ficar preso, que ele consiga explorar o ambiente. Então aqui a gente tem uma imagem que ela vai estar representando aquela fórmula que a gente tem aqui das vagalumes. A gente tem o vagalume I e o vagalume J. Então a gente percebe que o vagalume J está brilhando mais, por conta que ele pode estar em uma posição melhor. E a gente tem aqui o vagalume I, que ele está com um pouco de brilho aqui nos tracinhos amarelos. Então o que vai acontecer? Como o vagalume I tem menos brilho do que o vagalume J, então o vagalume I vai ir até na direção do vagalume J. Ele vai ser atraído porque o vagalume J está mais brilhante. Então ele vai ir para onde está mais brilhante. Aqui a gente tem a fórmula, que é a fórmula da trajudidade. Ele vai estar calculando a força em que o vagalume I vai ir em direção ao vagalume J. E aqui está sendo a direção, a diferença entre as duas posições. E vai calcular aqui a direção onde o vagalume I vai. Aqui a gente tem aquela parte estocástica da fórmula, que é essa parte aqui. Que ele vai estar fazendo aqui um pequeno desvio da direção. Porque ele não vai seguir exatamente nessa linha reta aqui, bem na direção onde está o vagalume J. Ele vai dar um pouco de desviada. E que a gente tem essa reta aqui, que ele está representando aonde o vagalume I vai parar. No caso vai ser aqui, bem pertinho aqui do vagalume J. Mas ele vai dar uma pequena desviada, então ele vai parar bem aqui. E aqui a gente tem um algoritmo de como ele vai estar funcionando. Primeiro aqui a gente tem a nossa função objetivo. Ele vai gerar a população inicial dos vagalumes. Eles vão ser dispostos em posições aleatórias. E a intensidade da luz I, que vai ser determinada pela função objetivo. Vai definir os coeficientes de absorção de luz, no caso o gamma, que seria como se fosse a neblina. E a gente vai começar aqui o nosso laço de repetição. Enquanto o número de gerações T for menor que o número de gerações. Para cada vagalume I, a gente vai estar aqui comparando com cada vagalume J. Então se o vagalume J for maior do que o vagalume I, como nesse exemplo aqui. A luz do vagalume J foi maior do que a luz do vagalume I. A gente vai mover o vagalume I em direção ao vagalume J. Como aqui no exemplo, o vagalume I foi em direção ao vagalume J. Aqui a atratividade vai variar de acordo com o gamma vezes a distância. E avaliar as novas soluções e atualizar a intensidade da luz. Então aqui o fim do J, aqui o fim do I. E não vai classificar os vagalumes e encontrar a melhor atual. Não vai classificar os vagalumes e encontrar o melhor atual. E depois aqui a gente processar o laço. Pode processar os resultados e visualização. Então aqui é basicamente o algoritmo que está descrevendo. Como que está funcionando aqui por trás dessa matemática das contas dos vagalumes. Agora que já entendemos a matemática e o funcionamento básico. Vamos entrar na terceira parte do nosso trabalho. Eu vou falar um pouquinho agora sobre as aplicações práticas do algoritmo dos vagalumes. E como ele se comporta com outras técnicas de utilização já consolidadas. Para o algoritmo dos vagalumes funcionar bem na prática. Nós precisamos adaptar alguns parâmetros de controle. O grande desafio de qualquer algoritmo inspirado. É encontrar o equilíbrio perfeito entre a exploração de uma nova área. E o refinamento de uma boa solução já encontrada. Aqui nós temos o parâmetro alpha. Que controla a aleatoriedade. E ele edita o tamanho dos passos no escuro que os vagalumes irão dar. Se nós colocarmos um valor muito alto para alpha. O algoritmo perde o foco e na busca ele demora mais para convergir. Mas por outro lado nós temos o parâmetro gamma. Que ele vai representar a absorção de luz pelo meio. E ele controla a visibilidade entre os vagalumes. E influencia ali diretamente a velocidade de convergência. E o comportamento de todo o enxame. A importância desse parâmetro gamma. Vamos imaginar dois cenários extremos. No primeiro nós temos que o gamma vai tender a zero. Isso significa que não há uma absorção de luz no ar. A atratividade não se perde com a distância. E todos os vagalumes ali vão conseguir se enxergar. Nesse cenário o céu está totalmente limpo. O nosso algoritmo acaba se comportando de uma forma muito idêntica ao pass e ao padrão. Sem nenhuma alteração. Porém, se nós colocamos assim um cenário oposto. O gamma tende a infinito agora nessa situação. E nós vamos ter uma absorção total de luz. É como se os vagalumes estivessem em uma nebrina muito densa. Onde ninguém consegue se enxergar. A atração zero é um movimento de busca completamente aleatória pelo espaço. Por isso, para nós termos um melhor resultado. É muito bom a gente utilizar um intermediário do gamma. Isso permite que a visão local. Fazendo com que os vagalumes formem pequenos subgrupos. Independentes. O que consideravelmente mostrou a busca pela solução ótima. Já que eu pressionei um pouco sobre o PSO. Que nada mais é do que a otimização por enxame de partículas. Vamos agora comparar ele com o nosso algoritmo de vagalumes. Nós temos primariamente a diferença central está na forma de comunicação. O nosso PSO se comunica de forma global. E isso significa que todas as partículas. Sabem onde está o resultado atual. E todas vão correr para essa solução que vai ficar no mesmo ponto. Já no algoritmo de vagalumes. Nós temos uma situação um pouco diferente. Que a comunicação é local. E cada vagalume interage apenas com um vizinho. Que eles conseguem enxergar. Ao rodar a simulação. Nós vamos ver que o algoritmo de vagalumes. Eles apresentam uma eficiência muito maior. Na busca por soluções globais. Por que? Isso inclui matematicamente falando. Que o PSO pode ser visto apenas como. Caso especial do algoritmo de vagalumes. Simulando um ambiente. Onde a aleatoriedade. Absorção de luz foram removidas. A superioridade do algoritmo de vagalumes. Fica ainda mais evidente nos chamados problemas multimodais. Diferente de problemas simples. Os problemas multimodais. Possuem variados picos. Ou várias soluções ótimas. Quando aplicamos o PSO nesse cenário. Por ele ter uma comunidade global. Ele tende a enxergar. Ele tende a convergir muito rápido. Em um único pico. Correndo um grande risco de ele ficar preso. Em uma solução que pode não ser a melhor de todas. No algoritmo de vagalumes. Ele tem uma forma de lidar com isso muito boa. Como a visão é limitada. Ele se divide em vários subgrupos. Isso faz com que ele consiga explorar múltiplos picos. E achar várias soluções simultaneamente. Como os vagalumes se agrupam. E de forma muito próxima. E trabalham de forma quase independente. O algoritmo de vagalume. Permite a execução extremamente eficiente. De um processamento paralelo. Para trazer isso para o mundo real. Na engenharia e mecânica. Temos o algoritmo de otimização. E de alocação de materiais. Sempre com o objetivo de minimizar o custo de obras. Sem comprometer a segurança. Nós temos um caso clássico. Que é um sucesso da literatura. Que é a otimização de design de vasos de pressão cilíndricos. Como um tanque de gás. Aqui nós temos um exemplo. Do valor que vai ser minimizado da equação. Ao aplicar o algoritmo. Para calcular a melhor espessura do raio. E para a construção do tanque. O algoritmo de vagalume. Encontrou um custo ótimo de fabricação de 5.885. Que é o resultado significativamente mais barato. E o melhor resultado do anterior. Que era o do PSO. Que deixa um destaque de 6.060. Isso é uma prova direta. De como o algoritmo de funcionamento. Ele garante uma economia financeira real. O algoritmo de vagalumes é extremamente versátil. Em inteligência artificial. Nós vamos utilizar ele. Para a otimização de hiperparâmetros de rede neurais. Isso é. Nós ajustamos a taxa de aprendizado. Para aumentar a precisão do modelo. E economizar no esforço computacional. Já no processamento de imagens digitais. Para a compressão de arquivos. E até mesmo a detecção de padrões e enxames. Agora por fim. Nós temos ele destacar. No escalonamento de tarefas. Em um ambiente com flexo como nuvens. E até mesmo o EDGE. O algoritmo de vagalumes consegue organizar. O fluxo de processamentos. E de forma distribuída. Gerando uma redução absurda. No tempo total de processamento. Eu encerro por aqui. Agradeço a atenção de todos.
+
+--- Transcrição com marcação de tempo ---
+
+[00:00:00.370 -> 00:00:06.970] Olá, pessoal! Tudo bem? O nosso grupo é formado por mim, Arthur, pela Amanda e pela Sarah.
+[00:00:06.970 -> 00:00:12.370] E hoje vamos apresentar uma técnica de otimização muito interessante,
+[00:00:12.370 -> 00:00:17.570] que foge um pouco dos métodos mais tradicionais que costumamos ver e estudar.
+[00:00:17.570 -> 00:00:21.970] É o algoritmo do Vagaloom, ou Firefly Algorithm.
+[00:00:23.170 -> 00:00:29.370] Eu vou abrir a nossa apresentação na introdução, focando na teoria por trás dele.
+[00:00:29.370 -> 00:00:34.370] Ou seja, de onde veio essa ideia, qual a lógica biológica por trás dela
+[00:00:34.370 -> 00:00:39.770] e como a gente traduz a natureza para a computação. Vamos lá?
+[00:00:39.770 -> 00:00:48.940] Antes de falar do Vagaloom em si, a gente precisa dar um passo para trás e olhar para a inteligência de enxame.
+[00:00:48.940 -> 00:00:53.940] Na natureza, se você pega uma única formiga ou um único peixe,
+[00:00:53.940 -> 00:00:58.940] eles têm cérebros minúsculos e comportamentos muito simples.
+[00:00:58.940 -> 00:01:02.940] Mas quando você os coloca em grupo, algo mágico acontece.
+[00:01:02.940 -> 00:01:06.940] Eles conseguem resolver problemas complexos, de sobrevivência,
+[00:01:06.940 -> 00:01:13.940] como me encontrar ao caminho mais curto até a comida ou fugir de predadores de forma sincronizada.
+[00:01:13.940 -> 00:01:20.940] Na ciência da computação, nós percebemos que poderíamos copiar esse modelo matemático
+[00:01:21.940 -> 00:01:27.940] e a ideia aqui é criar vários agentes virtuais simples,
+[00:01:27.940 -> 00:01:33.940] que trabalhando juntos conseguem resolver os chamados problemas NP difíceis.
+[00:01:33.940 -> 00:01:37.940] Um exemplo clássico é o problema do caixeiro viajante,
+[00:01:37.940 -> 00:01:42.940] onde achar a melhor rota na força bruta demoraria anos para o computador.
+[00:01:42.940 -> 00:01:49.940] Mas a inteligência de enxame consegue achar uma rota excelente em questão de segundos.
+[00:01:49.940 -> 00:01:56.860] O algoritmo do vagalum é um desses métodos bio-inspirados.
+[00:01:56.860 -> 00:02:01.860] Ele foi proposto no final de 2007 pelo pesquisador Xinxie Yang,
+[00:02:01.860 -> 00:02:03.860] lá na Universidade de Cambridge.
+[00:02:03.860 -> 00:02:10.860] A grande sacada que o Dr. Yang teve é que o maior diferencial desse algoritmo frente aos outros,
+[00:02:10.860 -> 00:02:16.860] como o clássico enxame de partículas PSO, é como ele lida com problemas multimodais.
+[00:02:16.860 -> 00:02:18.860] O que é isso?
+[00:02:18.860 -> 00:02:22.860] Imagine que tem várias soluções que parecem boas,
+[00:02:22.860 -> 00:02:29.860] como se um mapa cheio de montanhas altas, mas você quer encontrar o pico mais alto de todos.
+[00:02:29.860 -> 00:02:34.860] Muitos algoritmos sobem na primeira montanha que encontram e ficam presos lá.
+[00:02:34.860 -> 00:02:38.860] É o que a gente chama de ótimo local.
+[00:02:38.860 -> 00:02:44.860] Já o algoritmo do vagalum, pelo sua própria natureza de funcionamento,
+[00:02:44.860 -> 00:02:48.860] consegue se dividir, explorar várias montanhas ao mesmo tempo
+[00:02:48.860 -> 00:02:55.520] e garantir que o grupo encontre a melhor solução global possível.
+[00:02:55.520 -> 00:02:57.520] E como ele faz isso?
+[00:02:57.520 -> 00:03:01.520] Bom, a resposta a gente vai encontrar nas noites de verão.
+[00:03:01.520 -> 00:03:07.520] Pois é, a inspiração veio do comportamento dos vagalumes e da bioluminescência.
+[00:03:07.520 -> 00:03:14.520] Essa luz que eles emitem não é em feat, ela é a principal ferramenta da comunicação deles.
+[00:03:14.520 -> 00:03:18.520] Na vida real, os vagalumes usam a luz para três coisas básicas.
+[00:03:18.520 -> 00:03:23.520] Atrair parceiros para reprodução. Atrair presos.
+[00:03:23.520 -> 00:03:30.520] Até tem uma espécie em que as fêmeas, se não me engano a espécie é fotures,
+[00:03:30.520 -> 00:03:37.520] que elas imitam o piscar de outras espécies só para atrair os machos e devorá-los.
+[00:03:37.520 -> 00:03:42.520] E também serve como aviso de que eles têm um gosto ruim para os predadores, claro.
+[00:03:42.520 -> 00:03:49.520] O algoritmo abstraiu todas essas funções complexas para uma única ideia principal.
+[00:03:49.520 -> 00:03:54.060] A luz gera atração.
+[00:03:54.060 -> 00:03:58.060] Só que a biologia sozinha não explica o algoritmo.
+[00:03:58.060 -> 00:04:08.060] A física desempenha um papel crucial aqui, especificamente a questão da visibilidade limitada.
+[00:04:08.060 -> 00:04:15.060] Nós sabemos pela física que a luz perde força muito rápido no espaço,
+[00:04:15.060 -> 00:04:21.060] obedecendo a lei do inverso do quadrado e também é absorvida pela neblina e pelo ar.
+[00:04:21.060 -> 00:04:27.060] Na prática, o vagalume só enxerga o outro a poucas centenas de metros.
+[00:04:27.060 -> 00:04:30.060] Por que isso é alma do algoritmo?
+[00:04:30.060 -> 00:04:35.060] Porque se todos os vagalumes artificiais enxergassem o mapa inteiro,
+[00:04:35.060 -> 00:04:40.060] eles iriam todos correr imediatamente para o ponto mais brilhante que vissem
+[00:04:40.060 -> 00:04:43.060] e a exploração acabaria cedo demais.
+[00:04:43.060 -> 00:04:48.060] Essa miopia natural ela faz com que eles formem pequenos subgrupos de busca,
+[00:04:48.060 -> 00:04:56.500] vasculhando o cenário inteiro de forma muito mais rica e evitando ficar preso em soluções ruins.
+[00:04:56.500 -> 00:05:01.500] Para pegar todo esse cenário da natureza e transformar em linhas de código,
+[00:05:01.500 -> 00:05:07.500] o autor resumiu o comportamento em três regras idealizadas e essenciais.
+[00:05:07.500 -> 00:05:10.500] A primeira é a atração unisex.
+[00:05:10.500 -> 00:05:16.500] Se a gente fosse programar o algoritmo considerando vagalumes machos, fêmeas,
+[00:05:16.500 -> 00:05:23.500] rituais de acasalamento e espécies diferentes, o programa ficaria extremamente pesado e ineficiente.
+[00:05:23.500 -> 00:05:29.500] Como nós da computação, como a gente é da computação e queremos resolver um problema matemático
+[00:05:29.500 -> 00:05:34.500] e não criar um simulador de biologia, nós eliminamos o sexo da jogada.
+[00:05:34.500 -> 00:05:40.500] Todo vagalume atrai e é atraído por qualquer outro da população.
+[00:05:40.500 -> 00:05:47.500] A única coisa que importa de fato para eles é quem tem a luz mais forte.
+[00:05:47.500 -> 00:05:53.870] A segunda regra ela define o motor de movimento do enxame.
+[00:05:53.870 -> 00:05:59.870] A dinâmica é muito simples, quem brilha menos se move na direção de quem brilha mais.
+[00:05:59.870 -> 00:06:01.870] É um movimento determinístico.
+[00:06:01.870 -> 00:06:08.870] Só que, como vimos na regra da física, se o vagalume A está muito longe do vagalume B,
+[00:06:08.870 -> 00:06:14.870] a atração ela despenca e o passo que um dá em direção ao outro ele muda.
+[00:06:14.870 -> 00:06:17.870] E tem um detalhe genial nisso.
+[00:06:17.870 -> 00:06:22.870] O vagalume que brilha mais, ou seja, aquele que é o rei do pedaço,
+[00:06:22.870 -> 00:06:25.870] que chama mais atenção na sua vizinhança.
+[00:06:25.870 -> 00:06:28.870] Como ele não vê ninguém mais brilhante para seguir,
+[00:06:28.870 -> 00:06:33.870] a regra diz que ele vai dar um passo aleatório, ou um passo no escuro.
+[00:06:33.870 -> 00:06:38.870] Essa injeção de aleatoriedade é o que impede a estagnação
+[00:06:38.870 -> 00:06:42.870] e faz o algoritmo descobrir novas coisas.
+[00:06:42.870 -> 00:06:46.870] A terceira e última regra responde a pergunta final.
+[00:06:46.870 -> 00:06:51.870] O que afinal faz um vagalume brilhar no nosso computador?
+[00:06:51.870 -> 00:06:54.870] Na natureza, a gente sabe que há química,
+[00:06:54.870 -> 00:07:01.870] mas no nosso código, o brilho é ditado diretamente pela função objetivo do nosso problema.
+[00:07:01.870 -> 00:07:05.870] Imagina que a gente está tentando otimizar uma rede de roteadores
+[00:07:05.870 -> 00:07:08.870] para ter o menor delay possível.
+[00:07:08.870 -> 00:07:11.870] A função objetivo mede esse delay.
+[00:07:11.870 -> 00:07:18.870] Se um vagalume está em uma configuração de rede ruim, ou seja, muito delay, a luz dele é fraca.
+[00:07:18.870 -> 00:07:24.870] Se outro vagalume pôs em uma configuração excelente, ou seja, tem pouco delay,
+[00:07:24.870 -> 00:07:26.870] a luz dele fica fortíssima.
+[00:07:26.870 -> 00:07:32.870] Ou seja, o brilho é simplesmente a tradução matemática da qualidade da solução.
+[00:07:32.870 -> 00:07:37.870] E ao seguir a luz, o enxame está literalmente trilhando o caminho
+[00:07:37.870 -> 00:07:41.870] até a melhor resposta possível para nosso problema.
+[00:07:41.870 -> 00:07:47.870] Bom, com essas três abstrações, a gente sai da biologia e entra na computação de fato.
+[00:07:47.870 -> 00:07:52.870] Para mostrar como transformamos essa ideia de distância e luz em equações e pseudocódigo,
+[00:07:52.870 -> 00:07:55.870] eu vou passar a palavra agora para a Sarah.
+[00:07:55.870 -> 00:07:56.870] Muito obrigado.
+[00:07:56.870 -> 00:08:08.050] Olá, meu nome é Sarah e eu vou estar apresentando aqui um pouco sobre como a matemática funciona
+[00:08:08.050 -> 00:08:11.050] e vou falar também um pouco sobre o algoritmo.
+[00:08:11.050 -> 00:08:15.050] Lembrando a gente começar, um vagalume vai ser atraído pelo brilho.
+[00:08:15.050 -> 00:08:18.050] O brilho aqui a gente vai estar apresentando de i.
+[00:08:18.050 -> 00:08:22.050] Então o brilho de um vagalume vai ser definido pela função objetivo.
+[00:08:23.050 -> 00:08:28.050] Na natureza, a luz do vagalume perde a força por dois motivos.
+[00:08:28.050 -> 00:08:32.050] Ele se espalha com uma distância e é absorvida pela neblina.
+[00:08:32.050 -> 00:08:36.050] E para a gente estar representando isso, que vai ser uma forma um pouco parecida que vai funcionar,
+[00:08:36.050 -> 00:08:39.050] a gente vai usar uma função gaussiana.
+[00:08:39.050 -> 00:08:43.050] Para começar, um vagalume vai ser atraído pelo brilho.
+[00:08:43.050 -> 00:08:46.050] O brilho a gente vai representando aqui de i.
+[00:08:46.050 -> 00:08:50.050] E o brilho de um vagalume é definido pela função objetivo f de x.
+[00:08:50.050 -> 00:08:54.050] Então na natureza, um vagalume vai perder a força por dois motivos.
+[00:08:54.050 -> 00:09:00.050] Ele se espalha com uma distância e vai ser absorvida pela neblina do ar.
+[00:09:00.050 -> 00:09:04.050] Na matemática, ela vai funcionar mais ou menos assim.
+[00:09:04.050 -> 00:09:07.050] E para a gente representar isso, a gente vai usar uma função gaussiana.
+[00:09:07.050 -> 00:09:12.050] Então a gente tem aqui uma função que está representando a intensidade da luz a uma distância r.
+[00:09:12.050 -> 00:09:15.050] O i₀ é a intensidade original.
+[00:09:15.050 -> 00:09:20.050] Então é a intensidade do vagalume, como se não tivesse sofrido nada.
+[00:09:20.050 -> 00:09:25.050] E a gente aqui vai ter o gama, que é o coeficiente de absorção de luz.
+[00:09:25.050 -> 00:09:28.050] É como se fosse a neblina no ar.
+[00:09:28.050 -> 00:09:32.050] Que a luz, o vagalume, ele deve ser absorvida pela essa neblina.
+[00:09:32.050 -> 00:09:35.050] Então para representar isso aqui, vai ser com o gama.
+[00:09:35.050 -> 00:09:39.050] A gente tem aqui a forma da atratividade.
+[00:09:39.050 -> 00:09:47.050] A atratividade ainda mais é que a força que um vagalume vai se aproximar do outro.
+[00:09:47.050 -> 00:09:53.050] Então quanto mais distante for, menor vai ser esse resultado aqui.
+[00:09:53.050 -> 00:09:58.050] Então o vagalume não vai se sentir tão atraído pela uma luz que ele mal consegue ver.
+[00:09:58.050 -> 00:10:02.050] Eu vou explicar melhor um pouco mais para frente sobre essa fórmula aqui.
+[00:10:02.050 -> 00:10:08.000] Aqui a gente tem a equação da distância, que vai ser uma distância eucidiana.
+[00:10:08.000 -> 00:10:14.000] Então vai ser a diferença aqui entre o vagalume I e o vagalume J.
+[00:10:14.000 -> 00:10:16.000] Que é essa fórmula aqui da distância.
+[00:10:16.000 -> 00:10:21.000] Ela vai ser aplicada tanto aqui na atratividade, que ele vai estar multiplicando a distância pelo gama,
+[00:10:21.000 -> 00:10:25.000] quanto também aqui na fórmula da intensidade.
+[00:10:25.000 -> 00:10:32.660] E agora aqui a gente tem a equação do movimento, que vai ser a equação que vai definir o quanto.
+[00:10:32.660 -> 00:10:36.660] Que um vagalume vai se movimentar até o outro.
+[00:10:36.660 -> 00:10:41.660] Então o XI aqui vai ser a posição atual do vagalume, que vai se mover.
+[00:10:41.660 -> 00:10:47.660] Então esse segundo termo aqui é daquela forma da atratividade, que ele vai dizer a força da atração.
+[00:10:47.660 -> 00:10:52.660] Então se estiver perto e brilhante, ele dá um passo maior naquela direção.
+[00:10:52.660 -> 00:10:58.660] E aqui vai ser a direção, que é a diferença entre o vagalume J e o vagalume I.
+[00:10:58.660 -> 00:11:03.660] E essa diferença aqui vai dar a direção, que vai ser uma explicada aqui pela força.
+[00:11:03.660 -> 00:11:10.660] E a gente tem aqui uma parte estocástica, que o alfa vai dar alguns passos aleatórios.
+[00:11:10.660 -> 00:11:17.660] Porque quando o vagalume I está se aproximando do vagalume J, ele não vai se aproximar exatamente em linha reta.
+[00:11:17.660 -> 00:11:21.660] Tem essa parte aqui que ele vai dar uma desviada ali do caminho.
+[00:11:21.660 -> 00:11:24.660] Esse é um valor aleatório de 0 e 1.
+[00:11:24.660 -> 00:11:30.660] Isso é para que o vagalume não vai ficar preso, que ele consiga explorar o ambiente.
+[00:11:30.660 -> 00:11:37.660] Então aqui a gente tem uma imagem que ela vai estar representando aquela fórmula que a gente tem aqui das vagalumes.
+[00:11:37.660 -> 00:11:40.660] A gente tem o vagalume I e o vagalume J.
+[00:11:40.660 -> 00:11:47.660] Então a gente percebe que o vagalume J está brilhando mais, por conta que ele pode estar em uma posição melhor.
+[00:11:47.660 -> 00:11:52.660] E a gente tem aqui o vagalume I, que ele está com um pouco de brilho aqui nos tracinhos amarelos.
+[00:11:52.660 -> 00:11:54.660] Então o que vai acontecer?
+[00:11:54.660 -> 00:11:59.660] Como o vagalume I tem menos brilho do que o vagalume J,
+[00:11:59.660 -> 00:12:03.660] então o vagalume I vai ir até na direção do vagalume J.
+[00:12:03.660 -> 00:12:06.660] Ele vai ser atraído porque o vagalume J está mais brilhante.
+[00:12:06.660 -> 00:12:08.660] Então ele vai ir para onde está mais brilhante.
+[00:12:08.660 -> 00:12:12.660] Aqui a gente tem a fórmula, que é a fórmula da trajudidade.
+[00:12:12.660 -> 00:12:18.660] Ele vai estar calculando a força em que o vagalume I vai ir em direção ao vagalume J.
+[00:12:18.660 -> 00:12:21.660] E aqui está sendo a direção, a diferença entre as duas posições.
+[00:12:21.660 -> 00:12:24.660] E vai calcular aqui a direção onde o vagalume I vai.
+[00:12:24.660 -> 00:12:28.660] Aqui a gente tem aquela parte estocástica da fórmula, que é essa parte aqui.
+[00:12:28.660 -> 00:12:32.660] Que ele vai estar fazendo aqui um pequeno desvio da direção.
+[00:12:32.660 -> 00:12:37.660] Porque ele não vai seguir exatamente nessa linha reta aqui, bem na direção onde está o vagalume J.
+[00:12:37.660 -> 00:12:39.660] Ele vai dar um pouco de desviada.
+[00:12:39.660 -> 00:12:45.660] E que a gente tem essa reta aqui, que ele está representando aonde o vagalume I vai parar.
+[00:12:45.660 -> 00:12:48.660] No caso vai ser aqui, bem pertinho aqui do vagalume J.
+[00:12:48.660 -> 00:12:53.660] Mas ele vai dar uma pequena desviada, então ele vai parar bem aqui.
+[00:12:54.660 -> 00:12:58.660] E aqui a gente tem um algoritmo de como ele vai estar funcionando.
+[00:12:58.660 -> 00:13:01.660] Primeiro aqui a gente tem a nossa função objetivo.
+[00:13:01.660 -> 00:13:04.660] Ele vai gerar a população inicial dos vagalumes.
+[00:13:04.660 -> 00:13:09.660] Eles vão ser dispostos em posições aleatórias.
+[00:13:09.660 -> 00:13:13.660] E a intensidade da luz I, que vai ser determinada pela função objetivo.
+[00:13:13.660 -> 00:13:19.660] Vai definir os coeficientes de absorção de luz, no caso o gamma, que seria como se fosse a neblina.
+[00:13:19.660 -> 00:13:22.660] E a gente vai começar aqui o nosso laço de repetição.
+[00:13:22.660 -> 00:13:27.660] Enquanto o número de gerações T for menor que o número de gerações.
+[00:13:27.660 -> 00:13:34.660] Para cada vagalume I, a gente vai estar aqui comparando com cada vagalume J.
+[00:13:34.660 -> 00:13:39.660] Então se o vagalume J for maior do que o vagalume I, como nesse exemplo aqui.
+[00:13:39.660 -> 00:13:44.660] A luz do vagalume J foi maior do que a luz do vagalume I.
+[00:13:44.660 -> 00:13:50.660] A gente vai mover o vagalume I em direção ao vagalume J.
+[00:13:50.660 -> 00:13:54.660] Como aqui no exemplo, o vagalume I foi em direção ao vagalume J.
+[00:13:54.660 -> 00:14:05.960] Aqui a atratividade vai variar de acordo com o gamma vezes a distância.
+[00:14:05.960 -> 00:14:10.960] E avaliar as novas soluções e atualizar a intensidade da luz.
+[00:14:10.960 -> 00:14:13.960] Então aqui o fim do J, aqui o fim do I.
+[00:14:13.960 -> 00:14:17.960] E não vai classificar os vagalumes e encontrar a melhor atual.
+[00:14:17.960 -> 00:14:20.960] Não vai classificar os vagalumes e encontrar o melhor atual.
+[00:14:20.960 -> 00:14:23.960] E depois aqui a gente processar o laço.
+[00:14:23.960 -> 00:14:26.960] Pode processar os resultados e visualização.
+[00:14:26.960 -> 00:14:30.960] Então aqui é basicamente o algoritmo que está descrevendo.
+[00:14:30.960 -> 00:14:37.960] Como que está funcionando aqui por trás dessa matemática das contas dos vagalumes.
+[00:14:37.960 -> 00:14:40.960] Agora que já entendemos a matemática e o funcionamento básico.
+[00:14:40.960 -> 00:14:43.960] Vamos entrar na terceira parte do nosso trabalho.
+[00:14:43.960 -> 00:14:49.960] Eu vou falar um pouquinho agora sobre as aplicações práticas do algoritmo dos vagalumes.
+[00:14:49.960 -> 00:14:54.960] E como ele se comporta com outras técnicas de utilização já consolidadas.
+[00:14:54.960 -> 00:15:03.530] Para o algoritmo dos vagalumes funcionar bem na prática.
+[00:15:03.530 -> 00:15:07.530] Nós precisamos adaptar alguns parâmetros de controle.
+[00:15:07.530 -> 00:15:11.530] O grande desafio de qualquer algoritmo inspirado.
+[00:15:11.530 -> 00:15:16.530] É encontrar o equilíbrio perfeito entre a exploração de uma nova área.
+[00:15:16.530 -> 00:15:19.530] E o refinamento de uma boa solução já encontrada.
+[00:15:19.530 -> 00:15:22.530] Aqui nós temos o parâmetro alpha.
+[00:15:22.530 -> 00:15:25.530] Que controla a aleatoriedade.
+[00:15:25.530 -> 00:15:32.530] E ele edita o tamanho dos passos no escuro que os vagalumes irão dar.
+[00:15:32.530 -> 00:15:36.530] Se nós colocarmos um valor muito alto para alpha.
+[00:15:36.530 -> 00:15:42.530] O algoritmo perde o foco e na busca ele demora mais para convergir.
+[00:15:42.530 -> 00:15:46.530] Mas por outro lado nós temos o parâmetro gamma.
+[00:15:46.530 -> 00:15:50.530] Que ele vai representar a absorção de luz pelo meio.
+[00:15:50.530 -> 00:15:57.530] E ele controla a visibilidade entre os vagalumes.
+[00:15:57.530 -> 00:16:02.530] E influencia ali diretamente a velocidade de convergência.
+[00:16:02.530 -> 00:16:05.530] E o comportamento de todo o enxame.
+[00:16:05.530 -> 00:16:12.210] A importância desse parâmetro gamma.
+[00:16:12.210 -> 00:16:15.210] Vamos imaginar dois cenários extremos.
+[00:16:15.210 -> 00:16:19.210] No primeiro nós temos que o gamma vai tender a zero.
+[00:16:19.210 -> 00:16:24.210] Isso significa que não há uma absorção de luz no ar.
+[00:16:24.210 -> 00:16:27.210] A atratividade não se perde com a distância.
+[00:16:27.210 -> 00:16:31.210] E todos os vagalumes ali vão conseguir se enxergar.
+[00:16:31.210 -> 00:16:34.210] Nesse cenário o céu está totalmente limpo.
+[00:16:34.210 -> 00:16:39.210] O nosso algoritmo acaba se comportando de uma forma muito idêntica ao pass e ao padrão.
+[00:16:39.210 -> 00:16:41.210] Sem nenhuma alteração.
+[00:16:41.210 -> 00:16:44.210] Porém, se nós colocamos assim um cenário oposto.
+[00:16:44.210 -> 00:16:48.210] O gamma tende a infinito agora nessa situação.
+[00:16:48.210 -> 00:16:52.210] E nós vamos ter uma absorção total de luz.
+[00:16:52.210 -> 00:16:57.210] É como se os vagalumes estivessem em uma nebrina muito densa.
+[00:16:57.210 -> 00:17:00.210] Onde ninguém consegue se enxergar.
+[00:17:00.210 -> 00:17:07.210] A atração zero é um movimento de busca completamente aleatória pelo espaço.
+[00:17:07.210 -> 00:17:12.210] Por isso, para nós termos um melhor resultado.
+[00:17:12.210 -> 00:17:16.210] É muito bom a gente utilizar um intermediário do gamma.
+[00:17:17.210 -> 00:17:19.210] Isso permite que a visão local.
+[00:17:19.210 -> 00:17:22.210] Fazendo com que os vagalumes formem pequenos subgrupos.
+[00:17:22.210 -> 00:17:24.210] Independentes.
+[00:17:24.210 -> 00:17:30.210] O que consideravelmente mostrou a busca pela solução ótima.
+[00:17:30.210 -> 00:17:36.570] Já que eu pressionei um pouco sobre o PSO.
+[00:17:36.570 -> 00:17:40.570] Que nada mais é do que a otimização por enxame de partículas.
+[00:17:40.570 -> 00:17:45.570] Vamos agora comparar ele com o nosso algoritmo de vagalumes.
+[00:17:46.570 -> 00:17:51.570] Nós temos primariamente a diferença central está na forma de comunicação.
+[00:17:51.570 -> 00:17:55.570] O nosso PSO se comunica de forma global.
+[00:17:55.570 -> 00:17:58.570] E isso significa que todas as partículas.
+[00:17:58.570 -> 00:18:01.570] Sabem onde está o resultado atual.
+[00:18:01.570 -> 00:18:06.570] E todas vão correr para essa solução que vai ficar no mesmo ponto.
+[00:18:06.570 -> 00:18:09.570] Já no algoritmo de vagalumes.
+[00:18:09.570 -> 00:18:12.570] Nós temos uma situação um pouco diferente.
+[00:18:12.570 -> 00:18:15.570] Que a comunicação é local.
+[00:18:15.570 -> 00:18:19.570] E cada vagalume interage apenas com um vizinho.
+[00:18:19.570 -> 00:18:21.570] Que eles conseguem enxergar.
+[00:18:21.570 -> 00:18:23.570] Ao rodar a simulação.
+[00:18:23.570 -> 00:18:26.570] Nós vamos ver que o algoritmo de vagalumes.
+[00:18:26.570 -> 00:18:29.570] Eles apresentam uma eficiência muito maior.
+[00:18:29.570 -> 00:18:32.570] Na busca por soluções globais.
+[00:18:32.570 -> 00:18:33.570] Por que?
+[00:18:33.570 -> 00:18:36.570] Isso inclui matematicamente falando.
+[00:18:36.570 -> 00:18:39.570] Que o PSO pode ser visto apenas como.
+[00:18:40.570 -> 00:18:43.570] Caso especial do algoritmo de vagalumes.
+[00:18:43.570 -> 00:18:46.570] Simulando um ambiente.
+[00:18:46.570 -> 00:18:49.570] Onde a aleatoriedade.
+[00:18:49.570 -> 00:18:52.570] Absorção de luz foram removidas.
+[00:18:52.570 -> 00:18:59.280] A superioridade do algoritmo de vagalumes.
+[00:18:59.280 -> 00:19:04.280] Fica ainda mais evidente nos chamados problemas multimodais.
+[00:19:04.280 -> 00:19:07.280] Diferente de problemas simples.
+[00:19:07.280 -> 00:19:10.280] Os problemas multimodais.
+[00:19:10.280 -> 00:19:13.280] Possuem variados picos.
+[00:19:13.280 -> 00:19:16.280] Ou várias soluções ótimas.
+[00:19:16.280 -> 00:19:19.280] Quando aplicamos o PSO nesse cenário.
+[00:19:19.280 -> 00:19:22.280] Por ele ter uma comunidade global.
+[00:19:22.280 -> 00:19:25.280] Ele tende a enxergar.
+[00:19:25.280 -> 00:19:28.280] Ele tende a convergir muito rápido.
+[00:19:28.280 -> 00:19:31.280] Em um único pico.
+[00:19:31.280 -> 00:19:34.280] Correndo um grande risco de ele ficar preso.
+[00:19:34.280 -> 00:19:37.280] Em uma solução que pode não ser a melhor de todas.
+[00:19:37.280 -> 00:19:40.280] No algoritmo de vagalumes.
+[00:19:40.280 -> 00:19:43.280] Ele tem uma forma de lidar com isso muito boa.
+[00:19:43.280 -> 00:19:46.280] Como a visão é limitada.
+[00:19:46.280 -> 00:19:49.280] Ele se divide em vários subgrupos.
+[00:19:49.280 -> 00:19:52.280] Isso faz com que ele consiga explorar múltiplos picos.
+[00:19:52.280 -> 00:19:55.280] E achar várias soluções simultaneamente.
+[00:19:55.280 -> 00:19:58.280] Como os vagalumes se agrupam.
+[00:19:58.280 -> 00:20:01.280] E de forma muito próxima.
+[00:20:01.280 -> 00:20:04.280] E trabalham de forma quase independente.
+[00:20:04.280 -> 00:20:07.280] O algoritmo de vagalume.
+[00:20:07.280 -> 00:20:10.280] Permite a execução extremamente eficiente.
+[00:20:10.280 -> 00:20:13.280] De um processamento paralelo.
+[00:20:13.280 -> 00:20:19.670] Para trazer isso para o mundo real.
+[00:20:19.670 -> 00:20:22.670] Na engenharia e mecânica.
+[00:20:22.670 -> 00:20:25.670] Temos o algoritmo de otimização.
+[00:20:25.670 -> 00:20:28.670] E de alocação de materiais.
+[00:20:28.670 -> 00:20:31.670] Sempre com o objetivo de minimizar o custo de obras.
+[00:20:31.670 -> 00:20:34.670] Sem comprometer a segurança.
+[00:20:34.670 -> 00:20:37.670] Nós temos um caso clássico.
+[00:20:37.670 -> 00:20:40.670] Que é um sucesso da literatura.
+[00:20:40.670 -> 00:20:43.670] Que é a otimização de design de vasos de pressão cilíndricos.
+[00:20:43.670 -> 00:20:46.670] Como um tanque de gás.
+[00:20:46.670 -> 00:20:49.670] Aqui nós temos um exemplo.
+[00:20:49.670 -> 00:20:52.670] Do valor que vai ser minimizado da equação.
+[00:20:52.670 -> 00:20:55.670] Ao aplicar o algoritmo.
+[00:20:55.670 -> 00:20:58.670] Para calcular a melhor espessura do raio.
+[00:20:58.670 -> 00:21:01.670] E para a construção do tanque.
+[00:21:01.670 -> 00:21:04.670] O algoritmo de vagalume.
+[00:21:04.670 -> 00:21:07.670] Encontrou um custo ótimo de fabricação de 5.885.
+[00:21:07.670 -> 00:21:10.670] Que é o resultado significativamente mais barato.
+[00:21:10.670 -> 00:21:13.670] E o melhor resultado do anterior.
+[00:21:13.670 -> 00:21:16.670] Que era o do PSO.
+[00:21:16.670 -> 00:21:19.670] Que deixa um destaque de 6.060.
+[00:21:19.670 -> 00:21:22.670] Isso é uma prova direta.
+[00:21:22.670 -> 00:21:25.670] De como o algoritmo de funcionamento.
+[00:21:25.670 -> 00:21:32.700] Ele garante uma economia financeira real.
+[00:21:33.700 -> 00:21:36.700] O algoritmo de vagalumes é extremamente versátil.
+[00:21:36.700 -> 00:21:39.700] Em inteligência artificial.
+[00:21:39.700 -> 00:21:42.700] Nós vamos utilizar ele.
+[00:21:42.700 -> 00:21:45.700] Para a otimização de hiperparâmetros de rede neurais.
+[00:21:45.700 -> 00:21:48.700] Isso é.
+[00:21:48.700 -> 00:21:51.700] Nós ajustamos a taxa de aprendizado.
+[00:21:51.700 -> 00:21:54.700] Para aumentar a precisão do modelo.
+[00:21:54.700 -> 00:21:57.700] E economizar no esforço computacional.
+[00:21:57.700 -> 00:22:00.700] Já no processamento de imagens digitais.
+[00:22:00.700 -> 00:22:03.700] Para a compressão de arquivos.
+[00:22:03.700 -> 00:22:06.700] E até mesmo a detecção de padrões e enxames.
+[00:22:06.700 -> 00:22:09.700] Agora por fim.
+[00:22:09.700 -> 00:22:12.700] Nós temos ele destacar.
+[00:22:12.700 -> 00:22:15.700] No escalonamento de tarefas.
+[00:22:15.700 -> 00:22:18.700] Em um ambiente com flexo como nuvens.
+[00:22:18.700 -> 00:22:21.700] E até mesmo o EDGE.
+[00:22:21.700 -> 00:22:24.700] O algoritmo de vagalumes consegue organizar.
+[00:22:24.700 -> 00:22:27.700] O fluxo de processamentos.
+[00:22:27.700 -> 00:22:30.700] E de forma distribuída.
+[00:22:30.700 -> 00:22:33.700] Gerando uma redução absurda.
+[00:22:33.700 -> 00:22:36.700] No tempo total de processamento.
+[00:22:36.700 -> 00:22:39.700] Eu encerro por aqui.
+[00:22:39.700 -> 00:22:42.700] Agradeço a atenção de todos.

@@ -1,0 +1,695 @@
+Transcrição de: AFSA - Yves_Guilherme_Gustavo_Antonio.pdf.mp4
+============================================================
+
+--- Texto completo ---
+
+Olá a todos, vou começar apresentando o nosso trabalho de inteligência computacional que aborda especificamente a parte de inteligência coletiva e de enxame. Vamos para isso escolher o nosso algoritmo que é o algoritmo baseado em cardumes de peixes. Em inglês tem a sigla FSA que corresponde a artificial fish swarm algorithm. Então, nosso grupo é composto por mim, Ives, meus colegas Guilherme, o Antônio e o Gustavo. Nessa primeira parte da apresentação aqui eu vou falar um pouco, contextualizar mais o problema que a gente está tentando resolver e explicar como a gente busca a inspiração na biologia para criar soluções computacionais de otimização. Em seguida, meus colegas vão falar mais sobre a parte matemática do código em si e como o fogo funciona, enfim. Bom, para entender melhor o IFSA, a gente precisa primeiro olhar para a natureza. Então, a evolução biológica, ela optimizou ao longo do tempo as sobrevivências de espécies ao longo de milhões de anos. Então, na natureza, os peixes exploram vastas áreas aquáticas, sempre em busca da maior concentração de nutrientes possível naquele lugar. Então, eles vão aprender que fazer isso sozinho é muito perigoso e ineficiente também. Então, para isso, eles tendem a nadar mais em cardumes. E o cardume aumenta drasticamente a proteção contra os piradores e vai facilitar muito mais a localização da comida. Isso vai estar procurando um número de peixes muito maior, então vai ser muito mais eficiente. Porém, tem um detalhe bem crucial aí que dentro desse cardume, os peixes eles mantêm uma distância bem segura dos outros. Isso aí vai servir para evitar colisões e para evitar que a comida de uma pequena região, ela não se esgote instantaneamente por causa de superlotação dos peixes. Então, o IFSA, ele faz exatamente isso. Ele vai transformar esse comportamento coletivo biológico em uma forma poderosa de metaurística. Então, ou seja, ele vai usar essas mesmas regras de busca e agrupamento de desvio para otimizar os problemas matemáticos mais complexos de forma muito mais eficiente. Então, passando o slide aqui, falando um pouco da inteligência coletiva, onde a gente usa isso? Na computação, né? Então, a gente usa mais na área de otimização. Porque o problema de otimização é o quê? Ele consiste em encontrar a melhor solução possível para uma situação o que matematicamente ele vai significar maximizar ou minimizar uma função objetivo. Vamos tentar, vamos propor um cenário aqui. Imagine a gente tentar achar uma rota, achar a menor rota de entrega, o menor custo de produção ou a melhor configuração para uma rede neural. A grande dificuldade vai ser que no mundo real os espaços de busca vão ser gigantescos. Ou seja, muitas vezes eles vão ser descontinuos ou cheios de locais mínimos, sabe, os mínimos locais, que são aquelas soluções que parecem boas, mas não são a melhor de todas, possível. Então, os métodos clássicos, eles vão ser baseados mais na força bruta ou gradiente descendente. Eles vão ser, eles vão acostumar a ficar presos nesses mesmos locais ou vão ser mais lentos que os outros. E aí que vai entrar a inteligência coletiva. Que a nossa resposta praticamente para esse problema vai ser utilizar uma população de agentes simples que exploram, vão explorar mais o ambiente em paralelo. E aqui vai o conceito mais importante, vou dizer assim da nossa apresentação, que vai ser que nenhum agente, ele vai possuir uma relação, uma solução global sozinho. Então, a inteligência coletiva não está só no indivíduo, emerge uma comunicação e da repetição de decisões locais que vão ser tomadas de todos os agentes ao mesmo tempo. E vamos trazer isso, essa ideia que acabei de falar, para o nosso algoritmo da ideia do FSA, a FSA, do cardemio de peixes. Então, cada peixe artificial, ele vai ter um vetor que vai representar uma solução candidata para o problema. Esse peixe vai observar apenas a sua vizinhança imediata, quem está do lado dele mais perto. E vai escolher um comportamento com base no que ele vê e também se mover para uma posição potencialmente melhor. Então, ao longo do tempo, a inteligência vai emergir e todo o cardume vai convergir para a solução mais ideal, mais ótima. E falando um pouco agora da metáfora biológica, eu vou falar um pouco mais sobre como consolidar essa ponte entre o mundo real e o computador através dessa metáfora de biologia e computação. Como a gente traduz isso para via marinha, ou linha de código, que vai comentar um pouco mais para frente sobre algoritmo, um pouco mais para frente sobre o algoritmo em si, mas como a gente traduz essa parte da biologia para o código. Primeiro, a busca de alimento, então, um algoritmo, uma quantidade de nutrientes em uma área se torna o valor da nossa função objetivo, também que a gente chama de fitness, e o peixe quer achar o ponto onde a função tem o melhor, onde ele vai achar a posição que tem o melhor resultado, a função que tem o melhor resultado. Depois, a proteção e o extinto do cardume, então no algoritmo eles tornam mais os comportamentos que a gente chama de swarming, que é o agrupar e following, que é o de seguir, que mais para frente eu vou estar explicando, por mais detalhado aqui, é isso, que é onde o peixe praticamente vai copiar a direção do vizinho que ele está obtendo os resultados melhores. E por último, e terceiro, a gente tem o espaço seguro, que para evitar colesões de um peixe com o outro e congestionamento, o algoritmo vai usar um parâmetro de limitação, que a gente chama de fator de aglomeração, ou grounding factor, no inglês. Então, se muitos peixes estiverem no mesmo ponto do gráfico, eles vão ser forçados a se afastar, o que vai garantir o algoritmo continuar explorando novas áreas e não trave. E, basicamente resumindo, a tradução para o computador vai mostrar como que a sobrevivência do cargum, ela depende mais de regras locais muito simples, mas que geram um comportamento mais coletivo de busca extremamente complexo e robusto. Agora, eu vou falar só por cima aqui da representação matemática, porque como a gente exatamente transforma esse conceito biológico em números e variáveis para o algoritmo, e é muito mais simples do que parece. Primeiro, o peixe, no nosso código, no algoritmo em si, no caso, o peixe não é um objeto complexo, mas sim uma solução candidata para o problema. Ele vai ser representado com um vetor de posição no espaço de busca. Por exemplo, se o nosso problema tem várias dimensões, a posição do peixe é um vetor x que vai guardar esses valores. Em segundo, a representação da comida dos peixes. Então, a posição de alimento na posição onde o peixe está representa a qualidade daquela solução que vai ser validada para nossa função objetivo. O algoritmo quer mostrar como usa uma função que a gente chama de esfera. Nela, o objetivo principal do cardume vai ser minimizar o erro, ou seja, a maior concentração de comida corresponde ao valor zero. Quanto mais perto do zero, mais alimentado aquele peixe está. E, por fim, para que os comportamentos do cardume funcionem de uma maneira bem melhor, os peixes precisam saber a distância que ele está entre eles, para não ter aquele problema de superlotação e conflito, condições. Então, para isso, o algoritmo vai calcular a distância clássica entre os dois pontos, que a gente pode chamar isso de distância euclidiana. Então, com esses três pilares matemáticos que eu falei, que é o peixe, a comida e a distância, os peixes vão estar mais prontos para começar a nadar. Bom, é basicamente isso, sobre a metáfora que eu falei, a introdução, metáfora e a apresentação matemática. E agora, vou passar para o Guilherme para falar um pouco mais da base do algoritmo em si. Dando continuidade à apresentação, agora a gente vai entrar na base de funcionamento do EFSA. O algoritmo basicamente utiliza os comportamentos inspirados na maneira como os peixes procuram os alimentos em interagem com o cardume. Nesse slide, a gente tem os três comportamentos direcionados mais importantes, que seria a procura, o agrupamento e o seguir. O primeiro comportamento é a busca, que a gente chama aqui de prey. Nesse comportamento, o peixe realiza uma busca aleatória local, observa as posições próximas e verifica se alguma delas apresenta uma condição melhor de alimento, que computacionalmente aqui para a gente significa ter um fittings melhor. Caso ele encontre uma posição melhor, então ele se desloca naquela direção. Segundo o comportamento que a gente tem, que é o agrupamento, chamado aqui para a gente de swarm, nesse caso o peixe observa os outros indivíduos que estão dentro da vizinhança dele e calcula o centro dessas posições. Então ele faz um deslocamento em direção a esse centro, desde que essa região seja promissora e que ela não esteja super lotada. Essa condição evita para a gente que os peixes se concentrem no lugar muito rapidamente. Terceiro comportamento que a gente tem é o seguir, o follow. Nesse comportamento, o peixe identifica qual vizinho apresenta o melhor resultado dentro da área de visão que ele tem. O vizinho funciona para a gente como líder local e o peixe se move na direção do vizinho. É importante destacar que o líder local, porque dentro da vizinhança observada, ele não é necessariamente o melhor indivíduo de todo o carlum. Esse comportamento, ele se complementa, uns três. Porque o prey realiza uma busca individual, o swarm aproveita a informação coletiva do grupo e o follow intensifica a busca em regiões que apresentam os bons resultados, que na teoria é para onde a gente vai sempre convergir. Então, assim, em conjunto, os três permitem para a gente equilibrar a exploração das novas regiões e aproveitar as melhores regiões que a gente já encontrou. O funcionamento desses comportamentos, eles dependem de alguns parâmetros de controle, estão aqui no próximo slide. Os parâmetros, eles determinam para a gente como que os peixes vão observar o ambiente e se movimentar pelo espaço de busca. O primeiro parâmetro, que é o visual, representa a distância máxima que um peixe consegue observar. Dentro dessa área que ele enxerga, que ele vai procurar novas posições e identificar os vizinhos. Um visual maior, ele permite observar uma região maior, mais ampla. Ele tende a favorecer a exploração global, mas em contrapartida, o visual menor faz o peixe analisar uma região mais estrita. Aí ele favorece para a gente uma busca mais detalhada. A gente vai divergir isso aí, dependendo do caso que a gente está buscando. Mas isso também não significa que um grande valor sempre vai encontrar um ótimo local. Ele vai aumentar a capacidade de exploração, mas da mesma maneira que um valor pequeno vai melhorar o refinamento local, ele pode aumentar o risco do algoritmo ficar preso numa solução local. Segundo o parâmetro que a gente tem aqui, é o step, que representa o tamanho máximo do deslocamento de um peixe em uma interação. A gente pode pensar que se o step for muito grande, o peixe pode avançar rápido, mas ele também pode passar direto por uma região que seria uma região de boa qualidade. A gente vai acabar perdendo ela. Se o step que a gente tem for muito pequeno, o movimento vai ser mais preciso, mas a convergência pode ficar mais lenta. Então o step controla o equilíbrio entre a velocidade e a precisão. O terceiro parâmetro que a gente tem é o delta. Ele é utilizado para controlar a lotação e aglomeração. Antes de entrar numa região, o peixe vai verificar se ela já possui indivíduos demais, porque isso vai ajudar a preservar a diversidade do cardume e evitar que os peixes se concentrem numa região prematoriamente do mesmo ponto. O quarto parâmetro que a gente tem é o try, try number, o número de sintativas. Determina quantas posições aleatórias o peixe pode testar durante uma busca individual. Se nenhuma posição dessas que ele buscou apresentar melhoria, o algoritmo vai precisar recorrer a outro movimento. Normalmente vai ser um deslocamento aleatório, a gente vai ver. Por último, a gente tem o N, que é o tamanho do cardume. Ele basicamente representa a quantidade total de peixe artificial que a gente vai ter. Uma população maior, ela consegue explorar mais regiões simultaneamente, mas ela também aumenta o custo computacional. Uma população menor, ela custa menos, porém ela apresenta pouca diversidade. Então a gente tem que ver que os parâmetros, eles precisam ser calibrados de acordo com cada problema que a gente tem. Nunca vai ter um conjunto de valores que seja sempre o melhor que vai atender todos os problemas. Com os parâmetros definidos, a gente pode então analisar detalhadamente o primeiro comportamento, que seria a procura do alimento. O instinto básico do peixe artificial é essa procura de alimento. Ele vai realizar uma busca, observar as posições próximas para verificar se alguma delas possuem uma quantidade maior de alimento. E uma qualidade melhor, segundo a nossa função objetivo, claro. O processo acontece em três etapas, basicamente. Primeiro, o peixe vai sortear uma posição aleatória dentro do campo visual. Essa posição, representada na fórmula por X, J, ela é apenas uma posição candidata, a gente não tem que ele vai andar para ela. O peixe não desloca imediatamente a partir que a gente pega essa posição X, J da função. Depois ele vai avaliar o fit dessa posição X, J. Se ele apresentar uma qualidade melhor do que a posição atual, que seria a nossa X, I, o peixe vai realizar um movimento para aquela direção. É importante a gente lembrar que o melhor fitness vai depender sempre do problema. Se a gente está buscando maximizar, a gente vai procurar um valor maior. Se a gente está buscando minimizar, a gente vai minimizar custo ou erro. O valor menor sempre vai ser o que a gente vai buscar. Em terceiro, se a posição sorteada não apresentar uma melhoria, o peixe vai sortear a outra posição, ele não vai fazer esse pulo para essa posição X, J. Ele vai sempre buscar essa posição no campo visual dele, como a gente viu lá em cima que ele tem um campo visual. E esse processo ele vai repetir até o limite que a gente viu lá em cima que tem o try number, que seria o número de tentativas. A gente tem aqui a equação de movimento em que X representa a nova posição do peixe, X é a posição atual, e X, J é a posição candidata que apresentou o resultado melhor. A diferença entre o nosso X, J e o X, I vai fornecer a direção do movimento. Ela é dividida pela norma representada. A gente tem um módulo para transformar o vetor em uma direção normalizada. Então significa para a gente que vai utilizar só a direção sem ter influência da direção, não deixando a distância original determinar o tamanho do nosso movimento. O parâmetro step vai limitar para a gente o tamanho máximo do deslocamento e o valor R é um número aleatório entre 0 e 1. Com esse número aleatório R que fica entre 0 e 1, o peixe sempre vai andar uma fração aleatória do step e não o step inteiro que a gente tem. Essa aleatoriedade que traz ela vai evitar para a gente que os movimentos sejam sempre idênticos e vai ajudar a preservar a diversidade. Basicamente, em resumo, a gente tem que se o comportamento do Prey ele vai sortear uma posição dentro do visual, avaliar a qualidade. Se ela for melhor avançar, a uma distância limitada pelo step naquela direção. Se não for melhor, ele vai buscar novamente a nova posição, avaliar ela se ela for melhor avança. Isso até atingiu o nosso try number. Enquanto o Prey está realizando uma busca individual, o próximo comportamento que a gente vai ter ele utiliza as informações da vizinhança. O agrupamento Swarm, ele representa a tendência dos peixes de permanecer próximo ao cardume. Essa aproximação vai proporcionar uma coesão e a proteção no comportamento natural. O algoritmo vai trazer para a gente o compartilhamento de informações entre várias soluções. O funcionamento vai acontecer aqui em quatro etapas. O peixe primeiro vai identificar todos os vizinhos que estão dentro do seu raio visual. Então ele não utiliza necessariamente todos os peixes da população. Ele vai considerar apenas os próximos o suficiente para fazer parte da sua vizinhança. Depois o algoritmo vai calcular o centro de massa dessas posições representado pelo nosso XC. Na prática esse centro ele é obtido fazendo a média das posições dos nossos vizinhos. Ele vai funcionar como um resumo da região ocupada pelo grupo. E como falar do peixe não vai se mover automaticamente, você vai aplicar a regra de aceitação com duas condições. A primeira condição é que o centro apresenta uma qualidade melhor do que a posição atual. Então ele precisa ter um fitness mais promissor. E a segunda é que essa região não esteja super lotada. Se a gente estiver num espaço lotado de peixe a gente não pode mandar mais um peixe para lá. A expressão de NFL é dividida por ele representando uma medida da proporção das densidades do peixe nessa vizinhança. Ela é comparada com o parâmetro delta que a gente viu lá atrás. Se a condição indicar que a região ainda não está congestionada, o movimento pode ser aceito. Nesse movimento ele vai utilizar a mesma ideia apresentada anteriormente, a direção normalizada e uma distância limitada pelo step. Se o centro não for melhor ou se a região estiver super lotada, que são os requisitos para o peixe não realizar o movimento, ele não vai agrupar. Nesse caso ele vai voltar e executar novamente o prey e procurar individualmente uma posição para ele. Essa verificação vai ser importante porque sem o controle de lotação os peixes podem vir a encerrar o ciclo muito cedo numa mesma região. Se a região corresponder apenas a uma solução local, o cardume pode ficar preso nela. Por isso que a gente tem um swarm que ele vai utilizar na informação coletiva, mas ele vai manter um mecanismo de diversidade. Ele só aceita seguir o centro quando existe qualidade suficiente, quando a região comporta os novos indivíduos. Em resumo, o que a gente pode extrair daqui seria a busca individual e a cooperação, porque o prey basicamente vai buscar posições melhores dentro do campo visual e o swarm vai vir utilizando o centro de vizinhança, sem permitir a super lotação. O comportamento final que a gente vai extrair da combinação disso vai depender diretamente dos valores, dos parâmetros, porque a gente tem que lembrar também sempre do Vel, que vai limitar o nosso step e do try number, que vai limitar o nosso número de tentativas. Olá a todos, eu me chamo Gustavo e eu vou continuar a nossa apresentação. Vou falar sobre o comportamento 3 e o comportamento 4 e como funciona, como o algoritmo junta tudo isso e faz para tomar decisões. O comportamento de seguir, ele tem a ideia central que é a seguinte, quando um peixe do cardume acha uma região boa, cheia de comida, essa informação não fica só com ele, ele se espalha para o resto do grupo, é o famoso seguir o líder. Na prática funciona assim, primeiro o peixe ele olha em volta dentro do raio de visão dele e identifica qual vizinho está no melhor lugar, ou seja, quem está com mais comida. Esse vizinho a gente chama de líder local, aí entra a regra de aceitação. O peixe não segue de qualquer jeito, ele só vai atrás do líder se duas coisas forem verdade ao mesmo tempo, se o lugar do líder realmente for melhor que o dele agora e se aquela região não estiver lotada de peixes. Se estiver muito cheio, não compensa ir para lá e se não vale a pena seguir ninguém, ele simplesmente volta a procurar comida sozinho, que é o comportamento básico. Vale destacar uma diferença principal aqui do seguir e do agrupar. Eles parecem iguais, mas o agrupar, o peixe vai para o centro do grupo, para a média de todo mundo, já no seguir ele vai atrás de um peixe específico, o que teve mais sucesso de todos, ou seja, um busca o meio do grupo, o outro busca o melhor indivíduo. O comportamento 4, que é o leap, a gente pensa nele como um plano de emergência. Se o peixe tentou seguir, tentou se agrupar, tentou procurar comida sozinho e nada disso deu certo, ninguém achou nada melhor, ele dá um salto aleatório, um pulo cego para um lugar qualquer do espaço. E isso não é uma aleatoriedade à toa, tem um motivo que esse salto serve para evitar que o peixe fique parado, travado num canto ruim. Muitas vezes é justamente esse pulo que faz ele descobrir uma região nova no mapa que ninguém tinha explorado ainda e impede também que o cardume de peixes ele fique preso num ótimo local. E sobre o quadro de avisos, o bulletin board, ele funciona como a memória global do algoritmo, ele funciona como um placar. Sempre que qualquer peixe encontra a melhor posição de toda a simulação até ali, essa posição fica registrada nesse quadro. E o detalhe importante é que essa posição ela não se perde quando fica registrada nesse quadro. Mesmo que depois o cardume inteiro nade para longe e piore, o melhor resultado ainda continua guardado. No fim, esse valor salvo que o algoritmo entrega como resposta. Agora, falando sobre o fluxo e a lógica de decisão, como que o peixe vai decidir qual usar a cada rodada. Essa aqui é a hierarquia de escolha. O peixe ele faz um teste antes de se mover. Primeiro ele calcula se eu seguisse o líder, quanta comida eu conseguiria. Depois calcula a mesma coisa para o agrupar. E se eu fosse para o centro do grupo, seria melhor? Ou seja, ele simula as duas opções na cabeça antes de agir. E com esses dois resultados na mão, ele compara e escolhe o que dá mais comida, executação e executação vencedora. E se as duas falharem, se nenhuma melhorar a situação, ou se estiver tudo lotado, aí ele cai naquele plano B que a gente já viu, que é o que ele volta a procurar sozinho. E se nem isso resolver, aí ele dá o salto, aleatório. No finalzinho de tudo, o quadro de aviso é atualizado com o melhor resultado e isso se repete para cada peixe em cada interação. Agora falando sobre o pseudocódigo, ele funciona em quatro etapas. Ele começa na inicialização, a gente define os parâmetros, que são o número de peixes, o visual, o passo, a lotação e o número de tentativas. Espalha os peixes aleatoriamente para o espaço, e em seguida avalia cada um para ver quem está melhor e já registra o melhor global de largada. Agora no passo 3, que é o loop principal, é que entra o laço, que é o coração do algoritmo, e fica repetindo até bater o limite de interações ou chegar no resultado bom o suficiente. Dentro dele, para cada peixe, é sempre a mesma sequência. Localiza os vizinhos, simula a grupar e o seguir, executa a melhor opção, e se falhar, recorre ao procurar ou ao salto, sempre atualizando o quadro de aviso. Quando o laço termina, o algoritmo retorna à melhor solução que ficou guardada na memória. O fluxo do algoritmo segue exatamente o pseudocódigo, ele não muda nada do pseudocódigo. Ou seja, vem a inicialização, que a gente cria a população de peixes espalhadas no espaço, média qualidade de cada um, vem a interação, que para cada peixe, o algoritmo olha os vizinhos dentro do campo de visão, para decidir qual estratégia usar. Aí vem a avaliação, que é aquela ordem que a gente já comentou, que é o agrupar e o seguir, primeiro, se falhar, tenta procurar, e se falhar várias vezes, aí sim vem o salto aleatório. Por último, é a atualização do quadro e do melhor resultado, das posições e do melhor resultado. E isso ele assim fechando o ciclo antes de começar tudo de novo. E é isso da parte do algoritmo em si, e muito obrigado. Olá a todos, vou comentar agora sobre os parâmetros do algoritmo. Então, basicamente, o desempenho desse algoritmo, ele depende de equilibrar duas coisas principais, que é explorar o espaço e fazer o refinamento da busca. Então, se a gente usa parâmetros maiores de visual e de step, os peixes cobrem mais espaço rápido. Isso é vantajoso no começo, porque ajuda a encontrar as melhores áreas. Já se o visual e o step forem em valores menores, esse movimento fica mais detalhado e isso já é vantajoso no final da busca. Então, o ideal é usar parâmetros adaptativos que vão diminuindo com o tempo. Aqui a gente tem um gráfico de convergência. A gente pode reparar que o erro cai de forma muito brusca nas primeiras interações, e depois ele vai estabilizando, chegando perto do ótimo global. Então, nesse exemplo aqui, usando a função esfera, o objetivo era justamente alcançar o ponto zero. Aqui trouxemos alguns prós e contras. Então, a principal vantagem é que esse curitiba não exige derivadas matemáticas. Então, ele lida bem com funções mais complexas e ele foge também de armar de ilhas, tipo mínimos locais. E o lado ruim é a questão do custo computacional, porque ele fica calculando a distância dos vizinhos e vai fazendo tentativas toda hora, e isso é pesado para o processador. E além disso, ele é meio lento também para refinar as últimas casas decimais e envolve ajustar muitos parâmetros. Vou comentar um pouco sobre as aplicações na indústria. Então, essa estratégia é usada no treinamento de redes neurais no lugar da estratégia de gradiente descendente. É usado também para fazer segmentação de imagens, superando até algoritmos como o CAMINS. Na área de redes, ela é usada para posicionar antenas, economizando energia. E na área de logística, ajuda a agenda tarefas em fábricas e organizar rotas de navios e importos. Agora, na conclusão, esse modelo pega comportamentos simples, locais, tipo procurar, agrupar, e acaba transformando isso numa estratégia muito forte. No algoritmo Cada Peixe, ele é uma solução, e o alimento representa a qualidade. O quadro de avisos guarda a melhor solução que o grupo achou. Então, no final das contas, a inteligência coletiva mostra que o todo é muito mais importante do que a simples soma das partes. Obrigado, pessoal.
+
+--- Transcrição com marcação de tempo ---
+
+[00:00:00.000 -> 00:00:04.640] Olá a todos, vou começar apresentando o nosso trabalho de inteligência computacional
+[00:00:04.640 -> 00:00:08.240] que aborda especificamente a parte de inteligência coletiva e de enxame.
+[00:00:08.240 -> 00:00:14.480] Vamos para isso escolher o nosso algoritmo que é o algoritmo baseado em cardumes de peixes.
+[00:00:14.480 -> 00:00:19.840] Em inglês tem a sigla FSA que corresponde a artificial fish swarm algorithm.
+[00:00:19.840 -> 00:00:28.400] Então, nosso grupo é composto por mim, Ives, meus colegas Guilherme, o Antônio e o Gustavo.
+[00:00:28.880 -> 00:00:33.760] Nessa primeira parte da apresentação aqui eu vou falar um pouco, contextualizar mais o problema
+[00:00:33.760 -> 00:00:38.640] que a gente está tentando resolver e explicar como a gente busca a inspiração na biologia
+[00:00:38.640 -> 00:00:42.960] para criar soluções computacionais de otimização.
+[00:00:42.960 -> 00:00:51.600] Em seguida, meus colegas vão falar mais sobre a parte matemática do código em si
+[00:00:51.600 -> 00:00:54.000] e como o fogo funciona, enfim.
+[00:00:54.960 -> 00:00:59.920] Bom, para entender melhor o IFSA, a gente precisa primeiro olhar para a natureza.
+[00:00:59.920 -> 00:01:06.960] Então, a evolução biológica, ela optimizou ao longo do tempo as sobrevivências de espécies
+[00:01:06.960 -> 00:01:08.640] ao longo de milhões de anos.
+[00:01:08.640 -> 00:01:14.160] Então, na natureza, os peixes exploram vastas áreas aquáticas,
+[00:01:14.160 -> 00:01:18.160] sempre em busca da maior concentração de nutrientes possível naquele lugar.
+[00:01:18.160 -> 00:01:23.920] Então, eles vão aprender que fazer isso sozinho é muito perigoso e ineficiente também.
+[00:01:24.400 -> 00:01:27.920] Então, para isso, eles tendem a nadar mais em cardumes.
+[00:01:27.920 -> 00:01:32.160] E o cardume aumenta drasticamente a proteção contra os piradores
+[00:01:32.160 -> 00:01:35.120] e vai facilitar muito mais a localização da comida.
+[00:01:35.120 -> 00:01:40.880] Isso vai estar procurando um número de peixes muito maior, então vai ser muito mais eficiente.
+[00:01:42.240 -> 00:01:46.560] Porém, tem um detalhe bem crucial aí que dentro desse cardume,
+[00:01:46.560 -> 00:01:49.760] os peixes eles mantêm uma distância bem segura dos outros.
+[00:01:49.920 -> 00:01:56.880] Isso aí vai servir para evitar colisões e para evitar que a comida de uma pequena região,
+[00:01:56.880 -> 00:02:01.200] ela não se esgote instantaneamente por causa de superlotação dos peixes.
+[00:02:01.200 -> 00:02:06.720] Então, o IFSA, ele faz exatamente isso.
+[00:02:06.720 -> 00:02:10.720] Ele vai transformar esse comportamento coletivo biológico
+[00:02:10.720 -> 00:02:13.600] em uma forma poderosa de metaurística.
+[00:02:13.840 -> 00:02:20.080] Então, ou seja, ele vai usar essas mesmas regras de busca e agrupamento de desvio
+[00:02:20.080 -> 00:02:24.640] para otimizar os problemas matemáticos mais complexos de forma muito mais eficiente.
+[00:02:26.000 -> 00:02:30.400] Então, passando o slide aqui, falando um pouco da inteligência coletiva,
+[00:02:31.600 -> 00:02:34.000] onde a gente usa isso? Na computação, né?
+[00:02:34.560 -> 00:02:37.120] Então, a gente usa mais na área de otimização.
+[00:02:37.120 -> 00:02:38.960] Porque o problema de otimização é o quê?
+[00:02:38.960 -> 00:02:41.840] Ele consiste em encontrar a melhor solução possível para uma situação
+[00:02:42.800 -> 00:02:48.080] o que matematicamente ele vai significar maximizar ou minimizar uma função objetivo.
+[00:02:49.280 -> 00:02:51.040] Vamos tentar, vamos propor um cenário aqui.
+[00:02:51.040 -> 00:02:56.320] Imagine a gente tentar achar uma rota, achar a menor rota de entrega,
+[00:02:56.320 -> 00:03:00.560] o menor custo de produção ou a melhor configuração para uma rede neural.
+[00:03:00.560 -> 00:03:02.640] A grande dificuldade vai ser que no mundo real
+[00:03:04.960 -> 00:03:07.920] os espaços de busca vão ser gigantescos.
+[00:03:08.080 -> 00:03:13.200] Ou seja, muitas vezes eles vão ser descontinuos ou cheios de locais mínimos,
+[00:03:13.200 -> 00:03:17.600] sabe, os mínimos locais, que são aquelas soluções que parecem boas,
+[00:03:17.600 -> 00:03:19.440] mas não são a melhor de todas, possível.
+[00:03:20.320 -> 00:03:24.000] Então, os métodos clássicos, eles vão ser baseados mais na força bruta
+[00:03:24.560 -> 00:03:26.000] ou gradiente descendente.
+[00:03:26.960 -> 00:03:31.440] Eles vão ser, eles vão acostumar a ficar presos nesses mesmos locais
+[00:03:31.440 -> 00:03:32.960] ou vão ser mais lentos que os outros.
+[00:03:35.200 -> 00:03:37.520] E aí que vai entrar a inteligência coletiva.
+[00:03:37.920 -> 00:03:41.280] Que a nossa resposta praticamente para esse problema
+[00:03:41.280 -> 00:03:44.800] vai ser utilizar uma população de agentes simples
+[00:03:44.800 -> 00:03:48.480] que exploram, vão explorar mais o ambiente em paralelo.
+[00:03:50.000 -> 00:03:53.280] E aqui vai o conceito mais importante,
+[00:03:53.280 -> 00:03:54.960] vou dizer assim da nossa apresentação,
+[00:03:54.960 -> 00:03:57.840] que vai ser que nenhum agente, ele vai possuir uma relação,
+[00:03:57.840 -> 00:04:00.960] uma solução global sozinho.
+[00:04:01.760 -> 00:04:04.160] Então, a inteligência coletiva não está só no indivíduo,
+[00:04:04.240 -> 00:04:08.800] emerge uma comunicação e da repetição de decisões locais
+[00:04:08.800 -> 00:04:12.000] que vão ser tomadas de todos os agentes ao mesmo tempo.
+[00:04:14.160 -> 00:04:16.240] E vamos trazer isso, essa ideia que acabei de falar,
+[00:04:16.240 -> 00:04:18.240] para o nosso algoritmo da ideia do FSA,
+[00:04:18.240 -> 00:04:20.560] a FSA, do cardemio de peixes.
+[00:04:20.560 -> 00:04:23.120] Então, cada peixe artificial, ele vai ter um vetor
+[00:04:23.120 -> 00:04:25.840] que vai representar uma solução candidata para o problema.
+[00:04:26.960 -> 00:04:30.720] Esse peixe vai observar apenas a sua vizinhança imediata,
+[00:04:30.720 -> 00:04:32.720] quem está do lado dele mais perto.
+[00:04:32.880 -> 00:04:38.400] E vai escolher um comportamento com base no que ele vê
+[00:04:39.280 -> 00:04:42.560] e também se mover para uma posição potencialmente melhor.
+[00:04:43.760 -> 00:04:46.400] Então, ao longo do tempo, a inteligência vai emergir
+[00:04:52.480 -> 00:04:58.000] e todo o cardume vai convergir para a solução mais ideal, mais ótima.
+[00:04:58.560 -> 00:05:02.160] E falando um pouco agora da metáfora biológica,
+[00:05:03.600 -> 00:05:10.320] eu vou falar um pouco mais sobre como consolidar essa ponte
+[00:05:10.320 -> 00:05:12.240] entre o mundo real e o computador
+[00:05:12.240 -> 00:05:16.800] através dessa metáfora de biologia e computação.
+[00:05:18.320 -> 00:05:23.360] Como a gente traduz isso para via marinha, ou linha de código,
+[00:05:23.360 -> 00:05:26.800] que vai comentar um pouco mais para frente sobre algoritmo,
+[00:05:26.800 -> 00:05:28.640] um pouco mais para frente sobre o algoritmo em si,
+[00:05:28.640 -> 00:05:33.200] mas como a gente traduz essa parte da biologia para o código.
+[00:05:34.080 -> 00:05:37.040] Primeiro, a busca de alimento, então, um algoritmo,
+[00:05:37.040 -> 00:05:39.680] uma quantidade de nutrientes em uma área
+[00:05:39.680 -> 00:05:42.720] se torna o valor da nossa função objetivo,
+[00:05:42.720 -> 00:05:44.320] também que a gente chama de fitness,
+[00:05:45.280 -> 00:05:50.880] e o peixe quer achar o ponto onde a função tem o melhor,
+[00:05:50.880 -> 00:05:53.520] onde ele vai achar a posição que tem o melhor resultado,
+[00:05:53.520 -> 00:05:54.720] a função que tem o melhor resultado.
+[00:05:54.720 -> 00:06:00.000] Depois, a proteção e o extinto do cardume,
+[00:06:00.000 -> 00:06:03.200] então no algoritmo eles tornam mais os comportamentos
+[00:06:03.200 -> 00:06:04.960] que a gente chama de swarming,
+[00:06:04.960 -> 00:06:07.360] que é o agrupar e following, que é o de seguir,
+[00:06:07.360 -> 00:06:09.280] que mais para frente eu vou estar explicando,
+[00:06:09.280 -> 00:06:12.320] por mais detalhado aqui, é isso,
+[00:06:12.320 -> 00:06:15.200] que é onde o peixe praticamente vai copiar a direção do vizinho
+[00:06:15.200 -> 00:06:16.960] que ele está obtendo os resultados melhores.
+[00:06:19.760 -> 00:06:24.480] E por último, e terceiro, a gente tem o espaço seguro,
+[00:06:24.720 -> 00:06:28.400] que para evitar colesões de um peixe com o outro e congestionamento,
+[00:06:28.400 -> 00:06:31.440] o algoritmo vai usar um parâmetro de limitação,
+[00:06:32.320 -> 00:06:34.640] que a gente chama de fator de aglomeração,
+[00:06:34.640 -> 00:06:36.560] ou grounding factor, no inglês.
+[00:06:38.080 -> 00:06:41.520] Então, se muitos peixes estiverem no mesmo ponto do gráfico,
+[00:06:41.520 -> 00:06:43.600] eles vão ser forçados a se afastar,
+[00:06:43.600 -> 00:06:48.720] o que vai garantir o algoritmo continuar explorando novas áreas
+[00:06:48.720 -> 00:06:49.520] e não trave.
+[00:06:50.480 -> 00:06:55.040] E, basicamente resumindo, a tradução para o computador
+[00:06:55.040 -> 00:06:57.840] vai mostrar como que a sobrevivência do cargum,
+[00:06:57.840 -> 00:07:01.360] ela depende mais de regras locais muito simples,
+[00:07:01.360 -> 00:07:04.000] mas que geram um comportamento mais coletivo
+[00:07:04.000 -> 00:07:06.160] de busca extremamente complexo e robusto.
+[00:07:08.720 -> 00:07:12.960] Agora, eu vou falar só por cima aqui da representação matemática,
+[00:07:14.400 -> 00:07:17.120] porque como a gente exatamente transforma esse conceito biológico
+[00:07:17.200 -> 00:07:19.280] em números e variáveis para o algoritmo,
+[00:07:20.080 -> 00:07:21.920] e é muito mais simples do que parece.
+[00:07:22.720 -> 00:07:27.440] Primeiro, o peixe, no nosso código, no algoritmo em si, no caso,
+[00:07:28.240 -> 00:07:29.840] o peixe não é um objeto complexo,
+[00:07:29.840 -> 00:07:32.560] mas sim uma solução candidata para o problema.
+[00:07:33.200 -> 00:07:36.160] Ele vai ser representado com um vetor de posição no espaço de busca.
+[00:07:38.560 -> 00:07:42.320] Por exemplo, se o nosso problema tem várias dimensões,
+[00:07:42.880 -> 00:07:46.320] a posição do peixe é um vetor x
+[00:07:46.320 -> 00:07:48.160] que vai guardar esses valores.
+[00:07:49.040 -> 00:07:51.680] Em segundo, a representação da comida dos peixes.
+[00:07:52.640 -> 00:07:54.800] Então, a posição de alimento na posição onde o peixe está
+[00:07:54.800 -> 00:07:57.040] representa a qualidade daquela solução
+[00:07:57.040 -> 00:07:59.280] que vai ser validada para nossa função objetivo.
+[00:08:00.480 -> 00:08:07.520] O algoritmo quer mostrar como usa uma função que a gente chama de esfera.
+[00:08:08.080 -> 00:08:12.320] Nela, o objetivo principal do cardume vai ser minimizar o erro,
+[00:08:12.320 -> 00:08:16.000] ou seja, a maior concentração de comida corresponde ao valor zero.
+[00:08:16.000 -> 00:08:19.360] Quanto mais perto do zero, mais alimentado aquele peixe está.
+[00:08:21.040 -> 00:08:25.360] E, por fim, para que os comportamentos do cardume funcionem
+[00:08:25.360 -> 00:08:27.360] de uma maneira bem melhor,
+[00:08:27.360 -> 00:08:30.080] os peixes precisam saber a distância que ele está entre eles,
+[00:08:30.080 -> 00:08:34.320] para não ter aquele problema de superlotação e conflito,
+[00:08:35.280 -> 00:08:35.840] condições.
+[00:08:36.640 -> 00:08:39.760] Então, para isso, o algoritmo vai calcular a distância clássica
+[00:08:39.760 -> 00:08:41.120] entre os dois pontos,
+[00:08:41.120 -> 00:08:43.680] que a gente pode chamar isso de distância euclidiana.
+[00:08:44.640 -> 00:08:47.840] Então, com esses três pilares matemáticos que eu falei,
+[00:08:47.840 -> 00:08:53.440] que é o peixe, a comida e a distância,
+[00:08:53.440 -> 00:08:58.240] os peixes vão estar mais prontos para começar a nadar.
+[00:09:01.040 -> 00:09:02.560] Bom, é basicamente isso,
+[00:09:02.560 -> 00:09:05.360] sobre a metáfora que eu falei, a introdução,
+[00:09:05.360 -> 00:09:07.200] metáfora e a apresentação matemática.
+[00:09:09.280 -> 00:09:12.080] E agora, vou passar para o Guilherme
+[00:09:12.080 -> 00:09:14.800] para falar um pouco mais da base do algoritmo em si.
+[00:09:15.920 -> 00:09:18.160] Dando continuidade à apresentação,
+[00:09:18.160 -> 00:09:21.840] agora a gente vai entrar na base de funcionamento do EFSA.
+[00:09:22.720 -> 00:09:26.000] O algoritmo basicamente utiliza os comportamentos inspirados
+[00:09:26.000 -> 00:09:28.640] na maneira como os peixes procuram os alimentos
+[00:09:28.640 -> 00:09:30.000] em interagem com o cardume.
+[00:09:30.960 -> 00:09:33.040] Nesse slide, a gente tem os três comportamentos
+[00:09:33.040 -> 00:09:34.720] direcionados mais importantes,
+[00:09:34.720 -> 00:09:38.000] que seria a procura, o agrupamento e o seguir.
+[00:09:38.880 -> 00:09:41.040] O primeiro comportamento é a busca,
+[00:09:41.040 -> 00:09:42.800] que a gente chama aqui de prey.
+[00:09:42.800 -> 00:09:46.480] Nesse comportamento, o peixe realiza uma busca aleatória local,
+[00:09:46.480 -> 00:09:49.280] observa as posições próximas e verifica se alguma delas
+[00:09:49.280 -> 00:09:51.840] apresenta uma condição melhor de alimento,
+[00:09:51.840 -> 00:09:53.600] que computacionalmente aqui para a gente
+[00:09:53.600 -> 00:09:55.680] significa ter um fittings melhor.
+[00:09:55.680 -> 00:09:57.520] Caso ele encontre uma posição melhor,
+[00:09:57.520 -> 00:09:59.360] então ele se desloca naquela direção.
+[00:10:00.160 -> 00:10:01.600] Segundo o comportamento que a gente tem,
+[00:10:01.600 -> 00:10:05.120] que é o agrupamento, chamado aqui para a gente de swarm,
+[00:10:05.120 -> 00:10:07.440] nesse caso o peixe observa os outros indivíduos
+[00:10:07.440 -> 00:10:09.360] que estão dentro da vizinhança dele
+[00:10:09.440 -> 00:10:11.200] e calcula o centro dessas posições.
+[00:10:11.760 -> 00:10:14.880] Então ele faz um deslocamento em direção a esse centro,
+[00:10:14.880 -> 00:10:16.720] desde que essa região seja promissora
+[00:10:16.720 -> 00:10:18.240] e que ela não esteja super lotada.
+[00:10:18.800 -> 00:10:20.560] Essa condição evita para a gente
+[00:10:20.560 -> 00:10:23.280] que os peixes se concentrem no lugar muito rapidamente.
+[00:10:24.080 -> 00:10:28.640] Terceiro comportamento que a gente tem é o seguir, o follow.
+[00:10:28.640 -> 00:10:30.720] Nesse comportamento, o peixe identifica
+[00:10:30.720 -> 00:10:34.000] qual vizinho apresenta o melhor resultado
+[00:10:34.000 -> 00:10:35.440] dentro da área de visão que ele tem.
+[00:10:36.480 -> 00:10:38.880] O vizinho funciona para a gente como líder local
+[00:10:38.880 -> 00:10:41.280] e o peixe se move na direção do vizinho.
+[00:10:42.000 -> 00:10:44.320] É importante destacar que o líder local,
+[00:10:44.320 -> 00:10:46.960] porque dentro da vizinhança observada,
+[00:10:46.960 -> 00:10:49.680] ele não é necessariamente o melhor indivíduo de todo o carlum.
+[00:10:50.720 -> 00:10:53.120] Esse comportamento, ele se complementa, uns três.
+[00:10:54.640 -> 00:10:57.520] Porque o prey realiza uma busca individual,
+[00:10:57.520 -> 00:11:00.880] o swarm aproveita a informação coletiva do grupo
+[00:11:00.880 -> 00:11:03.680] e o follow intensifica a busca em regiões
+[00:11:03.680 -> 00:11:05.200] que apresentam os bons resultados,
+[00:11:05.840 -> 00:11:08.240] que na teoria é para onde a gente vai sempre convergir.
+[00:11:09.520 -> 00:11:12.960] Então, assim, em conjunto, os três permitem para a gente
+[00:11:12.960 -> 00:11:15.120] equilibrar a exploração das novas regiões
+[00:11:15.120 -> 00:11:18.000] e aproveitar as melhores regiões que a gente já encontrou.
+[00:11:18.960 -> 00:11:20.800] O funcionamento desses comportamentos,
+[00:11:20.800 -> 00:11:24.880] eles dependem de alguns parâmetros de controle,
+[00:11:24.880 -> 00:11:26.560] estão aqui no próximo slide.
+[00:11:27.760 -> 00:11:30.000] Os parâmetros, eles determinam para a gente
+[00:11:30.000 -> 00:11:32.640] como que os peixes vão observar o ambiente
+[00:11:32.640 -> 00:11:34.960] e se movimentar pelo espaço de busca.
+[00:11:34.960 -> 00:11:37.040] O primeiro parâmetro, que é o visual,
+[00:11:37.040 -> 00:11:40.080] representa a distância máxima que um peixe consegue observar.
+[00:11:41.360 -> 00:11:43.120] Dentro dessa área que ele enxerga,
+[00:11:43.120 -> 00:11:44.960] que ele vai procurar novas posições
+[00:11:44.960 -> 00:11:46.160] e identificar os vizinhos.
+[00:11:46.960 -> 00:11:51.280] Um visual maior, ele permite observar uma região maior, mais ampla.
+[00:11:51.280 -> 00:11:54.160] Ele tende a favorecer a exploração global,
+[00:11:54.160 -> 00:11:56.080] mas em contrapartida, o visual menor
+[00:11:56.080 -> 00:11:59.280] faz o peixe analisar uma região mais estrita.
+[00:11:59.280 -> 00:12:01.680] Aí ele favorece para a gente uma busca mais detalhada.
+[00:12:01.680 -> 00:12:03.600] A gente vai divergir isso aí,
+[00:12:03.600 -> 00:12:05.360] dependendo do caso que a gente está buscando.
+[00:12:06.320 -> 00:12:08.560] Mas isso também não significa que um grande valor
+[00:12:08.560 -> 00:12:10.480] sempre vai encontrar um ótimo local.
+[00:12:10.480 -> 00:12:12.880] Ele vai aumentar a capacidade de exploração,
+[00:12:14.480 -> 00:12:17.680] mas da mesma maneira que um valor pequeno
+[00:12:17.680 -> 00:12:19.760] vai melhorar o refinamento local,
+[00:12:19.760 -> 00:12:21.440] ele pode aumentar o risco do algoritmo
+[00:12:21.440 -> 00:12:23.440] ficar preso numa solução local.
+[00:12:24.320 -> 00:12:26.000] Segundo o parâmetro que a gente tem aqui,
+[00:12:26.000 -> 00:12:28.480] é o step, que representa o tamanho máximo
+[00:12:28.480 -> 00:12:30.960] do deslocamento de um peixe em uma interação.
+[00:12:32.000 -> 00:12:34.320] A gente pode pensar que se o step for muito grande,
+[00:12:34.400 -> 00:12:36.000] o peixe pode avançar rápido,
+[00:12:36.000 -> 00:12:38.240] mas ele também pode passar direto por uma região
+[00:12:38.240 -> 00:12:40.320] que seria uma região de boa qualidade.
+[00:12:40.320 -> 00:12:41.760] A gente vai acabar perdendo ela.
+[00:12:42.560 -> 00:12:45.280] Se o step que a gente tem for muito pequeno,
+[00:12:45.280 -> 00:12:47.120] o movimento vai ser mais preciso,
+[00:12:47.120 -> 00:12:49.040] mas a convergência pode ficar mais lenta.
+[00:12:49.680 -> 00:12:51.280] Então o step controla o equilíbrio
+[00:12:51.280 -> 00:12:52.880] entre a velocidade e a precisão.
+[00:12:53.760 -> 00:12:56.400] O terceiro parâmetro que a gente tem é o delta.
+[00:12:56.400 -> 00:12:59.840] Ele é utilizado para controlar a lotação
+[00:12:59.840 -> 00:13:01.200] e aglomeração.
+[00:13:01.200 -> 00:13:02.560] Antes de entrar numa região,
+[00:13:02.560 -> 00:13:06.240] o peixe vai verificar se ela já possui indivíduos demais,
+[00:13:06.240 -> 00:13:10.240] porque isso vai ajudar a preservar a diversidade do cardume
+[00:13:10.240 -> 00:13:12.960] e evitar que os peixes se concentrem
+[00:13:12.960 -> 00:13:15.280] numa região prematoriamente do mesmo ponto.
+[00:13:16.080 -> 00:13:18.480] O quarto parâmetro que a gente tem é o try,
+[00:13:18.480 -> 00:13:20.720] try number, o número de sintativas.
+[00:13:21.280 -> 00:13:23.200] Determina quantas posições aleatórias
+[00:13:23.200 -> 00:13:26.000] o peixe pode testar durante uma busca individual.
+[00:13:26.640 -> 00:13:29.200] Se nenhuma posição dessas que ele buscou
+[00:13:29.200 -> 00:13:30.400] apresentar melhoria,
+[00:13:30.480 -> 00:13:33.280] o algoritmo vai precisar recorrer a outro movimento.
+[00:13:33.280 -> 00:13:35.760] Normalmente vai ser um deslocamento aleatório, a gente vai ver.
+[00:13:36.560 -> 00:13:40.400] Por último, a gente tem o N, que é o tamanho do cardume.
+[00:13:40.400 -> 00:13:42.640] Ele basicamente representa a quantidade total
+[00:13:42.640 -> 00:13:44.240] de peixe artificial que a gente vai ter.
+[00:13:45.120 -> 00:13:46.640] Uma população maior,
+[00:13:46.640 -> 00:13:49.840] ela consegue explorar mais regiões simultaneamente,
+[00:13:49.840 -> 00:13:52.560] mas ela também aumenta o custo computacional.
+[00:13:52.560 -> 00:13:54.640] Uma população menor, ela custa menos,
+[00:13:54.640 -> 00:13:56.480] porém ela apresenta pouca diversidade.
+[00:13:57.440 -> 00:13:59.440] Então a gente tem que ver que os parâmetros,
+[00:13:59.520 -> 00:14:02.000] eles precisam ser calibrados de acordo com cada problema
+[00:14:02.000 -> 00:14:03.200] que a gente tem.
+[00:14:03.200 -> 00:14:05.520] Nunca vai ter um conjunto de valores
+[00:14:05.520 -> 00:14:08.240] que seja sempre o melhor que vai atender todos os problemas.
+[00:14:09.200 -> 00:14:10.560] Com os parâmetros definidos,
+[00:14:10.560 -> 00:14:13.040] a gente pode então analisar detalhadamente
+[00:14:13.040 -> 00:14:14.320] o primeiro comportamento,
+[00:14:14.320 -> 00:14:17.040] que seria a procura do alimento.
+[00:14:19.280 -> 00:14:21.440] O instinto básico do peixe artificial
+[00:14:21.440 -> 00:14:22.640] é essa procura de alimento.
+[00:14:22.640 -> 00:14:25.920] Ele vai realizar uma busca, observar as posições próximas
+[00:14:25.920 -> 00:14:27.440] para verificar se alguma delas possuem
+[00:14:27.440 -> 00:14:28.960] uma quantidade maior de alimento.
+[00:14:29.760 -> 00:14:31.200] E uma qualidade melhor,
+[00:14:31.200 -> 00:14:33.120] segundo a nossa função objetivo, claro.
+[00:14:33.840 -> 00:14:36.800] O processo acontece em três etapas, basicamente.
+[00:14:36.800 -> 00:14:39.200] Primeiro, o peixe vai sortear uma posição aleatória
+[00:14:39.200 -> 00:14:40.800] dentro do campo visual.
+[00:14:40.800 -> 00:14:44.400] Essa posição, representada na fórmula por X, J,
+[00:14:44.400 -> 00:14:46.400] ela é apenas uma posição candidata,
+[00:14:46.400 -> 00:14:48.400] a gente não tem que ele vai andar para ela.
+[00:14:49.040 -> 00:14:51.840] O peixe não desloca imediatamente
+[00:14:51.840 -> 00:14:53.920] a partir que a gente pega essa posição X, J da função.
+[00:14:54.720 -> 00:14:57.600] Depois ele vai avaliar o fit dessa posição X, J.
+[00:14:58.080 -> 00:15:02.240] Se ele apresentar uma qualidade melhor
+[00:15:02.240 -> 00:15:04.960] do que a posição atual, que seria a nossa X, I,
+[00:15:04.960 -> 00:15:07.120] o peixe vai realizar um movimento para aquela direção.
+[00:15:07.840 -> 00:15:08.880] É importante a gente lembrar
+[00:15:08.880 -> 00:15:11.520] que o melhor fitness vai depender sempre do problema.
+[00:15:11.520 -> 00:15:13.440] Se a gente está buscando maximizar,
+[00:15:13.440 -> 00:15:15.040] a gente vai procurar um valor maior.
+[00:15:15.040 -> 00:15:16.880] Se a gente está buscando minimizar,
+[00:15:16.880 -> 00:15:19.520] a gente vai minimizar custo ou erro.
+[00:15:19.520 -> 00:15:21.680] O valor menor sempre vai ser o que a gente vai buscar.
+[00:15:23.200 -> 00:15:25.280] Em terceiro, se a posição sorteada
+[00:15:25.280 -> 00:15:26.880] não apresentar uma melhoria,
+[00:15:27.040 -> 00:15:28.400] o peixe vai sortear a outra posição,
+[00:15:28.400 -> 00:15:31.040] ele não vai fazer esse pulo para essa posição X, J.
+[00:15:31.920 -> 00:15:34.480] Ele vai sempre buscar essa posição no campo visual dele,
+[00:15:34.480 -> 00:15:36.640] como a gente viu lá em cima que ele tem um campo visual.
+[00:15:37.360 -> 00:15:40.080] E esse processo ele vai repetir até o limite
+[00:15:40.080 -> 00:15:42.080] que a gente viu lá em cima que tem o try number,
+[00:15:42.080 -> 00:15:43.440] que seria o número de tentativas.
+[00:15:45.120 -> 00:15:47.840] A gente tem aqui a equação de movimento
+[00:15:47.840 -> 00:15:50.560] em que X representa a nova posição do peixe,
+[00:15:50.560 -> 00:15:52.480] X é a posição atual,
+[00:15:52.480 -> 00:15:55.520] e X, J é a posição candidata
+[00:15:55.520 -> 00:15:57.120] que apresentou o resultado melhor.
+[00:15:57.840 -> 00:16:00.640] A diferença entre o nosso X, J e o X, I
+[00:16:00.640 -> 00:16:02.320] vai fornecer a direção do movimento.
+[00:16:02.960 -> 00:16:06.160] Ela é dividida pela norma representada.
+[00:16:06.960 -> 00:16:08.320] A gente tem um módulo
+[00:16:08.320 -> 00:16:10.880] para transformar o vetor em uma direção normalizada.
+[00:16:10.880 -> 00:16:12.640] Então significa para a gente
+[00:16:12.640 -> 00:16:14.240] que vai utilizar só a direção
+[00:16:15.120 -> 00:16:17.280] sem ter influência da direção,
+[00:16:18.720 -> 00:16:20.160] não deixando a distância original
+[00:16:20.160 -> 00:16:23.120] determinar o tamanho do nosso movimento.
+[00:16:24.080 -> 00:16:27.360] O parâmetro step vai limitar para a gente
+[00:16:27.360 -> 00:16:28.960] o tamanho máximo do deslocamento
+[00:16:29.840 -> 00:16:32.480] e o valor R é um número aleatório entre 0 e 1.
+[00:16:33.520 -> 00:16:40.960] Com esse número aleatório R que fica entre 0 e 1,
+[00:16:40.960 -> 00:16:44.560] o peixe sempre vai andar uma fração aleatória do step
+[00:16:44.560 -> 00:16:46.560] e não o step inteiro que a gente tem.
+[00:16:47.360 -> 00:16:49.520] Essa aleatoriedade que traz ela
+[00:16:49.520 -> 00:16:50.400] vai evitar para a gente
+[00:16:50.400 -> 00:16:52.560] que os movimentos sejam sempre idênticos
+[00:16:52.640 -> 00:16:54.720] e vai ajudar a preservar a diversidade.
+[00:16:56.480 -> 00:16:57.840] Basicamente, em resumo, a gente tem que
+[00:16:57.840 -> 00:16:59.440] se o comportamento do Prey
+[00:16:59.440 -> 00:17:01.840] ele vai sortear uma posição dentro do visual,
+[00:17:01.840 -> 00:17:03.040] avaliar a qualidade.
+[00:17:03.040 -> 00:17:05.040] Se ela for melhor avançar,
+[00:17:05.040 -> 00:17:07.440] a uma distância limitada pelo step naquela direção.
+[00:17:07.440 -> 00:17:08.160] Se não for melhor,
+[00:17:08.160 -> 00:17:10.000] ele vai buscar novamente a nova posição,
+[00:17:10.000 -> 00:17:12.080] avaliar ela se ela for melhor avança.
+[00:17:12.080 -> 00:17:14.080] Isso até atingiu o nosso try number.
+[00:17:15.360 -> 00:17:16.800] Enquanto o Prey está realizando
+[00:17:16.800 -> 00:17:17.760] uma busca individual,
+[00:17:17.760 -> 00:17:20.000] o próximo comportamento que a gente vai ter
+[00:17:20.080 -> 00:17:22.800] ele utiliza as informações da vizinhança.
+[00:17:24.000 -> 00:17:26.080] O agrupamento Swarm,
+[00:17:28.080 -> 00:17:29.680] ele representa a tendência dos peixes
+[00:17:29.680 -> 00:17:31.760] de permanecer próximo ao cardume.
+[00:17:31.760 -> 00:17:33.920] Essa aproximação vai proporcionar
+[00:17:33.920 -> 00:17:36.960] uma coesão e a proteção no comportamento natural.
+[00:17:36.960 -> 00:17:39.040] O algoritmo vai trazer para a gente
+[00:17:39.040 -> 00:17:41.040] o compartilhamento de informações
+[00:17:41.040 -> 00:17:42.080] entre várias soluções.
+[00:17:42.960 -> 00:17:46.240] O funcionamento vai acontecer aqui em quatro etapas.
+[00:17:46.240 -> 00:17:48.880] O peixe primeiro vai identificar
+[00:17:48.960 -> 00:17:51.440] todos os vizinhos que estão dentro do seu raio visual.
+[00:17:51.440 -> 00:17:54.320] Então ele não utiliza necessariamente
+[00:17:54.320 -> 00:17:56.320] todos os peixes da população.
+[00:17:56.320 -> 00:17:58.160] Ele vai considerar apenas os próximos
+[00:17:58.160 -> 00:18:00.160] o suficiente para fazer parte da sua vizinhança.
+[00:18:00.800 -> 00:18:02.720] Depois o algoritmo vai calcular
+[00:18:02.720 -> 00:18:04.400] o centro de massa dessas posições
+[00:18:04.400 -> 00:18:06.400] representado pelo nosso XC.
+[00:18:06.400 -> 00:18:08.240] Na prática esse centro ele é obtido
+[00:18:08.240 -> 00:18:10.960] fazendo a média das posições dos nossos vizinhos.
+[00:18:10.960 -> 00:18:12.960] Ele vai funcionar como um resumo
+[00:18:12.960 -> 00:18:15.120] da região ocupada pelo grupo.
+[00:18:15.120 -> 00:18:17.440] E como falar do peixe não vai se mover automaticamente,
+[00:18:17.440 -> 00:18:19.440] você vai aplicar a regra de aceitação
+[00:18:19.440 -> 00:18:21.440] com duas condições.
+[00:18:21.440 -> 00:18:23.440] A primeira condição é que o centro
+[00:18:23.440 -> 00:18:25.440] apresenta uma qualidade melhor
+[00:18:25.440 -> 00:18:27.440] do que a posição atual.
+[00:18:27.440 -> 00:18:29.440] Então ele precisa ter um fitness mais promissor.
+[00:18:29.440 -> 00:18:31.440] E a segunda é que essa região
+[00:18:31.440 -> 00:18:33.440] não esteja super lotada.
+[00:18:33.440 -> 00:18:35.440] Se a gente estiver num espaço lotado de peixe
+[00:18:35.440 -> 00:18:37.440] a gente não pode mandar mais um peixe para lá.
+[00:18:37.440 -> 00:18:39.440] A expressão de NFL é dividida
+[00:18:39.440 -> 00:18:41.440] por ele representando
+[00:18:41.440 -> 00:18:43.440] uma medida da proporção
+[00:18:43.440 -> 00:18:45.440] das densidades do peixe nessa vizinhança.
+[00:18:45.440 -> 00:18:47.440] Ela é comparada com o parâmetro delta
+[00:18:47.440 -> 00:18:49.440] que a gente viu lá atrás.
+[00:18:49.440 -> 00:18:51.440] Se a condição indicar que a região
+[00:18:51.440 -> 00:18:53.440] ainda não está congestionada,
+[00:18:53.440 -> 00:18:55.440] o movimento pode ser aceito.
+[00:18:55.440 -> 00:18:57.440] Nesse movimento ele vai utilizar
+[00:18:57.440 -> 00:18:59.440] a mesma ideia apresentada anteriormente,
+[00:18:59.440 -> 00:19:01.440] a direção normalizada e uma distância
+[00:19:01.440 -> 00:19:03.440] limitada pelo step.
+[00:19:03.440 -> 00:19:05.440] Se o centro não for melhor
+[00:19:05.440 -> 00:19:07.440] ou se a região estiver super lotada,
+[00:19:07.440 -> 00:19:09.440] que são os requisitos para o peixe não realizar o movimento,
+[00:19:09.440 -> 00:19:11.440] ele não vai agrupar.
+[00:19:11.440 -> 00:19:13.440] Nesse caso ele vai voltar e executar novamente
+[00:19:13.440 -> 00:19:15.440] o prey e procurar individualmente
+[00:19:15.440 -> 00:19:17.440] uma posição para ele.
+[00:19:17.440 -> 00:19:19.440] Essa verificação vai ser importante
+[00:19:19.440 -> 00:19:21.440] porque sem o controle de lotação
+[00:19:21.440 -> 00:19:23.440] os peixes podem vir a encerrar
+[00:19:23.440 -> 00:19:25.440] o ciclo muito cedo numa mesma região.
+[00:19:25.440 -> 00:19:27.440] Se a região corresponder apenas
+[00:19:27.440 -> 00:19:29.440] a uma solução local,
+[00:19:29.440 -> 00:19:31.440] o cardume pode ficar preso nela.
+[00:19:31.440 -> 00:19:33.440] Por isso que a gente tem um swarm
+[00:19:33.440 -> 00:19:35.440] que ele vai utilizar
+[00:19:35.440 -> 00:19:37.440] na informação coletiva,
+[00:19:37.440 -> 00:19:39.440] mas ele vai manter um mecanismo de diversidade.
+[00:19:39.440 -> 00:19:41.440] Ele só aceita seguir o centro quando
+[00:19:41.440 -> 00:19:43.440] existe qualidade suficiente,
+[00:19:43.440 -> 00:19:45.440] quando a região comporta os novos indivíduos.
+[00:19:45.440 -> 00:19:47.440] Em resumo,
+[00:19:47.440 -> 00:19:49.440] o que a gente pode extrair daqui
+[00:19:49.440 -> 00:19:51.440] seria a busca individual
+[00:19:51.440 -> 00:19:53.440] e a cooperação,
+[00:19:53.440 -> 00:19:55.440] porque o prey basicamente vai buscar
+[00:19:55.440 -> 00:19:57.440] posições melhores dentro do campo visual
+[00:19:57.440 -> 00:19:59.440] e o swarm vai vir utilizando
+[00:19:59.440 -> 00:20:01.440] o centro de vizinhança,
+[00:20:01.440 -> 00:20:03.440] sem permitir a super lotação.
+[00:20:03.440 -> 00:20:05.440] O comportamento final que a gente
+[00:20:05.440 -> 00:20:07.440] vai extrair da combinação disso
+[00:20:07.440 -> 00:20:09.440] vai depender diretamente dos
+[00:20:09.440 -> 00:20:11.440] valores, dos parâmetros,
+[00:20:11.440 -> 00:20:13.440] porque a gente tem que lembrar também
+[00:20:13.440 -> 00:20:15.440] sempre do Vel, que vai limitar o nosso
+[00:20:15.440 -> 00:20:17.440] step e do try number, que vai
+[00:20:17.440 -> 00:20:19.440] limitar o nosso número de tentativas.
+[00:20:19.440 -> 00:20:21.440] Olá a todos,
+[00:20:21.440 -> 00:20:23.440] eu me chamo Gustavo e eu vou
+[00:20:23.440 -> 00:20:25.440] continuar a nossa apresentação.
+[00:20:25.440 -> 00:20:27.440] Vou falar sobre o
+[00:20:27.440 -> 00:20:29.440] comportamento 3 e o comportamento 4
+[00:20:29.440 -> 00:20:31.440] e como funciona,
+[00:20:31.440 -> 00:20:33.440] como o algoritmo junta tudo isso
+[00:20:33.440 -> 00:20:35.440] e faz para tomar decisões.
+[00:20:35.440 -> 00:20:37.440] O comportamento de
+[00:20:37.440 -> 00:20:39.440] seguir, ele tem a ideia
+[00:20:39.440 -> 00:20:41.440] central que é a seguinte,
+[00:20:41.440 -> 00:20:43.440] quando um peixe do cardume
+[00:20:43.440 -> 00:20:45.440] acha uma região boa, cheia de comida,
+[00:20:45.440 -> 00:20:47.440] essa informação não fica só com ele,
+[00:20:47.440 -> 00:20:49.440] ele se espalha para o resto do grupo,
+[00:20:49.440 -> 00:20:51.440] é o famoso seguir o líder.
+[00:20:51.440 -> 00:20:53.440] Na prática funciona assim,
+[00:20:53.440 -> 00:20:55.440] primeiro o peixe ele olha em volta
+[00:20:55.440 -> 00:20:57.440] dentro do raio de visão dele
+[00:20:57.440 -> 00:20:59.440] e identifica qual vizinho está no melhor lugar,
+[00:20:59.440 -> 00:21:01.440] ou seja, quem está com mais comida.
+[00:21:01.440 -> 00:21:03.440] Esse vizinho a gente
+[00:21:03.440 -> 00:21:05.440] chama de líder local, aí
+[00:21:05.440 -> 00:21:07.440] entra a regra de aceitação.
+[00:21:07.440 -> 00:21:09.440] O peixe não segue de qualquer jeito,
+[00:21:09.440 -> 00:21:11.440] ele só vai atrás do líder
+[00:21:11.440 -> 00:21:13.440] se duas coisas forem verdade ao mesmo
+[00:21:13.440 -> 00:21:15.440] tempo, se o lugar
+[00:21:15.440 -> 00:21:17.440] do líder realmente for melhor que o dele agora
+[00:21:17.440 -> 00:21:19.440] e se aquela região não estiver lotada
+[00:21:19.440 -> 00:21:21.440] de peixes.
+[00:21:21.440 -> 00:21:23.440] Se estiver muito cheio, não compensa ir
+[00:21:23.440 -> 00:21:25.440] para lá e se não vale
+[00:21:25.440 -> 00:21:27.440] a pena seguir ninguém,
+[00:21:27.440 -> 00:21:29.440] ele simplesmente volta a procurar comida sozinho,
+[00:21:29.440 -> 00:21:31.440] que é o comportamento básico.
+[00:21:31.440 -> 00:21:33.440] Vale destacar
+[00:21:33.440 -> 00:21:35.440] uma diferença principal aqui
+[00:21:35.440 -> 00:21:37.440] do seguir
+[00:21:37.440 -> 00:21:39.440] e do agrupar.
+[00:21:39.440 -> 00:21:41.440] Eles parecem iguais, mas
+[00:21:41.440 -> 00:21:43.440] o agrupar, o peixe vai
+[00:21:43.440 -> 00:21:45.440] para o centro do grupo, para a média
+[00:21:45.440 -> 00:21:47.440] de todo mundo, já no seguir ele
+[00:21:47.440 -> 00:21:49.440] vai atrás de um peixe específico,
+[00:21:49.440 -> 00:21:51.440] o que teve mais sucesso de todos,
+[00:21:51.440 -> 00:21:53.440] ou seja, um busca o meio do grupo,
+[00:21:53.440 -> 00:21:55.440] o outro busca o melhor indivíduo.
+[00:21:55.440 -> 00:21:57.440] O
+[00:21:57.440 -> 00:21:59.440] comportamento 4, que é
+[00:21:59.440 -> 00:22:01.440] o leap,
+[00:22:01.440 -> 00:22:03.440] a gente pensa nele
+[00:22:03.440 -> 00:22:05.440] como um plano de emergência.
+[00:22:05.440 -> 00:22:07.440] Se o peixe tentou
+[00:22:07.440 -> 00:22:09.440] seguir, tentou se agrupar,
+[00:22:09.440 -> 00:22:11.440] tentou procurar comida sozinho e
+[00:22:11.440 -> 00:22:13.440] nada disso deu certo, ninguém
+[00:22:13.440 -> 00:22:15.440] achou nada melhor, ele dá um
+[00:22:15.440 -> 00:22:17.440] salto aleatório, um pulo cego para
+[00:22:17.440 -> 00:22:19.440] um lugar qualquer do espaço.
+[00:22:19.440 -> 00:22:21.440] E isso não é uma
+[00:22:21.440 -> 00:22:23.440] aleatoriedade à toa, tem um motivo
+[00:22:23.440 -> 00:22:25.440] que esse salto serve
+[00:22:25.440 -> 00:22:27.440] para evitar que o peixe fique parado,
+[00:22:27.440 -> 00:22:29.440] travado num canto ruim. Muitas vezes
+[00:22:29.440 -> 00:22:31.440] é justamente esse pulo que faz
+[00:22:31.440 -> 00:22:33.440] ele descobrir uma região nova no mapa
+[00:22:33.440 -> 00:22:35.440] que ninguém tinha explorado ainda
+[00:22:35.440 -> 00:22:37.440] e impede também que
+[00:22:37.440 -> 00:22:39.440] o cardume de peixes ele
+[00:22:39.440 -> 00:22:41.440] fique preso num ótimo local.
+[00:22:41.440 -> 00:22:43.440] E
+[00:22:43.440 -> 00:22:45.440] sobre o quadro de avisos, o
+[00:22:45.440 -> 00:22:47.440] bulletin board,
+[00:22:47.440 -> 00:22:49.440] ele funciona como a memória global do
+[00:22:49.440 -> 00:22:51.440] algoritmo, ele funciona como um placar.
+[00:22:51.440 -> 00:22:53.440] Sempre que qualquer peixe encontra
+[00:22:53.440 -> 00:22:55.440] a melhor posição de toda a simulação
+[00:22:55.440 -> 00:22:57.440] até ali, essa posição fica registrada
+[00:22:57.440 -> 00:22:59.440] nesse quadro. E o detalhe
+[00:22:59.440 -> 00:23:01.440] importante é que
+[00:23:01.440 -> 00:23:03.440] essa posição ela não se perde
+[00:23:03.440 -> 00:23:05.440] quando fica registrada nesse quadro.
+[00:23:05.440 -> 00:23:07.440] Mesmo que depois o cardume
+[00:23:07.440 -> 00:23:09.440] inteiro nade para longe e piore,
+[00:23:09.440 -> 00:23:11.440] o melhor resultado ainda continua
+[00:23:11.440 -> 00:23:13.440] guardado. No fim,
+[00:23:13.440 -> 00:23:15.440] esse valor salvo que o algoritmo
+[00:23:15.440 -> 00:23:19.580] entrega como resposta.
+[00:23:19.580 -> 00:23:21.580] Agora, falando
+[00:23:21.580 -> 00:23:23.580] sobre o fluxo e a lógica
+[00:23:23.580 -> 00:23:25.580] de decisão,
+[00:23:25.580 -> 00:23:27.580] como que o peixe
+[00:23:27.580 -> 00:23:29.580] vai decidir qual usar a cada rodada.
+[00:23:31.580 -> 00:23:33.580] Essa aqui é a hierarquia de escolha.
+[00:23:33.580 -> 00:23:35.580] O peixe
+[00:23:35.580 -> 00:23:37.580] ele faz um teste antes de se mover.
+[00:23:37.580 -> 00:23:39.580] Primeiro ele calcula
+[00:23:39.580 -> 00:23:41.580] se eu seguisse o líder, quanta comida
+[00:23:41.580 -> 00:23:43.580] eu conseguiria. Depois calcula
+[00:23:43.580 -> 00:23:45.580] a mesma coisa para o agrupar.
+[00:23:45.580 -> 00:23:47.580] E se eu fosse para o centro do grupo,
+[00:23:47.580 -> 00:23:49.580] seria melhor? Ou seja, ele simula
+[00:23:49.580 -> 00:23:51.580] as duas opções na cabeça antes de agir.
+[00:23:51.580 -> 00:23:53.580] E com esses dois resultados
+[00:23:53.580 -> 00:23:55.580] na mão, ele compara e escolhe o que dá mais
+[00:23:55.580 -> 00:23:57.580] comida, executação e executação
+[00:23:57.580 -> 00:23:59.580] vencedora.
+[00:23:59.580 -> 00:24:01.580] E se as duas falharem, se nenhuma
+[00:24:01.580 -> 00:24:03.580] melhorar a situação, ou se
+[00:24:03.580 -> 00:24:05.580] estiver tudo lotado,
+[00:24:05.580 -> 00:24:07.580] aí ele cai naquele plano
+[00:24:07.580 -> 00:24:09.580] B que a gente já viu, que é o
+[00:24:09.580 -> 00:24:11.580] que ele volta a procurar sozinho.
+[00:24:11.580 -> 00:24:13.580] E se nem isso resolver,
+[00:24:13.580 -> 00:24:15.580] aí ele dá o salto, aleatório.
+[00:24:15.580 -> 00:24:17.580] No finalzinho de tudo,
+[00:24:17.580 -> 00:24:19.580] o quadro de aviso é atualizado com o melhor
+[00:24:19.580 -> 00:24:21.580] resultado e isso se repete para cada
+[00:24:21.580 -> 00:24:23.580] peixe em cada interação.
+[00:24:25.580 -> 00:24:27.580] Agora falando
+[00:24:27.580 -> 00:24:29.580] sobre o pseudocódigo,
+[00:24:31.580 -> 00:24:33.580] ele funciona
+[00:24:33.580 -> 00:24:35.580] em quatro etapas.
+[00:24:35.580 -> 00:24:37.580] Ele começa na inicialização,
+[00:24:37.580 -> 00:24:39.580] a gente define os parâmetros,
+[00:24:39.580 -> 00:24:41.580] que são o número de peixes, o visual, o passo,
+[00:24:41.580 -> 00:24:43.580] a lotação e o número de tentativas.
+[00:24:43.580 -> 00:24:45.580] Espalha os peixes
+[00:24:45.580 -> 00:24:47.580] aleatoriamente para o espaço,
+[00:24:47.580 -> 00:24:49.580] e em seguida avalia
+[00:24:49.580 -> 00:24:51.580] cada um para ver
+[00:24:51.580 -> 00:24:53.580] quem está melhor e já registra o melhor global
+[00:24:53.580 -> 00:24:55.580] de largada.
+[00:24:55.580 -> 00:24:57.580] Agora no passo 3,
+[00:24:57.580 -> 00:24:59.580] que é o loop principal,
+[00:24:59.580 -> 00:25:01.580] é que entra o laço,
+[00:25:01.580 -> 00:25:03.580] que é o coração do algoritmo,
+[00:25:03.580 -> 00:25:05.580] e fica repetindo até bater o limite
+[00:25:05.580 -> 00:25:07.580] de interações ou chegar no resultado
+[00:25:07.580 -> 00:25:09.580] bom o suficiente. Dentro dele,
+[00:25:09.580 -> 00:25:11.580] para cada peixe, é sempre a mesma
+[00:25:11.580 -> 00:25:13.580] sequência. Localiza os vizinhos,
+[00:25:13.580 -> 00:25:15.580] simula a grupar e o seguir,
+[00:25:15.580 -> 00:25:17.580] executa a melhor opção, e se falhar,
+[00:25:17.580 -> 00:25:19.580] recorre ao procurar ou ao salto,
+[00:25:19.580 -> 00:25:21.580] sempre atualizando o quadro de aviso.
+[00:25:21.580 -> 00:25:23.580] Quando o laço termina,
+[00:25:23.580 -> 00:25:25.580] o algoritmo
+[00:25:25.580 -> 00:25:27.580] retorna à melhor solução
+[00:25:27.580 -> 00:25:29.580] que ficou guardada na memória.
+[00:25:31.580 -> 00:25:33.580] O fluxo do algoritmo segue
+[00:25:33.580 -> 00:25:35.580] exatamente o pseudocódigo,
+[00:25:35.580 -> 00:25:37.580] ele não muda nada
+[00:25:37.580 -> 00:25:39.580] do pseudocódigo.
+[00:25:41.580 -> 00:25:43.580] Ou seja,
+[00:25:43.580 -> 00:25:45.580] vem a inicialização,
+[00:25:45.580 -> 00:25:47.580] que a gente cria a população de peixes
+[00:25:47.580 -> 00:25:49.580] espalhadas no espaço,
+[00:25:49.580 -> 00:25:51.580] média qualidade de cada um,
+[00:25:53.580 -> 00:25:55.580] vem a interação,
+[00:25:55.580 -> 00:25:57.580] que para cada peixe,
+[00:25:57.580 -> 00:25:59.580] o algoritmo olha os vizinhos
+[00:25:59.580 -> 00:26:01.580] dentro do campo de visão, para decidir
+[00:26:01.580 -> 00:26:03.580] qual estratégia usar.
+[00:26:03.580 -> 00:26:05.580] Aí vem a avaliação,
+[00:26:05.580 -> 00:26:07.580] que é aquela ordem
+[00:26:07.580 -> 00:26:09.580] que a gente já comentou,
+[00:26:09.580 -> 00:26:11.580] que é o agrupar e o seguir,
+[00:26:11.580 -> 00:26:13.580] primeiro, se falhar, tenta procurar,
+[00:26:13.580 -> 00:26:15.580] e se falhar várias vezes,
+[00:26:15.580 -> 00:26:17.580] aí sim vem o salto aleatório.
+[00:26:17.580 -> 00:26:19.580] Por último, é a atualização
+[00:26:19.580 -> 00:26:21.580] do quadro
+[00:26:21.580 -> 00:26:23.580] e do melhor resultado,
+[00:26:25.580 -> 00:26:27.580] das posições e do melhor resultado.
+[00:26:29.580 -> 00:26:31.580] E isso ele assim
+[00:26:31.580 -> 00:26:33.580] fechando o ciclo antes de começar tudo de novo.
+[00:26:35.580 -> 00:26:37.580] E é isso da parte
+[00:26:37.580 -> 00:26:39.580] do algoritmo em si,
+[00:26:39.580 -> 00:26:41.580] e muito obrigado.
+[00:26:41.580 -> 00:26:45.860] Olá a todos,
+[00:26:45.860 -> 00:26:47.860] vou comentar agora sobre os parâmetros
+[00:26:47.860 -> 00:26:49.860] do algoritmo. Então, basicamente,
+[00:26:49.860 -> 00:26:51.860] o desempenho desse algoritmo,
+[00:26:51.860 -> 00:26:53.860] ele depende de equilibrar duas coisas
+[00:26:53.860 -> 00:26:55.860] principais, que é
+[00:26:55.860 -> 00:26:57.860] explorar o espaço e fazer
+[00:26:57.860 -> 00:26:59.860] o refinamento da busca.
+[00:26:59.860 -> 00:27:01.860] Então, se a gente usa parâmetros maiores
+[00:27:01.860 -> 00:27:03.860] de visual e de step,
+[00:27:03.860 -> 00:27:05.860] os peixes cobrem mais espaço
+[00:27:05.860 -> 00:27:07.860] rápido. Isso é vantajoso
+[00:27:07.860 -> 00:27:09.860] no começo, porque ajuda a
+[00:27:09.860 -> 00:27:11.860] encontrar as melhores áreas.
+[00:27:11.860 -> 00:27:13.860] Já se o visual e o step
+[00:27:13.860 -> 00:27:15.860] forem em valores menores,
+[00:27:15.860 -> 00:27:17.860] esse movimento fica mais detalhado
+[00:27:17.860 -> 00:27:19.860] e isso já é vantajoso
+[00:27:19.860 -> 00:27:21.860] no final da busca.
+[00:27:21.860 -> 00:27:23.860] Então, o ideal é usar parâmetros
+[00:27:23.860 -> 00:27:25.860] adaptativos que vão
+[00:27:25.860 -> 00:27:27.860] diminuindo com o tempo.
+[00:27:27.860 -> 00:27:29.860] Aqui a gente tem um gráfico de
+[00:27:29.860 -> 00:27:31.860] convergência. A gente pode reparar que
+[00:27:31.860 -> 00:27:33.860] o erro cai de forma muito brusca
+[00:27:33.860 -> 00:27:35.860] nas primeiras interações,
+[00:27:35.860 -> 00:27:37.860] e depois ele vai estabilizando,
+[00:27:37.860 -> 00:27:39.860] chegando perto do ótimo global.
+[00:27:39.860 -> 00:27:41.860] Então, nesse exemplo
+[00:27:41.860 -> 00:27:43.860] aqui, usando a função esfera,
+[00:27:43.860 -> 00:27:45.860] o objetivo era justamente
+[00:27:45.860 -> 00:27:47.860] alcançar o ponto zero.
+[00:27:47.860 -> 00:27:51.620] Aqui trouxemos
+[00:27:51.620 -> 00:27:53.620] alguns prós e contras.
+[00:27:53.620 -> 00:27:55.620] Então, a principal vantagem
+[00:27:55.620 -> 00:27:57.620] é que esse curitiba não exige
+[00:27:57.620 -> 00:27:59.620] derivadas matemáticas.
+[00:27:59.620 -> 00:28:01.620] Então, ele lida bem com funções mais complexas
+[00:28:01.620 -> 00:28:03.620] e ele foge também
+[00:28:03.620 -> 00:28:05.620] de armar de ilhas, tipo
+[00:28:05.620 -> 00:28:07.620] mínimos locais.
+[00:28:07.620 -> 00:28:09.620] E o lado ruim é a questão do
+[00:28:09.620 -> 00:28:11.620] custo computacional,
+[00:28:11.620 -> 00:28:13.620] porque ele fica calculando a distância
+[00:28:13.620 -> 00:28:15.620] dos vizinhos e vai fazendo tentativas
+[00:28:15.620 -> 00:28:17.620] toda hora, e isso é pesado
+[00:28:17.620 -> 00:28:19.620] para o processador.
+[00:28:19.620 -> 00:28:21.620] E além disso,
+[00:28:21.620 -> 00:28:23.620] ele é meio lento também para refinar
+[00:28:23.620 -> 00:28:25.620] as últimas casas decimais
+[00:28:25.620 -> 00:28:27.620] e envolve
+[00:28:27.620 -> 00:28:29.620] ajustar muitos parâmetros.
+[00:28:29.620 -> 00:28:33.120] Vou comentar um pouco sobre
+[00:28:33.120 -> 00:28:35.120] as aplicações na indústria.
+[00:28:35.120 -> 00:28:37.120] Então, essa estratégia
+[00:28:37.120 -> 00:28:39.120] é usada no
+[00:28:39.120 -> 00:28:41.120] treinamento de redes neurais
+[00:28:41.120 -> 00:28:43.120] no lugar da
+[00:28:43.120 -> 00:28:45.120] estratégia de gradiente descendente.
+[00:28:45.120 -> 00:28:47.120] É usado também para fazer
+[00:28:47.120 -> 00:28:49.120] segmentação de imagens,
+[00:28:49.120 -> 00:28:51.120] superando até algoritmos como
+[00:28:51.120 -> 00:28:53.120] o CAMINS.
+[00:28:53.120 -> 00:28:55.120] Na área de redes,
+[00:28:55.120 -> 00:28:57.120] ela é usada
+[00:28:57.120 -> 00:28:59.120] para posicionar antenas,
+[00:28:59.120 -> 00:29:01.120] economizando energia.
+[00:29:01.120 -> 00:29:03.120] E na área de logística, ajuda
+[00:29:03.120 -> 00:29:05.120] a agenda tarefas em fábricas
+[00:29:05.120 -> 00:29:07.120] e organizar rotas de navios
+[00:29:07.120 -> 00:29:10.460] e importos.
+[00:29:10.460 -> 00:29:12.460] Agora, na conclusão, esse modelo
+[00:29:12.460 -> 00:29:14.460] pega comportamentos simples,
+[00:29:14.460 -> 00:29:16.460] locais,
+[00:29:16.460 -> 00:29:18.460] tipo procurar,
+[00:29:18.460 -> 00:29:20.460] agrupar,
+[00:29:20.460 -> 00:29:22.460] e acaba transformando isso numa estratégia
+[00:29:22.460 -> 00:29:24.460] muito forte.
+[00:29:24.460 -> 00:29:26.460] No algoritmo Cada Peixe,
+[00:29:26.460 -> 00:29:28.460] ele é uma solução,
+[00:29:28.460 -> 00:29:30.460] e o alimento representa a qualidade.
+[00:29:30.460 -> 00:29:32.460] O quadro
+[00:29:32.460 -> 00:29:34.460] de avisos guarda a melhor solução
+[00:29:34.460 -> 00:29:36.460] que o grupo achou.
+[00:29:36.460 -> 00:29:38.460] Então, no final das contas,
+[00:29:38.460 -> 00:29:40.460] a inteligência coletiva mostra que
+[00:29:40.460 -> 00:29:42.460] o todo é muito mais importante
+[00:29:42.460 -> 00:29:44.460] do que a simples soma
+[00:29:44.460 -> 00:29:46.460] das partes.
+[00:29:46.460 -> 00:29:48.460] Obrigado, pessoal.

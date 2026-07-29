@@ -1,0 +1,564 @@
+Transcrição de: IC_Marcel_MatheusMatos_Sergio_PauloBorges.mp4
+============================================================
+
+--- Texto completo ---
+
+Olá pessoal, eu sou o Marcelo e junto com o Matheus, Sergio e o Paulo, a gente vai apresentar um trabalho sobre Colônia Oficial de Abelis, que é o algoritmo bio-inspirado que a gente escolheu. Eu vou ficar responsável pela parte de introdução, de onde vem a ideia do algoritmo, qual o problema biológico que limita, e a gente vai dividir a apresentação em quatro tópicos. Primeiro a introdução e fundamentação biológica, depois a estrutura do algoritmo, e seguindo a formulação matemática, o pseudocódigo, e no final as aplicações e comparações. Para entender o algoritmo ABC, a gente primeiro precisa entender inteligência de enxame. A ideia central é que não existe vários agentes, que podem ser pássaros, formigas ou abelis, que vão seguir regras de comportamento bem básicas. Então sozinha nenhum deles vão saber qual é a melhor solução para o problema, mas quando eles começarem a interagir entre si e com o ambiente, esse comportamento em grupo pode convergir para uma solução boa. Existem várias famílias de algoritmos baseados nessa ideia, uma delas é o PSO, que a gente deu no curso, e o ABC também se enquadra como um algoritmo desse tipo. O algoritmo da colônia oficial de abelhas foi proposto por David Scaraboga, em 2005, ele simula o comportamento de colônia de abelhas apresentam quando eles saem para buscar alimento. Então eles vão usar essa lógica para resolver problemas de otimização. O objetivo do algoritmo é basicamente encontrar soluções ótimas, ou mais próximas possíveis, utilizando como inspiração o comportamento dessas abelhas. O funcionamento na prática basicamente vai ser, existe um fluxo direto, entre as abelhas, exploram o ambiente em busca de fones de alimentos, elas vão encontrar essas fontes e então compartilhar com as outras abelhas a qualidade e a localização dessas fontes. Na natureza esse processo acontece assim, as abelhas vão sair da fomeia procurar flores, algumas delas, por sorte ou por exploração, vão descobrir boas fontes de alimento, então essas abelhas vão voltar para a fomeia e compartilhar essa informação para demais. Então a partir daí as outras abelhas vão passar a visitar essas flores que foram descobertas. Esse compartilhamento vai acontecer por meio da dança das abelhas, então quando uma abelha encontrar uma boa fonte de alimento, ela vai fazer essa dança dentro da fomeia e essa dança vai carregar informação da direção da flora em relação ao sol, a distância até ela e a qualidade do alimento. Quanto melhor for essa fonte, mais longa e mais agitada vai ser a dança, então vai atrair mais abelhas para aquela direção. Então é esse mecanismo de exploração que o algoritmo ABC vai tentar imitar. Então aqui de forma bem resumida, como o algoritmo funciona, basicamente o algoritmo vai representar cada solução possível como uma fonte de alimento e durante a execução, três tipos de diferentes abelhas vão cooperar para explorar o espaço de busca e vão avaliar essa solução e descobrir nossas possibilidades. Esse processo vai se repetir em ciclos até a gente chegar na solução ótima. Os três tipos de abelhas aqui são as abelhas operárias, elas vão explorar e tentar encontrar melhores soluções já existentes. Tem as abelhas observadoras que escolhem quais soluções seguir com base na qualidade observada e a gente tem as abelhas escotelas que entram em ação para descobrir soluções completamente novas. São esses três tipos de abelhas principais que a gente trata. E agora vou passar a palavra para o Matheus que vai detalhar como funcionam esses três tipos de abelhas dentro da estrutura do algoritmo. Bom pessoal, agora que o Marcel já deu uma boa introdução geral sobre o algoritmo de colônia artificial de abelhas, eu vou falar sobre a estrutura do algoritmo ABC em si. Ou seja, os três tipos de abelhas que a gente tem. Então, as três populações que o algoritmo divide seria a população de abelhas empregadas, abelhas observadores e abelhas exploradores e cada uma delas tem um papel diferente. Então, de forma bem resumida, as abelhas empregadas exploram localmente a fonte de alimento, as observadoras selecionam com base na qualidade do alimento e as exploradoras fazem a busca aleatória por novas fontes. E que vale adiantar uma coisa bem importante, esse enxame trabalha de forma coordenada, mas totalmente centralizada, então não existe uma abelha chefe que decide o que as outras vão fazer. É basicamente esse equilíbrio que a gente tem entre explorar áreas novas e focar nas melhores opções já encontradas que faz o algoritmo funcionar bem. Então, aqui que a gente vê o trade-off entre exploração e explotação. Bom, pessoal, antes de entrar no conceito de cada população, eu preciso explicar uma analogia central do algoritmo, que é o conceito de fonte de alimento. Então, vamos pensar assim. A flora vai representar uma solução candidata, ou seja, uma coordenada específica dentro do espaço de busca do problema que a gente quer resolver. Já o néctar vai representar o fitness, que é basicamente como boa aquela solução é. E o objetivo do algoritmo inteiro é bem simples, encontrar a flora com maior quantidade de néctar, ou seja, o pico máximo daquele espaço de soluções. Então, vamos pegar um exemplo bem prático para a gente fixar essa ideia, que seria imaginar que a gente quer achar a melhor configuração, que gera o menor custo para uma fábrica ou o maior lucro possível para um negócio. Então, aqui cada fonte de alimento, cada flora seria uma configuração diferente, um conjunto de valores possível para essas variáveis do problema. E o néctar seria o quão boa aquela configuração é especificamente. Então, quanto menor o custo ou quanto maior o lucro, mais néctar aquela flora tem. Então, vendo esse gráfico que a gente tem no slide, ele tem um pico, uma região de máximo. E é exatamente esse pico que o enxame inteiro está tentando encontrar. Coletivamente, obviamente, ao longo das interações. Então, com essa análise em mente, fica bem mais fácil da gente entender o papel de cada abelha que a gente tem aqui no algoritmo. E começando pelas abelhas empregadas, basicamente o papel delas é a exploração local. E aqui tem um detalhe bem importante. Cada abelha é vinculada a uma única fonte de alimento. Então, meio que tem uma fidelidade. Uma abelha, uma flora. E elas fazem uma busca em vizinhança, ou seja, elas procuram pequenas melhorias ao redor da posição que elas já estão, sem sair muito longe dessa posição. Então, não é uma busca aleatória gigante pelo espaço inteiro. É basicamente um passo pequeno, uma tentativa mais próxima. Sempre testando se dá para melhorar um pouquinho aquela solução que ela já conhece para melhorar o algoritmo. E isso faz bastante sentido, biologicamente também. Uma abelha que já encontrou uma flor boa, ela não vai simplesmente abandonar ela e sair voando para o nado. Ela vai primeiro tentar entender se as flores ao redor dela também são boas. Estão refinando o que ela já tem. E depois de explorar, basicamente elas voltam para a colmeia para compartilhar a qualidade daquela fonte com as outras abelhas. E essa comunicação acontece através daquela dança que o Marcel falou na parte 1, que seria o Waygo dance. Bom, falando um pouco das abelhas observadoras, as onlooker bees, basicamente o papel delas é fazer uma seleção focada. Então, diferente das empregadas, as observadoras ficam esperando na colmeia e é ali que elas analisam as informações trazidas pelas empregadas através da Waygo dance. E a partir dessas informações, elas escolhem qual fonte vão explorar usando um mecanismo de roleta de seleção probabilística. E basicamente essa escolha é baseada na quantidade de néctar, ou seja, o fitness de cada fonte. Então, na prática, significa basicamente o seguinte, quanto maior o fitness de uma fonte de alimento, maior a probabilidade de ela ser escolhida para uma abelha observadora. Então, aqui basicamente a gente divide o fitness daquela fonte pela soma do fitness de todas as fontes disponíveis. Então, as fontes de melhor fitness acabam concentrando mais abelhas, porque tem maior probabilidade de ser escolhida. Então, só para ficar mais claro o exemplo, imagina que a gente tem três fontes de alimento. O fitness dela são 10, 30, 60. Somando tudo dá 100. Então, a probabilidade da primeira fonte ser escolhida é 10 em 100, ou seja, 10%. A segunda tem 30%. E a terceira, que é a melhor, tem 30% de chance de ser escolhida. Então, a gente repara aqui que não é uma escolhida determinística. Então, a fonte com o fitness 10, ela ainda pode ser escolhida, só que com uma chance bem menor. Então, aqui por isso que a gente no slide usa a imagem das pétalas. Então, pétalas maiores representam fontes melhores. E elas são as que, consequentemente, vão atrair mais abelhas. Então, é esse mecanismo que faz que me chame direções ou recursos computacionais para regiões mais promissoras do espaço de busca, sem descartar completamente as regiões piores do espaço de busca. E, por fim, falando um pouco agora das últimas abelhas, que seriam as abelhas exploradoras. Basicamente, o papel delas é fazer uma busca global. Então, aqui entra um conceito bem importante, que é o conceito de abandono, ou limite. Então, se uma fonte de alimento não apresenta nenhuma melhoria depois de muitas tentativas do algoritmo, basicamente ela é considerada esgotada. Então, quando isso acontece, a abelha que estava vinculada àquela fonte é meio que demitida, descartada, não descartada, demitida, e ela se transforma numa abelha exploradora. Então, ela voa de forma totalmente aleatória para uma área nova do espaço de busca, o que evita que o algoritmo fique preso em mínimos locais. E é basicamente esse mecanismo de abandono e busca aleatória que garante a exploração global do algoritmo e permite que o enxame descubra novas regiões que ainda não tinham sido consideradas. Então, basicamente o algoritmo funciona dessa maneira. Então, resumindo, as empregadas exploram localmente as fontes que já conhecem, os observadores concentram esforços nas fontes de melhor qualidade através daquela seleção probabilística, e os exploradores garantem que o enxame não fique muito travado. Então, abandonando fontes esgotadas e arriscando e explorando novas regiões do espaço de busca. E é basicamente essa combinação das três populações que faz o algoritmo equilibrar entre exploração e explotação ao longo das iterações. Então, agora o Sérgio vai entrar com uma formulação matemática melhor por trás disso, tudo o que a gente acabou de ver, mostrando as equações e o pseudocode completo do algoritmo. Olá a todos, meu nome é Sérgio, dando sequência a nossa apresentação, agora que o Matu explicou o papel conceitual das três populações de abelhas, agora vamos traduzir essa intuição biológica em rigor matemático-algoritmico. Então, para que o algoritmo de colônia artificial de abelhas consiga resolver um problema de otimização, a gente primeiro precisa definir os parâmetros de entrada do enxame e o servidor de estado. Então a gente trabalha com três parâmetros fundamentais. Primeiro, o pop size, que é o tamanho total da colônia. Então, como metade da colônia é composta por abelhas empregadas e a outra por abelhas observadoras, o número de fones de alimento efetiva no espaço de busca é NP sobre 2. Aí a gente tem um limite que representa o limite de tentativas sem melhoria. Então ele define quantas vezes uma fonte de alimento pode ser explorada sem gerar resultado superior ou ser considerado esgotado. E a gente tem esse max aqui, que determina a quantidade máxima de ciclos de busca que a colônia executará. Então, no momento da inicialização, cada posição inicial de uma fonte de alimento, x e j, é gerada de forma aleatória uniforme dentro dos limites do espaço de busca, por meio dessa equação aqui, Lj e Uj são os limites inferior e superior da dimensão i. Agora que a gente inicializou a colônia, a gente entra no coração do algoritmo, que é o cálculo do fitness e a geração de novas soluções. Então, como nosso objetivo é minimizar o valor do custo, a gente precisa primeiro converter esse custo na população de fitness e que, seguindo a regra, o quanto maior, melhor. Então a fórmula padrão proposta por Davis Caraboga como artigo original dele, para transformar o custo em fitness, é dividida nesses dois casos aqui. Então, com o fitness calculado, as abelhas operárias iniciam a fase de exploração local em busca de néctar na vizinhança, em suas posições atuais. E para gerar a solução candidata, vi, o algoritmo aplica essa equação aqui de pertubação. Então vamos entender um pouco melhor ela. A gente escolhe uma dimensão aleatória j, que é o nosso problema. A gente sorteia uma fonte vizinha k, garantindo a obrigatoriedade que o índice k seja diferente do índice j, e a gente multiplica pela diferença desse valorzinho aqui, ij, o fi, que é um número aleatório no intervalo menos 1 a 1. Então, essa operação gera um pequeno passo na direção ou no sentido oposto do vizinho. Então, depois disso, a gente aplica a seleção gulosa. Então, se a posição veio apresentar um fitness maior que a posição antiga, a abelha assume uma nova posição e resetamos o contador de falhas, trials dessa fonte para zero. Caso contrário, a posição antiga é mantida e o contador trials é incrementado em 1. Então, após a fase das abelhas empregadas, a gente entra na fase das abelhas observadoras. E como a gente viu na parte 2, as abelhas observadoras aguardam na coméria analisar as informações compartilhadas por meio da Weghel Dance. E, matematicamente, a gente traduz essa comunicação por meio de um mecanismo de roleta de seleção probabilística. Então, essa probabilidade é dada por essa equação aqui. E, basicamente, o que ela diz é que quanto maior o fitness de uma fonte de elemento, maior essa probabilidade de ser selecionada. Então, as abelhas observadoras tendem a focar os seus recursos computacionais, na região das regiões mais promissoras do espaço de busca. Então, quando uma observadora escolhe uma fonte com base nessa probabilidade, ela executa exatamente a mesma equação da mutação e o mesmo teste de seleção gananciosa que a gente viu no slide anterior. Porém, se o algoritmo apenas explorasse as melhores regiões, ele fatalmente ficaria preso em um mínimo local. Então, é aqui que entra o mecanismo das abelhas exploradoras. No final do ciclo, o algoritmo verifica o contado de tentativas de cada fonte, contado de tentativas infrutíferas, nesse caso. E a condição de disparo é esse aqui, o trials maior ou igual ao limite. Então, se uma fonte de alimento não apresentou nenhuma melhoria após o limite ciclos, assume-se que aquela região do espaço foi completamente esgotada. Então, a fonte X, Y é abandonada e a abelha associada a ela se transforma em uma exploradora. E uma nova posição é gerada de forma totalmente aleatória no espaço de busca. Esse mecanismo garante a exploração global do algoritmo, permitindo que o enxame meio que salte para fora de vários mínimos locais e explore novas regiões do mapa. Agora vamos dar uma olhada nesse fluxograma aqui para a gente conseguir ver como é que fica a estrutura algorítmica. Então, resumindo todo o ciclo em um pseudo-código operacional, primeiro a gente inicializa as posições aleatórias, X, Y, avaliamos o fitness e zeramos o vetor de trials. Então, enquanto a gente entra num loop, o loop principal, passo 2, enquanto não atingimos o max, max iterações, a gente roda essa parte aqui. A primeira fase é a fase das empregadas. Então, todas as abelhas empregadas geram vizinhos VI, via pertubação, aquela equação que a gente viu, e aplica seleção gananciosa. Aí a gente tem a fase da abelha observadora. Então, a gente calcula o vetor de probabilidades, aquela equação que a gente viu também, e as abelhas observadoras escolhem fontes para a nova busca local. Aí a gente parte para a terceira fase, que é a fase da abelha exploradora. Então, a gente verifica se alguma fonte atingiu o trials, então se o trials é maior ou igual ao limite, se sim, a gente reinicializa essa fonte aleatoriamente. E aí, no final a gente atualiza, a gente registra a melhor solução global encontrada até o momento. E ao final do loop, retornamos a melhor posição e valor mínimo alcançado. Agora a gente pode ver uma representação mais didática que a gente gerou aqui com a ajuda de IA. Então, como é que funciona todo esse processo que a gente viu ali no fluxograma? Primeiro a gente tem a inicialização, posiciona várias fontes de alimento, aleatoriamente avalia a qualidade do fitness de cada uma. Então, aí a gente vai para a segunda fase, são as abelhas empregadas. Então, cada abelha empregada explora a vizinhança da sua fonte atual. Se ela escolhe encontrar uma fonte melhor, ela se move para nós por nova posição, igual nesse caso ilustrado aqui. E aí a fase 3 são as abelhas observadoras. Então, basicamente, as abelhas observadoras escolhem fontes com base na qualidade, aquela probabilidade proporcional ao fitness, e também explora ao redor delas. Aí a gente vai para a fase 4, as abelhas exploradoras. Se a fonte não melhora por várias explorações, atinge o limite, aquele limite que a gente viu, o limite. A abelha abandona essa fonte e gera uma nova fonte aleatória. E aí a gente vem para a quinta etapa, que é a atualização da melhor solução. Como é manter a melhor fonte encontrada, o maior fitness é até o momento. E aí fica como a melhor solução. E aí a gente repete, como a gente viu no fluxograma, naquele loop, a gente repete até esse máximo de iterações, e no final a gente retorna a melhor solução encontrada. Então, basicamente, é isso o funcionamento, e agora vamos verificar a parte 4. Bom, as partes anteriores, então, discutiram a biologia, os tipos de abelha, a formulação matemática ali do algoritmo. E agora aqui na parte 4, eu vou começar com uma demonstração prática dele. Eu vou falar das vantagens e desvantagens, vou comparar com o PSO, os algoritmos genéticos e o ACO. Vou mostrar algumas aplicações práticas em que ele é usado, também algumas variantes dele, que ele foi evoluindo. E, por fim, vou concluir o trabalho. Então, para ver o algoritmo em prática, eu rodei ele em duas funções de benchmark, as duas com mesmos parâmetros, o ótimo é o 00, são 100 abelhas com limite de 30 e 50 iterações. Aqui nos gráficos, os pontos vermelhos são as soluções candidatas, são as abelhas, e a estrela no meio é o ponto de mínimo que a abelha está buscando, é a solução do problema. Então, aqui na parte de cima do gráfico é a função Sphere, que ela é mais fácil porque ela é unimodal, então tem o único ponto de mínimo, e aqui a gente vê que ele converge bem rápido, na iteração 21, basicamente todas as abelhas já estavam bem próximas do centro, começando totalmente espalhado aqui no início, e na última iteração, praticamente todas as abelhas no centro. Então a gente consegue um resultado bom, que é praticamente zero, e convergiu bem rapidamente a Sphere. E aqui embaixo tem o Hasterding, que ele é mais difícil porque ele é multimodal, então começando também aleatoriamente, a gente vê que as abelhas formam esses aglomerados perto do mínimo global, que são justamente os mínimos locais, são os vales da função. Mas, mesmo assim, o algoritmo não ficou preso nesses mínimos, ele conseguiu encontrar a solução ótima, chegou bem próximo de zero a solução. Então, vendo esses gráficos, a gente consegue ver bem o papel das abelhas, as Imploid e Unlooker, vão estar ali procurando essas fontes boas, mas tem o papel essencial das Scout, que vão justamente fugir desses mínimos locais e continuar ali explorando, para aí sim achar o mínimo global. E agora um pouco sobre as vantagens e desvantagens do algoritmo, começando pelos pontos positivos, ele tem poucos parâmetros de controle, é só colônia, limite, número de iterações, e isso é bom, é menos coisa para ter que decidir, é diferente dos algoritmos genéticos, que eram vários parâmetros, aqui é bem mais fácil essa questão. Ele tem uma forte capacidade de exploração global, ele tem um bom desempenho em problemas multimodais de alta dimensão, a estrutura dele é simples, é fácil de implementar, ele é um algoritmo robusto, então tem um bom equilíbrio entre o buscar e o refinar soluções. Aí os pontos negativos, a convergência dele é mais lenta em alguns problemas, e embora tenha esse equilíbrio, a exploração acaba sendo mais forte, o exploitation é um pouco mais fraco e pode ter dificuldade naquela fase final de refinamento, para encontrar a solução. Ele pode estagnar em vales estreitos ou muito excêntricos, o custo por teração dele é maior, são duas fases de busca por ciclo e o desempenho é sensível ao ajuste do parâmetro limite. Então, sobre essa parte de ter um exploitation fraco, é justamente isso que as variantes do algoritmo, que eu vou falar depois, vão tentar atacar, vão tentar melhorar no algoritmo. Bom, agora fazendo uma rápida comparação entre o ABC, os algoritmos que a gente viu em sala, o PSO, os algoritmos genéticos e o ACO, cada técnica de inteligência coletiva que vai se inspirar em algo diferente vai ter um ponto forte diferente. Então o ABC, como a gente já viu, é inspirado no forrageamento de abelhas, ele busca usando esses três papéis, um emploi de um looker-scout e o traço marcante dele é a exploração forte com poucos parâmetros. O PSO, que é baseado no bando de aves ou cardum de peixes, nele as partículas seguem o melhor global e pessoal, o PBST e o GBST, e ele tem uma convergência rápida. Nos algoritmos genéticos, inspirado na seleção natural e na evolução, ele busca a partir do cruzamento, da mutação e da seleção, e ele é o mais geral aqui, ele é forte em espaços discretos também. E o ACO, baseado na trilha de feromônia de formigas, busca justamente a partir desse reforço de caminhos por feromônia, e ele é ideal para rotas e problemas de grafo, de encontrar o menor caminho entre a origem e o destino. E é importante falar que não existe um melhor absoluto entre eles, isso vai muito depender do problema, e cada um vai se destacar na sua respectiva área. E aqui algumas aplicações que o ABC é usado, primeiro em redes neurais e machine learning, ele é usado no treino de peso, na seleção de atributos e no ajuste de hiperparâmetros, e é uma meteorística bastante citada para a seleção de atributos, na engenharia para a otimização de estruturas e projetos de antenas, no roteamento em redes de sensores sem fio e roteamento de veículos, na mineração de dados para clustering em classificação, superando o DEI e o PSO em tempo de execução em vários experimentos, e também no processamento de sinais e imagens e detecção de implusão. Aqui algumas variantes do algoritmo, essas variantes vão tentar justamente resolver o refinamento, porque embora o algoritmo tem uma boa exploração, o refinamento dele ainda é um pouco lento, então o primeiro é o GBS Guided, que ele é inspirado no PSO, ele vai injetar a informação do melhor global, que é o GBS, com ação de e as abelhas passam a se mover também em direção a melhor solução da colônia, isso então reforça o exploitation e acelera a convergência. O segundo é o BEST SO FAR, que a busca é enviesada para a melhor solução encontrada até agora, ao invés de um vizinho aleatório, e gera soluções de melhor qualidade e converge mais rápido que o ABC comum. E o último é o QUICK, que ele modela a abelha e o looker de forma mais realista, ele usa a distância euclidiana para escolher a melhor fonte dentro de uma área de dança restrita, melhorando a busca local. Então concluindo, o ABC é um algoritmo simples e robusto, são três tipos de abelha, com poucos parâmetros, então ele é fácil de entender e de implementar. Sobre a exploração, ele equilibra um emploi de um looker, que é o refinamento com a scout, que é a diversidade, e é forte em espaços multimodais. Ele tem um trade-off conhecido, o preço dessa boa exploração é uma convergência mais lenta, mas ele está vivo em evolução, então as variantes tentam corrigir esse refinamento e acelerar a busca. E além disso, ele é comprovado na prática e é usado em diversas áreas, desde enourais e roteamento, até engenharia. E é isso o nosso trabalho sobre o ABC, muito obrigado.
+
+--- Transcrição com marcação de tempo ---
+
+[00:00:06.930 -> 00:00:12.690] Olá pessoal, eu sou o Marcelo e junto com o Matheus, Sergio e o Paulo, a gente vai apresentar um trabalho
+[00:00:12.690 -> 00:00:17.010] sobre Colônia Oficial de Abelis, que é o algoritmo bio-inspirado que a gente escolheu.
+[00:00:17.010 -> 00:00:22.490] Eu vou ficar responsável pela parte de introdução, de onde vem a ideia do algoritmo,
+[00:00:22.490 -> 00:00:27.450] qual o problema biológico que limita, e a gente vai dividir a apresentação em quatro tópicos.
+[00:00:27.450 -> 00:00:31.930] Primeiro a introdução e fundamentação biológica, depois a estrutura do algoritmo,
+[00:00:31.930 -> 00:00:36.850] e seguindo a formulação matemática, o pseudocódigo, e no final as aplicações e comparações.
+[00:00:36.850 -> 00:00:42.610] Para entender o algoritmo ABC, a gente primeiro precisa entender inteligência de enxame.
+[00:00:42.610 -> 00:00:46.930] A ideia central é que não existe vários agentes, que podem ser pássaros,
+[00:00:46.930 -> 00:00:50.570] formigas ou abelis, que vão seguir regras de comportamento bem básicas.
+[00:00:50.570 -> 00:00:54.770] Então sozinha nenhum deles vão saber qual é a melhor solução para o problema,
+[00:00:54.770 -> 00:00:58.210] mas quando eles começarem a interagir entre si e com o ambiente,
+[00:00:58.370 -> 00:01:02.130] esse comportamento em grupo pode convergir para uma solução boa.
+[00:01:02.130 -> 00:01:06.450] Existem várias famílias de algoritmos baseados nessa ideia,
+[00:01:06.450 -> 00:01:10.410] uma delas é o PSO, que a gente deu no curso,
+[00:01:10.410 -> 00:01:14.290] e o ABC também se enquadra como um algoritmo desse tipo.
+[00:01:14.290 -> 00:01:21.930] O algoritmo da colônia oficial de abelhas foi proposto por David Scaraboga, em 2005,
+[00:01:21.930 -> 00:01:28.130] ele simula o comportamento de colônia de abelhas apresentam quando eles saem para buscar alimento.
+[00:01:28.170 -> 00:01:31.970] Então eles vão usar essa lógica para resolver problemas de otimização.
+[00:01:31.970 -> 00:01:36.010] O objetivo do algoritmo é basicamente encontrar soluções ótimas,
+[00:01:36.010 -> 00:01:41.250] ou mais próximas possíveis, utilizando como inspiração o comportamento dessas abelhas.
+[00:01:41.250 -> 00:01:44.810] O funcionamento na prática basicamente vai ser, existe um fluxo direto,
+[00:01:44.810 -> 00:01:48.770] entre as abelhas, exploram o ambiente em busca de fones de alimentos,
+[00:01:48.770 -> 00:01:52.570] elas vão encontrar essas fontes e então compartilhar com as outras abelhas
+[00:01:52.570 -> 00:01:57.120] a qualidade e a localização dessas fontes.
+[00:01:57.160 -> 00:02:03.320] Na natureza esse processo acontece assim, as abelhas vão sair da fomeia procurar flores,
+[00:02:03.320 -> 00:02:08.120] algumas delas, por sorte ou por exploração, vão descobrir boas fontes de alimento,
+[00:02:08.120 -> 00:02:13.000] então essas abelhas vão voltar para a fomeia e compartilhar essa informação para demais.
+[00:02:13.000 -> 00:02:18.560] Então a partir daí as outras abelhas vão passar a visitar essas flores que foram descobertas.
+[00:02:18.560 -> 00:02:22.440] Esse compartilhamento vai acontecer por meio da dança das abelhas,
+[00:02:22.480 -> 00:02:26.800] então quando uma abelha encontrar uma boa fonte de alimento, ela vai fazer essa dança
+[00:02:26.800 -> 00:02:34.400] dentro da fomeia e essa dança vai carregar informação da direção da flora em relação ao sol,
+[00:02:34.400 -> 00:02:37.040] a distância até ela e a qualidade do alimento.
+[00:02:37.040 -> 00:02:41.680] Quanto melhor for essa fonte, mais longa e mais agitada vai ser a dança,
+[00:02:41.680 -> 00:02:44.760] então vai atrair mais abelhas para aquela direção.
+[00:02:44.760 -> 00:02:50.920] Então é esse mecanismo de exploração que o algoritmo ABC vai tentar imitar.
+[00:02:51.880 -> 00:02:55.560] Então aqui de forma bem resumida, como o algoritmo funciona,
+[00:02:57.000 -> 00:03:03.000] basicamente o algoritmo vai representar cada solução possível como uma fonte de alimento
+[00:03:03.000 -> 00:03:06.520] e durante a execução, três tipos de diferentes abelhas
+[00:03:06.520 -> 00:03:09.360] vão cooperar para explorar o espaço de busca
+[00:03:09.360 -> 00:03:12.880] e vão avaliar essa solução e descobrir nossas possibilidades.
+[00:03:12.880 -> 00:03:18.400] Esse processo vai se repetir em ciclos até a gente chegar na solução ótima.
+[00:03:18.600 -> 00:03:21.680] Os três tipos de abelhas aqui são as abelhas operárias,
+[00:03:21.680 -> 00:03:25.600] elas vão explorar e tentar encontrar melhores soluções já existentes.
+[00:03:25.600 -> 00:03:31.440] Tem as abelhas observadoras que escolhem quais soluções seguir com base na qualidade observada
+[00:03:31.440 -> 00:03:37.200] e a gente tem as abelhas escotelas que entram em ação para descobrir soluções completamente novas.
+[00:03:37.200 -> 00:03:40.600] São esses três tipos de abelhas principais que a gente trata.
+[00:03:40.600 -> 00:03:44.480] E agora vou passar a palavra para o Matheus que vai detalhar como funcionam esses três tipos de abelhas
+[00:03:44.480 -> 00:03:49.810] dentro da estrutura do algoritmo.
+[00:03:49.850 -> 00:03:54.570] Bom pessoal, agora que o Marcel já deu uma boa introdução geral sobre o algoritmo de colônia artificial de abelhas,
+[00:03:54.570 -> 00:03:58.050] eu vou falar sobre a estrutura do algoritmo ABC em si.
+[00:03:58.050 -> 00:04:00.930] Ou seja, os três tipos de abelhas que a gente tem.
+[00:04:01.930 -> 00:04:05.530] Então, as três populações que o algoritmo divide
+[00:04:05.530 -> 00:04:10.330] seria a população de abelhas empregadas, abelhas observadores e abelhas exploradores
+[00:04:10.330 -> 00:04:12.450] e cada uma delas tem um papel diferente.
+[00:04:12.450 -> 00:04:17.730] Então, de forma bem resumida, as abelhas empregadas exploram localmente a fonte de alimento,
+[00:04:17.730 -> 00:04:20.970] as observadoras selecionam com base na qualidade do alimento
+[00:04:20.970 -> 00:04:24.850] e as exploradoras fazem a busca aleatória por novas fontes.
+[00:04:24.850 -> 00:04:29.650] E que vale adiantar uma coisa bem importante, esse enxame trabalha de forma coordenada,
+[00:04:29.650 -> 00:04:34.450] mas totalmente centralizada, então não existe uma abelha chefe que decide o que as outras vão fazer.
+[00:04:34.450 -> 00:04:37.650] É basicamente esse equilíbrio que a gente tem entre explorar áreas novas
+[00:04:37.650 -> 00:04:41.810] e focar nas melhores opções já encontradas que faz o algoritmo funcionar bem.
+[00:04:41.810 -> 00:04:47.190] Então, aqui que a gente vê o trade-off entre exploração e explotação.
+[00:04:47.190 -> 00:04:50.350] Bom, pessoal, antes de entrar no conceito de cada população,
+[00:04:50.350 -> 00:04:53.990] eu preciso explicar uma analogia central do algoritmo, que é o conceito de fonte de alimento.
+[00:04:53.990 -> 00:04:55.350] Então, vamos pensar assim.
+[00:04:55.350 -> 00:04:59.190] A flora vai representar uma solução candidata, ou seja, uma coordenada específica
+[00:04:59.190 -> 00:05:01.910] dentro do espaço de busca do problema que a gente quer resolver.
+[00:05:01.910 -> 00:05:06.470] Já o néctar vai representar o fitness, que é basicamente como boa aquela solução é.
+[00:05:06.470 -> 00:05:10.990] E o objetivo do algoritmo inteiro é bem simples, encontrar a flora com maior quantidade de néctar,
+[00:05:10.990 -> 00:05:14.830] ou seja, o pico máximo daquele espaço de soluções.
+[00:05:14.870 -> 00:05:19.830] Então, vamos pegar um exemplo bem prático para a gente fixar essa ideia, que seria
+[00:05:19.830 -> 00:05:24.030] imaginar que a gente quer achar a melhor configuração,
+[00:05:24.030 -> 00:05:27.750] que gera o menor custo para uma fábrica ou o maior lucro possível para um negócio.
+[00:05:27.750 -> 00:05:31.310] Então, aqui cada fonte de alimento, cada flora seria uma configuração diferente,
+[00:05:31.310 -> 00:05:34.630] um conjunto de valores possível para essas variáveis do problema.
+[00:05:34.630 -> 00:05:38.190] E o néctar seria o quão boa aquela configuração é especificamente.
+[00:05:38.190 -> 00:05:42.870] Então, quanto menor o custo ou quanto maior o lucro, mais néctar aquela flora tem.
+[00:05:42.910 -> 00:05:46.510] Então, vendo esse gráfico que a gente tem no slide, ele tem um pico, uma região de máximo.
+[00:05:46.510 -> 00:05:50.270] E é exatamente esse pico que o enxame inteiro está tentando encontrar.
+[00:05:50.270 -> 00:05:53.230] Coletivamente, obviamente, ao longo das interações.
+[00:05:53.230 -> 00:05:57.310] Então, com essa análise em mente, fica bem mais fácil da gente entender
+[00:05:57.310 -> 00:06:02.030] o papel de cada abelha que a gente tem aqui no algoritmo.
+[00:06:02.030 -> 00:06:07.470] E começando pelas abelhas empregadas, basicamente o papel delas é a exploração local.
+[00:06:07.470 -> 00:06:09.670] E aqui tem um detalhe bem importante.
+[00:06:09.710 -> 00:06:12.590] Cada abelha é vinculada a uma única fonte de alimento.
+[00:06:12.590 -> 00:06:14.590] Então, meio que tem uma fidelidade.
+[00:06:14.590 -> 00:06:16.590] Uma abelha, uma flora.
+[00:06:16.590 -> 00:06:20.590] E elas fazem uma busca em vizinhança, ou seja, elas procuram pequenas melhorias
+[00:06:20.590 -> 00:06:24.750] ao redor da posição que elas já estão, sem sair muito longe dessa posição.
+[00:06:24.750 -> 00:06:27.470] Então, não é uma busca aleatória gigante pelo espaço inteiro.
+[00:06:27.470 -> 00:06:30.750] É basicamente um passo pequeno, uma tentativa mais próxima.
+[00:06:30.750 -> 00:06:35.270] Sempre testando se dá para melhorar um pouquinho aquela solução que ela já conhece
+[00:06:35.270 -> 00:06:37.070] para melhorar o algoritmo.
+[00:06:37.110 -> 00:06:40.430] E isso faz bastante sentido, biologicamente também.
+[00:06:40.430 -> 00:06:44.830] Uma abelha que já encontrou uma flor boa, ela não vai simplesmente abandonar ela
+[00:06:44.830 -> 00:06:46.190] e sair voando para o nado.
+[00:06:46.190 -> 00:06:51.110] Ela vai primeiro tentar entender se as flores ao redor dela também são boas.
+[00:06:51.110 -> 00:06:53.150] Estão refinando o que ela já tem.
+[00:06:53.150 -> 00:06:55.830] E depois de explorar, basicamente elas voltam para a colmeia
+[00:06:55.830 -> 00:06:59.310] para compartilhar a qualidade daquela fonte com as outras abelhas.
+[00:06:59.310 -> 00:07:04.430] E essa comunicação acontece através daquela dança que o Marcel falou na parte 1,
+[00:07:04.430 -> 00:07:08.590] que seria o Waygo dance.
+[00:07:08.590 -> 00:07:12.750] Bom, falando um pouco das abelhas observadoras, as onlooker bees,
+[00:07:12.750 -> 00:07:17.630] basicamente o papel delas é fazer uma seleção focada.
+[00:07:17.630 -> 00:07:22.030] Então, diferente das empregadas, as observadoras ficam esperando na colmeia
+[00:07:22.030 -> 00:07:25.230] e é ali que elas analisam as informações trazidas pelas empregadas
+[00:07:25.230 -> 00:07:27.510] através da Waygo dance.
+[00:07:27.510 -> 00:07:31.030] E a partir dessas informações, elas escolhem qual fonte vão explorar
+[00:07:31.030 -> 00:07:35.750] usando um mecanismo de roleta de seleção probabilística.
+[00:07:35.790 -> 00:07:38.390] E basicamente essa escolha é baseada na quantidade de néctar,
+[00:07:38.390 -> 00:07:41.430] ou seja, o fitness de cada fonte.
+[00:07:41.430 -> 00:07:44.190] Então, na prática, significa basicamente o seguinte,
+[00:07:44.190 -> 00:07:45.830] quanto maior o fitness de uma fonte de alimento,
+[00:07:45.830 -> 00:07:48.710] maior a probabilidade de ela ser escolhida para uma abelha observadora.
+[00:07:48.710 -> 00:07:51.430] Então, aqui basicamente a gente divide o fitness daquela fonte
+[00:07:51.430 -> 00:07:54.470] pela soma do fitness de todas as fontes disponíveis.
+[00:07:54.470 -> 00:07:58.630] Então, as fontes de melhor fitness acabam concentrando mais abelhas,
+[00:07:58.630 -> 00:08:01.030] porque tem maior probabilidade de ser escolhida.
+[00:08:01.030 -> 00:08:03.070] Então, só para ficar mais claro o exemplo,
+[00:08:03.070 -> 00:08:05.630] imagina que a gente tem três fontes de alimento.
+[00:08:05.630 -> 00:08:08.270] O fitness dela são 10, 30, 60.
+[00:08:08.270 -> 00:08:09.790] Somando tudo dá 100.
+[00:08:09.790 -> 00:08:12.910] Então, a probabilidade da primeira fonte ser escolhida é 10 em 100,
+[00:08:12.910 -> 00:08:14.350] ou seja, 10%.
+[00:08:14.350 -> 00:08:16.110] A segunda tem 30%.
+[00:08:16.110 -> 00:08:20.470] E a terceira, que é a melhor, tem 30% de chance de ser escolhida.
+[00:08:20.470 -> 00:08:22.990] Então, a gente repara aqui que não é uma escolhida determinística.
+[00:08:22.990 -> 00:08:26.110] Então, a fonte com o fitness 10, ela ainda pode ser escolhida,
+[00:08:26.110 -> 00:08:28.590] só que com uma chance bem menor.
+[00:08:28.590 -> 00:08:32.150] Então, aqui por isso que a gente no slide usa a imagem das pétalas.
+[00:08:32.150 -> 00:08:34.830] Então, pétalas maiores representam fontes melhores.
+[00:08:34.870 -> 00:08:38.310] E elas são as que, consequentemente, vão atrair mais abelhas.
+[00:08:38.310 -> 00:08:40.910] Então, é esse mecanismo que faz que me chame direções
+[00:08:40.910 -> 00:08:42.790] ou recursos computacionais
+[00:08:42.790 -> 00:08:44.790] para regiões mais promissoras do espaço de busca,
+[00:08:44.790 -> 00:08:51.040] sem descartar completamente as regiões piores do espaço de busca.
+[00:08:51.040 -> 00:08:54.480] E, por fim, falando um pouco agora das últimas abelhas,
+[00:08:54.480 -> 00:08:56.840] que seriam as abelhas exploradoras.
+[00:08:56.840 -> 00:08:59.840] Basicamente, o papel delas é fazer uma busca global.
+[00:08:59.840 -> 00:09:01.840] Então, aqui entra um conceito bem importante,
+[00:09:01.840 -> 00:09:04.560] que é o conceito de abandono, ou limite.
+[00:09:04.600 -> 00:09:07.400] Então, se uma fonte de alimento não apresenta nenhuma melhoria
+[00:09:07.400 -> 00:09:09.400] depois de muitas tentativas do algoritmo,
+[00:09:09.400 -> 00:09:12.400] basicamente ela é considerada esgotada.
+[00:09:12.400 -> 00:09:13.680] Então, quando isso acontece,
+[00:09:13.680 -> 00:09:15.680] a abelha que estava vinculada àquela fonte
+[00:09:15.680 -> 00:09:18.880] é meio que demitida, descartada, não descartada,
+[00:09:18.880 -> 00:09:21.880] demitida, e ela se transforma numa abelha exploradora.
+[00:09:21.880 -> 00:09:25.640] Então, ela voa de forma totalmente aleatória
+[00:09:25.640 -> 00:09:27.640] para uma área nova do espaço de busca,
+[00:09:27.640 -> 00:09:31.640] o que evita que o algoritmo fique preso em mínimos locais.
+[00:09:35.220 -> 00:09:38.220] E é basicamente esse mecanismo de abandono e busca aleatória
+[00:09:38.220 -> 00:09:40.220] que garante a exploração global do algoritmo
+[00:09:40.220 -> 00:09:42.220] e permite que o enxame descubra novas regiões
+[00:09:42.220 -> 00:09:45.220] que ainda não tinham sido consideradas.
+[00:09:45.220 -> 00:09:49.220] Então, basicamente o algoritmo funciona dessa maneira.
+[00:09:49.220 -> 00:09:53.220] Então, resumindo, as empregadas exploram localmente as fontes que já conhecem,
+[00:09:53.220 -> 00:09:57.220] os observadores concentram esforços nas fontes de melhor qualidade
+[00:09:57.220 -> 00:09:59.220] através daquela seleção probabilística,
+[00:09:59.220 -> 00:10:02.220] e os exploradores garantem que o enxame não fique muito travado.
+[00:10:02.700 -> 00:10:06.700] Então, abandonando fontes esgotadas e arriscando e explorando
+[00:10:06.700 -> 00:10:09.700] novas regiões do espaço de busca.
+[00:10:09.700 -> 00:10:12.700] E é basicamente essa combinação das três populações
+[00:10:12.700 -> 00:10:15.700] que faz o algoritmo equilibrar entre exploração e explotação
+[00:10:15.700 -> 00:10:18.700] ao longo das iterações.
+[00:10:18.700 -> 00:10:21.700] Então, agora o Sérgio vai entrar com uma formulação matemática
+[00:10:21.700 -> 00:10:24.700] melhor por trás disso, tudo o que a gente acabou de ver,
+[00:10:24.700 -> 00:10:28.700] mostrando as equações e o pseudocode completo do algoritmo.
+[00:10:28.700 -> 00:10:38.320] Olá a todos, meu nome é Sérgio,
+[00:10:38.800 -> 00:10:40.800] dando sequência a nossa apresentação,
+[00:10:40.800 -> 00:10:44.800] agora que o Matu explicou o papel conceitual das três populações de abelhas,
+[00:10:44.800 -> 00:10:47.800] agora vamos traduzir essa intuição biológica
+[00:10:47.800 -> 00:10:50.800] em rigor matemático-algoritmico.
+[00:10:50.800 -> 00:10:53.800] Então, para que o algoritmo de colônia artificial de abelhas
+[00:10:53.800 -> 00:10:56.800] consiga resolver um problema de otimização,
+[00:10:56.800 -> 00:11:00.800] a gente primeiro precisa definir os parâmetros de entrada do enxame
+[00:11:00.800 -> 00:11:02.800] e o servidor de estado.
+[00:11:02.800 -> 00:11:06.800] Então a gente trabalha com três parâmetros fundamentais.
+[00:11:07.280 -> 00:11:10.280] Primeiro, o pop size, que é o tamanho total da colônia.
+[00:11:10.280 -> 00:11:14.280] Então, como metade da colônia é composta por abelhas empregadas
+[00:11:14.280 -> 00:11:17.280] e a outra por abelhas observadoras,
+[00:11:17.280 -> 00:11:20.280] o número de fones de alimento efetiva
+[00:11:20.280 -> 00:11:25.280] no espaço de busca é NP sobre 2.
+[00:11:25.280 -> 00:11:28.280] Aí a gente tem um limite que representa o limite
+[00:11:28.280 -> 00:11:30.280] de tentativas sem melhoria.
+[00:11:30.280 -> 00:11:33.280] Então ele define quantas vezes uma fonte de alimento
+[00:11:33.280 -> 00:11:36.280] pode ser explorada sem gerar resultado superior
+[00:11:36.280 -> 00:11:38.280] ou ser considerado esgotado.
+[00:11:38.280 -> 00:11:42.280] E a gente tem esse max aqui, que determina a quantidade máxima
+[00:11:42.280 -> 00:11:45.280] de ciclos de busca que a colônia executará.
+[00:11:45.280 -> 00:11:48.280] Então, no momento da inicialização,
+[00:11:48.280 -> 00:11:51.280] cada posição inicial de uma fonte de alimento,
+[00:11:51.280 -> 00:11:56.280] x e j, é gerada de forma aleatória uniforme
+[00:11:56.280 -> 00:11:59.280] dentro dos limites do espaço de busca,
+[00:11:59.280 -> 00:12:02.280] por meio dessa equação aqui,
+[00:12:03.280 -> 00:12:08.280] Lj e Uj são os limites inferior e superior da dimensão i.
+[00:12:08.280 -> 00:12:11.280] Agora que a gente inicializou a colônia,
+[00:12:11.280 -> 00:12:14.280] a gente entra no coração do algoritmo,
+[00:12:14.280 -> 00:12:17.280] que é o cálculo do fitness e a geração de novas soluções.
+[00:12:17.280 -> 00:12:22.280] Então, como nosso objetivo é minimizar o valor do custo,
+[00:12:22.280 -> 00:12:24.280] a gente precisa primeiro converter esse custo
+[00:12:24.280 -> 00:12:26.280] na população de fitness e que,
+[00:12:26.280 -> 00:12:28.280] seguindo a regra, o quanto maior, melhor.
+[00:12:28.280 -> 00:12:31.280] Então a fórmula padrão proposta por Davis Caraboga
+[00:12:31.280 -> 00:12:33.280] como artigo original dele,
+[00:12:33.280 -> 00:12:35.280] para transformar o custo em fitness,
+[00:12:35.280 -> 00:12:38.280] é dividida nesses dois casos aqui.
+[00:12:38.280 -> 00:12:40.280] Então, com o fitness calculado,
+[00:12:40.280 -> 00:12:43.280] as abelhas operárias iniciam a fase de exploração local
+[00:12:43.280 -> 00:12:45.280] em busca de néctar na vizinhança,
+[00:12:45.280 -> 00:12:47.280] em suas posições atuais.
+[00:12:47.280 -> 00:12:50.280] E para gerar a solução candidata, vi,
+[00:12:50.280 -> 00:12:55.280] o algoritmo aplica essa equação aqui de pertubação.
+[00:12:55.280 -> 00:12:57.280] Então vamos entender um pouco melhor ela.
+[00:12:57.280 -> 00:13:00.280] A gente escolhe uma dimensão aleatória j,
+[00:13:00.280 -> 00:13:01.280] que é o nosso problema.
+[00:13:01.280 -> 00:13:03.280] A gente sorteia uma fonte vizinha k,
+[00:13:03.280 -> 00:13:06.280] garantindo a obrigatoriedade que o índice k
+[00:13:06.280 -> 00:13:08.280] seja diferente do índice j,
+[00:13:08.280 -> 00:13:16.280] e a gente multiplica pela diferença desse valorzinho aqui,
+[00:13:16.280 -> 00:13:19.280] ij, o fi, que é um número aleatório
+[00:13:19.280 -> 00:13:21.280] no intervalo menos 1 a 1.
+[00:13:21.280 -> 00:13:27.280] Então, essa operação gera um pequeno passo na direção
+[00:13:27.280 -> 00:13:29.280] ou no sentido oposto do vizinho.
+[00:13:29.280 -> 00:13:32.280] Então, depois disso, a gente aplica a seleção gulosa.
+[00:13:32.280 -> 00:13:36.280] Então, se a posição veio apresentar um fitness maior
+[00:13:36.280 -> 00:13:39.280] que a posição antiga, a abelha assume uma nova posição
+[00:13:39.280 -> 00:13:41.280] e resetamos o contador de falhas,
+[00:13:41.280 -> 00:13:43.280] trials dessa fonte para zero.
+[00:13:43.280 -> 00:13:47.280] Caso contrário, a posição antiga é mantida
+[00:13:47.280 -> 00:13:50.280] e o contador trials é incrementado em 1.
+[00:13:50.280 -> 00:13:53.280] Então, após a fase das abelhas empregadas,
+[00:13:53.280 -> 00:13:56.280] a gente entra na fase das abelhas observadoras.
+[00:13:56.280 -> 00:13:58.280] E como a gente viu na parte 2,
+[00:13:58.280 -> 00:14:00.280] as abelhas observadoras aguardam na coméria
+[00:14:00.280 -> 00:14:02.280] analisar as informações compartilhadas
+[00:14:02.280 -> 00:14:04.280] por meio da Weghel Dance.
+[00:14:04.280 -> 00:14:07.280] E, matematicamente, a gente traduz essa comunicação
+[00:14:07.280 -> 00:14:09.280] por meio de um mecanismo de roleta
+[00:14:09.280 -> 00:14:11.280] de seleção probabilística.
+[00:14:11.280 -> 00:14:14.280] Então, essa probabilidade é dada por essa equação aqui.
+[00:14:14.280 -> 00:14:17.280] E, basicamente, o que ela diz é que
+[00:14:17.280 -> 00:14:20.280] quanto maior o fitness de uma fonte de elemento,
+[00:14:20.280 -> 00:14:22.280] maior essa probabilidade de ser selecionada.
+[00:14:22.280 -> 00:14:25.280] Então, as abelhas observadoras tendem a focar
+[00:14:25.280 -> 00:14:27.280] os seus recursos computacionais,
+[00:14:27.280 -> 00:14:31.280] na região das regiões mais promissoras do espaço de busca.
+[00:14:31.280 -> 00:14:34.280] Então, quando uma observadora escolhe
+[00:14:34.280 -> 00:14:36.280] uma fonte com base nessa probabilidade,
+[00:14:36.280 -> 00:14:39.280] ela executa exatamente a mesma equação da mutação
+[00:14:39.280 -> 00:14:42.280] e o mesmo teste de seleção gananciosa
+[00:14:42.280 -> 00:14:45.280] que a gente viu no slide anterior.
+[00:14:45.280 -> 00:14:49.280] Porém, se o algoritmo apenas explorasse
+[00:14:49.280 -> 00:14:52.280] as melhores regiões, ele fatalmente ficaria preso
+[00:14:52.280 -> 00:14:54.280] em um mínimo local.
+[00:14:54.280 -> 00:14:56.280] Então, é aqui que entra o mecanismo
+[00:14:56.280 -> 00:14:58.280] das abelhas exploradoras.
+[00:14:58.280 -> 00:15:01.280] No final do ciclo, o algoritmo verifica
+[00:15:01.280 -> 00:15:05.280] o contado de tentativas de cada fonte,
+[00:15:05.280 -> 00:15:09.280] contado de tentativas infrutíferas, nesse caso.
+[00:15:09.280 -> 00:15:12.280] E a condição de disparo é esse aqui,
+[00:15:12.280 -> 00:15:14.280] o trials maior ou igual ao limite.
+[00:15:14.280 -> 00:15:16.280] Então, se uma fonte de alimento não apresentou
+[00:15:16.280 -> 00:15:19.280] nenhuma melhoria após o limite ciclos,
+[00:15:19.280 -> 00:15:21.280] assume-se que aquela região do espaço
+[00:15:21.280 -> 00:15:23.280] foi completamente esgotada.
+[00:15:23.280 -> 00:15:27.280] Então, a fonte X, Y é abandonada
+[00:15:27.280 -> 00:15:29.280] e a abelha associada a ela se transforma
+[00:15:29.280 -> 00:15:31.280] em uma exploradora.
+[00:15:31.280 -> 00:15:33.280] E uma nova posição é gerada de forma
+[00:15:33.280 -> 00:15:35.280] totalmente aleatória no espaço de busca.
+[00:15:35.280 -> 00:15:38.280] Esse mecanismo garante a exploração global
+[00:15:38.280 -> 00:15:41.280] do algoritmo, permitindo que o enxame
+[00:15:41.280 -> 00:15:43.280] meio que salte para fora de vários
+[00:15:43.280 -> 00:15:47.280] mínimos locais e explore novas regiões do mapa.
+[00:15:47.280 -> 00:15:51.280] Agora vamos dar uma olhada nesse fluxograma aqui
+[00:15:51.280 -> 00:15:53.280] para a gente conseguir ver
+[00:15:53.280 -> 00:15:55.280] como é que fica a estrutura algorítmica.
+[00:15:55.280 -> 00:15:58.280] Então, resumindo todo o ciclo em um
+[00:15:58.280 -> 00:16:00.280] pseudo-código operacional, primeiro a
+[00:16:00.280 -> 00:16:03.280] gente inicializa as posições aleatórias,
+[00:16:03.280 -> 00:16:06.280] X, Y, avaliamos o fitness e zeramos
+[00:16:06.280 -> 00:16:08.280] o vetor de trials.
+[00:16:08.280 -> 00:16:11.280] Então, enquanto a gente entra num loop,
+[00:16:11.280 -> 00:16:14.280] o loop principal, passo 2,
+[00:16:14.280 -> 00:16:17.280] enquanto não atingimos o max,
+[00:16:17.280 -> 00:16:20.280] max iterações, a gente roda
+[00:16:20.280 -> 00:16:22.280] essa parte aqui.
+[00:16:22.280 -> 00:16:25.280] A primeira fase é a fase das empregadas.
+[00:16:25.280 -> 00:16:27.280] Então, todas as abelhas empregadas
+[00:16:27.280 -> 00:16:30.280] geram vizinhos VI, via pertubação,
+[00:16:30.280 -> 00:16:33.280] aquela equação que a gente viu,
+[00:16:33.280 -> 00:16:35.280] e aplica seleção gananciosa.
+[00:16:35.280 -> 00:16:40.280] Aí a gente tem a fase da abelha observadora.
+[00:16:40.280 -> 00:16:42.280] Então, a gente calcula o vetor de
+[00:16:42.280 -> 00:16:44.280] probabilidades, aquela equação que a
+[00:16:44.280 -> 00:16:46.280] gente viu também, e as abelhas
+[00:16:46.280 -> 00:16:48.280] observadoras escolhem fontes para
+[00:16:48.280 -> 00:16:50.280] a nova busca local.
+[00:16:50.280 -> 00:16:52.280] Aí a gente parte para a terceira fase,
+[00:16:52.280 -> 00:16:55.280] que é a fase da abelha exploradora.
+[00:16:55.280 -> 00:16:57.280] Então, a gente verifica se alguma
+[00:16:57.280 -> 00:16:59.280] fonte atingiu o trials, então se o
+[00:16:59.280 -> 00:17:01.280] trials é maior ou igual ao limite,
+[00:17:01.280 -> 00:17:03.280] se sim, a gente reinicializa essa
+[00:17:03.280 -> 00:17:05.280] fonte aleatoriamente.
+[00:17:05.280 -> 00:17:07.280] E aí, no final a gente atualiza,
+[00:17:07.280 -> 00:17:09.280] a gente registra a melhor solução global
+[00:17:09.280 -> 00:17:11.280] encontrada até o momento.
+[00:17:11.280 -> 00:17:13.280] E ao final do loop, retornamos a
+[00:17:13.280 -> 00:17:15.280] melhor posição e valor mínimo alcançado.
+[00:17:15.280 -> 00:17:17.280] Agora a gente pode ver uma
+[00:17:18.280 -> 00:17:20.280] representação mais didática que a
+[00:17:20.280 -> 00:17:23.280] gente gerou aqui com a ajuda de IA.
+[00:17:23.280 -> 00:17:25.280] Então, como é que funciona todo esse
+[00:17:25.280 -> 00:17:27.280] processo que a gente viu ali no
+[00:17:27.280 -> 00:17:29.280] fluxograma? Primeiro a gente tem a
+[00:17:29.280 -> 00:17:31.280] inicialização, posiciona várias fontes
+[00:17:31.280 -> 00:17:33.280] de alimento, aleatoriamente avalia a
+[00:17:33.280 -> 00:17:35.280] qualidade do fitness de cada uma.
+[00:17:35.280 -> 00:17:37.280] Então, aí a gente vai para a segunda
+[00:17:37.280 -> 00:17:39.280] fase, são as abelhas empregadas.
+[00:17:39.280 -> 00:17:41.280] Então, cada abelha empregada
+[00:17:41.280 -> 00:17:43.280] explora a vizinhança da sua fonte
+[00:17:43.280 -> 00:17:45.280] atual. Se ela escolhe encontrar uma
+[00:17:45.280 -> 00:17:47.280] fonte melhor, ela se move para nós
+[00:17:47.280 -> 00:17:49.280] por nova posição, igual nesse caso
+[00:17:49.280 -> 00:17:51.280] ilustrado aqui. E aí a fase 3
+[00:17:51.280 -> 00:17:53.280] são as abelhas observadoras.
+[00:17:53.280 -> 00:17:55.280] Então, basicamente, as abelhas
+[00:17:55.280 -> 00:17:57.280] observadoras escolhem fontes com base
+[00:17:57.280 -> 00:17:59.280] na qualidade, aquela probabilidade
+[00:17:59.280 -> 00:18:01.280] proporcional ao fitness, e também
+[00:18:01.280 -> 00:18:03.280] explora ao redor delas.
+[00:18:03.280 -> 00:18:05.280] Aí a gente vai para a fase 4,
+[00:18:05.280 -> 00:18:07.280] as abelhas exploradoras.
+[00:18:07.280 -> 00:18:09.280] Se a fonte não melhora por várias
+[00:18:09.280 -> 00:18:11.280] explorações, atinge o limite,
+[00:18:11.280 -> 00:18:13.280] aquele limite que a gente viu,
+[00:18:13.280 -> 00:18:15.280] o limite. A abelha abandona essa fonte
+[00:18:15.280 -> 00:18:17.280] e gera uma nova fonte aleatória.
+[00:18:17.280 -> 00:18:19.280] E aí a gente vem para a
+[00:18:19.280 -> 00:18:21.280] quinta etapa, que é a atualização da
+[00:18:21.280 -> 00:18:23.280] melhor solução. Como é manter a
+[00:18:23.280 -> 00:18:25.280] melhor fonte encontrada,
+[00:18:25.280 -> 00:18:27.280] o maior fitness é até o momento.
+[00:18:27.280 -> 00:18:29.280] E aí fica como a melhor solução. E aí a gente
+[00:18:29.280 -> 00:18:31.280] repete, como a gente viu no fluxograma,
+[00:18:31.280 -> 00:18:33.280] naquele loop, a gente repete
+[00:18:33.280 -> 00:18:35.280] até esse máximo de
+[00:18:35.280 -> 00:18:37.280] iterações, e no final a gente
+[00:18:37.280 -> 00:18:39.280] retorna a melhor solução
+[00:18:39.280 -> 00:18:41.280] encontrada. Então, basicamente,
+[00:18:41.280 -> 00:18:43.280] é isso o funcionamento, e agora
+[00:18:43.280 -> 00:18:45.280] vamos verificar a parte 4.
+[00:18:45.280 -> 00:18:47.280] Bom, as partes anteriores, então,
+[00:18:47.280 -> 00:18:49.280] discutiram a biologia,
+[00:18:49.280 -> 00:18:51.280] os tipos de abelha, a formulação matemática
+[00:18:51.280 -> 00:18:53.280] ali do algoritmo. E agora aqui
+[00:18:53.280 -> 00:18:55.280] na parte 4, eu vou começar com uma demonstração
+[00:18:55.280 -> 00:18:57.280] prática dele. Eu vou falar
+[00:18:57.280 -> 00:18:59.280] das vantagens e desvantagens,
+[00:18:59.280 -> 00:19:01.280] vou comparar com o PSO, os algoritmos
+[00:19:01.280 -> 00:19:03.280] genéticos e o ACO.
+[00:19:03.280 -> 00:19:05.280] Vou mostrar algumas aplicações
+[00:19:05.280 -> 00:19:07.280] práticas em que ele é usado,
+[00:19:07.280 -> 00:19:09.280] também algumas variantes dele,
+[00:19:09.280 -> 00:19:11.280] que ele foi evoluindo.
+[00:19:11.280 -> 00:19:13.280] E, por fim, vou concluir o trabalho.
+[00:19:13.280 -> 00:19:15.280] Então, para ver o algoritmo em prática,
+[00:19:15.280 -> 00:19:17.280] eu rodei ele em duas funções de benchmark,
+[00:19:17.280 -> 00:19:19.280] as duas com
+[00:19:19.280 -> 00:19:21.280] mesmos parâmetros, o ótimo é o 00,
+[00:19:21.280 -> 00:19:23.280] são 100 abelhas
+[00:19:23.280 -> 00:19:25.280] com limite de 30 e 50 iterações.
+[00:19:25.280 -> 00:19:27.280] Aqui nos
+[00:19:27.280 -> 00:19:29.280] gráficos, os pontos
+[00:19:29.280 -> 00:19:31.280] vermelhos são as soluções candidatas,
+[00:19:31.280 -> 00:19:33.280] são as abelhas, e a estrela
+[00:19:33.280 -> 00:19:35.280] no meio é o ponto de mínimo
+[00:19:35.280 -> 00:19:37.280] que a abelha está buscando, é a
+[00:19:37.280 -> 00:19:39.280] solução do problema.
+[00:19:39.280 -> 00:19:41.280] Então, aqui na parte de cima do gráfico
+[00:19:41.280 -> 00:19:43.280] é a função Sphere, que ela é mais fácil
+[00:19:43.280 -> 00:19:45.280] porque ela é unimodal, então tem o único
+[00:19:45.280 -> 00:19:47.280] ponto de mínimo,
+[00:19:47.280 -> 00:19:49.280] e aqui a gente vê que ele converge bem
+[00:19:49.280 -> 00:19:51.280] rápido, na iteração 21,
+[00:19:51.280 -> 00:19:53.280] basicamente todas as abelhas já estavam
+[00:19:53.280 -> 00:19:55.280] bem próximas do centro,
+[00:19:55.280 -> 00:19:57.280] começando totalmente
+[00:19:57.280 -> 00:19:59.280] espalhado aqui no início,
+[00:19:59.280 -> 00:20:01.280] e na última iteração,
+[00:20:01.280 -> 00:20:03.280] praticamente todas as abelhas
+[00:20:03.280 -> 00:20:05.280] no centro. Então a gente
+[00:20:05.280 -> 00:20:07.280] consegue um resultado bom, que é praticamente
+[00:20:07.280 -> 00:20:09.280] zero, e convergiu bem
+[00:20:09.280 -> 00:20:11.280] rapidamente a Sphere. E aqui embaixo
+[00:20:11.280 -> 00:20:13.280] tem o Hasterding, que ele é mais difícil
+[00:20:13.280 -> 00:20:15.280] porque ele é multimodal, então
+[00:20:15.280 -> 00:20:17.280] começando também aleatoriamente,
+[00:20:17.280 -> 00:20:19.280] a gente vê que as abelhas formam esses
+[00:20:19.280 -> 00:20:21.280] aglomerados perto do mínimo global,
+[00:20:21.280 -> 00:20:23.280] que são justamente os mínimos locais,
+[00:20:23.280 -> 00:20:25.280] são os vales da função.
+[00:20:25.280 -> 00:20:27.280] Mas, mesmo assim, o algoritmo não ficou
+[00:20:27.280 -> 00:20:29.280] preso nesses mínimos, ele conseguiu encontrar
+[00:20:29.280 -> 00:20:31.280] a solução ótima, chegou bem
+[00:20:31.280 -> 00:20:33.280] próximo de zero a solução.
+[00:20:33.280 -> 00:20:35.280] Então, vendo esses gráficos, a gente consegue
+[00:20:35.280 -> 00:20:37.280] ver bem o papel das abelhas, as
+[00:20:37.280 -> 00:20:39.280] Imploid e Unlooker, vão estar ali
+[00:20:39.280 -> 00:20:41.280] procurando
+[00:20:41.280 -> 00:20:43.280] essas fontes boas, mas
+[00:20:43.280 -> 00:20:45.280] tem o papel essencial das Scout,
+[00:20:45.280 -> 00:20:47.280] que vão justamente fugir desses mínimos
+[00:20:47.280 -> 00:20:49.280] locais e continuar ali explorando,
+[00:20:49.280 -> 00:20:51.280] para aí sim achar o mínimo global.
+[00:20:51.280 -> 00:20:53.280] E agora um pouco sobre as vantagens e desvantagens
+[00:20:53.280 -> 00:20:55.280] do algoritmo, começando
+[00:20:55.280 -> 00:20:57.280] pelos pontos positivos, ele tem poucos parâmetros
+[00:20:57.280 -> 00:20:59.280] de controle, é só colônia,
+[00:20:59.280 -> 00:21:01.280] limite, número de iterações, e isso é
+[00:21:01.280 -> 00:21:03.280] bom, é menos coisa para ter que decidir,
+[00:21:03.280 -> 00:21:05.280] é diferente dos algoritmos genéticos, que
+[00:21:05.280 -> 00:21:07.280] eram vários parâmetros, aqui é bem
+[00:21:07.280 -> 00:21:09.280] mais fácil essa questão.
+[00:21:09.280 -> 00:21:11.280] Ele tem uma forte capacidade de
+[00:21:11.280 -> 00:21:13.280] exploração global, ele tem um bom
+[00:21:13.280 -> 00:21:15.280] desempenho em problemas multimodais de alta
+[00:21:15.280 -> 00:21:17.280] dimensão, a estrutura dele é simples,
+[00:21:17.280 -> 00:21:19.280] é fácil de implementar, ele é um
+[00:21:19.280 -> 00:21:21.280] algoritmo robusto, então tem um bom equilíbrio
+[00:21:21.280 -> 00:21:23.280] entre o buscar e o refinar soluções.
+[00:21:23.280 -> 00:21:25.280] Aí os pontos negativos,
+[00:21:25.280 -> 00:21:27.280] a convergência dele é mais lenta em alguns problemas,
+[00:21:27.280 -> 00:21:29.280] e embora tenha esse
+[00:21:29.280 -> 00:21:31.280] equilíbrio, a exploração acaba sendo
+[00:21:31.280 -> 00:21:33.280] mais forte, o exploitation
+[00:21:33.280 -> 00:21:35.280] é um pouco mais
+[00:21:35.280 -> 00:21:37.280] fraco e pode ter dificuldade
+[00:21:37.280 -> 00:21:39.280] naquela fase final
+[00:21:39.280 -> 00:21:41.280] de
+[00:21:41.280 -> 00:21:43.280] refinamento, para encontrar a solução.
+[00:21:43.280 -> 00:21:45.280] Ele pode estagnar em vales estreitos
+[00:21:45.280 -> 00:21:47.280] ou muito excêntricos, o custo
+[00:21:47.280 -> 00:21:49.280] por teração dele é maior, são
+[00:21:49.280 -> 00:21:51.280] duas fases de busca por ciclo
+[00:21:51.280 -> 00:21:53.280] e o desempenho é sensível ao ajuste
+[00:21:53.280 -> 00:21:55.280] do parâmetro limite. Então, sobre
+[00:21:55.280 -> 00:21:57.280] essa parte de
+[00:21:57.280 -> 00:21:59.280] ter um exploitation
+[00:21:59.280 -> 00:22:01.280] fraco, é justamente isso que
+[00:22:01.280 -> 00:22:03.280] as variantes do algoritmo, que eu vou falar
+[00:22:03.280 -> 00:22:05.280] depois, vão tentar atacar,
+[00:22:05.280 -> 00:22:07.280] vão tentar melhorar no algoritmo. Bom,
+[00:22:07.280 -> 00:22:09.280] agora fazendo uma rápida comparação entre
+[00:22:09.280 -> 00:22:11.280] o ABC, os algoritmos que a gente viu
+[00:22:11.280 -> 00:22:13.280] em sala, o PSO,
+[00:22:13.280 -> 00:22:15.280] os algoritmos genéticos e o ACO,
+[00:22:15.280 -> 00:22:17.280] cada técnica de inteligência coletiva
+[00:22:17.280 -> 00:22:19.280] que vai se inspirar em algo diferente
+[00:22:19.280 -> 00:22:21.280] vai ter um ponto forte diferente.
+[00:22:21.280 -> 00:22:23.280] Então o ABC, como a gente já viu,
+[00:22:23.280 -> 00:22:25.280] é inspirado no forrageamento de abelhas,
+[00:22:25.280 -> 00:22:27.280] ele busca usando esses três papéis,
+[00:22:27.280 -> 00:22:29.280] um emploi de um looker-scout
+[00:22:29.280 -> 00:22:31.280] e o traço marcante dele é a
+[00:22:31.280 -> 00:22:33.280] exploração forte com poucos parâmetros.
+[00:22:33.280 -> 00:22:35.280] O PSO, que é baseado
+[00:22:35.280 -> 00:22:37.280] no bando de aves ou cardum de peixes,
+[00:22:37.280 -> 00:22:39.280] nele as partículas seguem
+[00:22:39.280 -> 00:22:41.280] o melhor global e pessoal,
+[00:22:41.280 -> 00:22:43.280] o PBST e o GBST, e ele
+[00:22:43.280 -> 00:22:45.280] tem uma convergência rápida.
+[00:22:45.280 -> 00:22:47.280] Nos algoritmos genéticos,
+[00:22:47.280 -> 00:22:49.280] inspirado na seleção natural e na
+[00:22:49.280 -> 00:22:51.280] evolução, ele busca
+[00:22:51.280 -> 00:22:53.280] a partir do cruzamento, da mutação e
+[00:22:53.280 -> 00:22:55.280] da seleção, e ele é o mais geral
+[00:22:55.280 -> 00:22:57.280] aqui, ele é forte em espaços
+[00:22:57.280 -> 00:22:59.280] discretos também.
+[00:22:59.280 -> 00:23:01.280] E o ACO, baseado na trilha de
+[00:23:01.280 -> 00:23:03.280] feromônia de formigas, busca justamente
+[00:23:03.280 -> 00:23:05.280] a partir desse reforço de caminhos por
+[00:23:05.280 -> 00:23:07.280] feromônia, e ele é ideal para rotas e
+[00:23:07.280 -> 00:23:09.280] problemas de grafo, de encontrar
+[00:23:09.280 -> 00:23:11.280] o menor caminho entre
+[00:23:11.280 -> 00:23:13.280] a origem e o destino.
+[00:23:13.280 -> 00:23:15.280] E é importante falar que não existe
+[00:23:15.280 -> 00:23:17.280] um melhor absoluto entre eles, isso vai
+[00:23:17.280 -> 00:23:19.280] muito depender do problema, e
+[00:23:19.280 -> 00:23:21.280] cada um vai se destacar na sua respectiva
+[00:23:21.280 -> 00:23:23.280] área. E aqui algumas aplicações que o
+[00:23:23.280 -> 00:23:25.280] ABC é usado, primeiro em
+[00:23:25.280 -> 00:23:27.280] redes neurais e machine learning, ele é
+[00:23:27.280 -> 00:23:29.280] usado no treino de peso, na seleção de
+[00:23:29.280 -> 00:23:31.280] atributos e no ajuste de hiperparâmetros,
+[00:23:31.280 -> 00:23:33.280] e é uma meteorística bastante citada
+[00:23:33.280 -> 00:23:35.280] para a seleção de atributos,
+[00:23:35.280 -> 00:23:37.280] na engenharia para a otimização
+[00:23:37.280 -> 00:23:39.280] de estruturas e projetos de antenas,
+[00:23:39.280 -> 00:23:41.280] no roteamento
+[00:23:41.280 -> 00:23:43.280] em redes de sensores
+[00:23:43.280 -> 00:23:45.280] sem fio e roteamento de veículos,
+[00:23:45.280 -> 00:23:47.280] na mineração de dados para
+[00:23:47.280 -> 00:23:49.280] clustering em classificação,
+[00:23:49.280 -> 00:23:51.280] superando o DEI e o PSO em tempo de
+[00:23:51.280 -> 00:23:53.280] execução em vários experimentos,
+[00:23:53.280 -> 00:23:55.280] e também no processamento
+[00:23:55.280 -> 00:23:57.280] de sinais e imagens e detecção de
+[00:23:57.280 -> 00:23:59.280] implusão. Aqui algumas variantes do
+[00:23:59.280 -> 00:24:01.280] algoritmo, essas variantes vão
+[00:24:01.280 -> 00:24:03.280] tentar justamente resolver o
+[00:24:03.280 -> 00:24:05.280] refinamento, porque embora o algoritmo tem uma boa
+[00:24:05.280 -> 00:24:07.280] exploração, o refinamento dele
+[00:24:07.280 -> 00:24:09.280] ainda é um pouco lento,
+[00:24:09.280 -> 00:24:11.280] então o primeiro é o GBS
+[00:24:11.280 -> 00:24:13.280] Guided, que ele é inspirado no PSO,
+[00:24:13.280 -> 00:24:15.280] ele vai injetar a informação do melhor
+[00:24:15.280 -> 00:24:17.280] global, que é o GBS, com ação de
+[00:24:17.280 -> 00:24:19.280] e as abelhas passam a se mover também
+[00:24:19.280 -> 00:24:21.280] em direção a melhor solução da colônia,
+[00:24:21.280 -> 00:24:23.280] isso então reforça o exploitation
+[00:24:23.280 -> 00:24:25.280] e acelera a convergência.
+[00:24:25.280 -> 00:24:27.280] O segundo é o BEST SO FAR,
+[00:24:27.280 -> 00:24:29.280] que a busca é enviesada para a melhor solução
+[00:24:29.280 -> 00:24:31.280] encontrada até agora, ao invés de um
+[00:24:31.280 -> 00:24:33.280] vizinho aleatório, e gera soluções
+[00:24:33.280 -> 00:24:35.280] de melhor qualidade e converge mais rápido
+[00:24:35.280 -> 00:24:37.280] que o ABC comum. E o último é o
+[00:24:37.280 -> 00:24:39.280] QUICK, que ele modela a abelha
+[00:24:39.280 -> 00:24:41.280] e o looker de forma mais realista,
+[00:24:41.280 -> 00:24:43.280] ele usa a distância euclidiana para escolher a melhor
+[00:24:43.280 -> 00:24:45.280] fonte dentro de uma área de dança restrita,
+[00:24:45.280 -> 00:24:47.280] melhorando a busca local. Então concluindo,
+[00:24:47.280 -> 00:24:49.280] o ABC é um algoritmo simples e robusto,
+[00:24:49.280 -> 00:24:51.280] são três tipos de abelha,
+[00:24:51.280 -> 00:24:53.280] com poucos parâmetros, então ele é fácil de entender
+[00:24:53.280 -> 00:24:55.280] e de implementar.
+[00:24:55.280 -> 00:24:57.280] Sobre a exploração, ele equilibra um emploi
+[00:24:57.280 -> 00:24:59.280] de um looker, que é o refinamento com a scout,
+[00:24:59.280 -> 00:25:01.280] que é a diversidade, e é forte
+[00:25:01.280 -> 00:25:03.280] em espaços multimodais.
+[00:25:03.280 -> 00:25:05.280] Ele tem um trade-off conhecido,
+[00:25:05.280 -> 00:25:07.280] o preço dessa boa exploração é uma convergência
+[00:25:07.280 -> 00:25:09.280] mais lenta, mas ele está vivo
+[00:25:09.280 -> 00:25:11.280] em evolução, então as variantes
+[00:25:11.280 -> 00:25:13.280] tentam corrigir esse refinamento e acelerar
+[00:25:13.280 -> 00:25:15.280] a busca. E além disso, ele é comprovado
+[00:25:15.280 -> 00:25:17.280] na prática e é usado em diversas áreas,
+[00:25:17.280 -> 00:25:19.280] desde enourais e roteamento,
+[00:25:19.280 -> 00:25:21.280] até engenharia.
+[00:25:21.280 -> 00:25:23.280] E é isso o nosso trabalho sobre o ABC,
+[00:25:23.280 -> 00:25:25.280] muito obrigado.

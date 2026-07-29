@@ -1,0 +1,331 @@
+Transcrição de: IC_Fabiana_Filipe_MatheusCruz.mp4
+============================================================
+
+--- Texto completo ---
+
+Olá, eu sou a Fabiana e o meu grupo junto com o Felipe e o Matheus a gente vai apresentar sobre o algoritmo de Harry's Hawks Optimization. Então, ele é um algoritmo de otimização que baseia-se no comportamento do falcão de Harry's, que é um pássaro de caça específico. Então, primeiramente, já pararam para pensar que como alguns animais, eles conseguem resolver os problemas de forma muito eficiente. Então, esses falcões de Harry's, por exemplo, eles têm uma estratégia de caça muito interessante, que ela é cooperativa e eles trabalham juntos, cercam a presa e ajustam seus movimentos em tempo real conforme a situação muda. Então, o que os cientistas perceberam? Que esse comportamento poderia ser traduzido em um algoritmo computacional e exatamente isso que eles fizeram em 2019 com a criação do HHL, que é o problema que a gente vai explorar nesse vídeo. Então, sobre o problema de otimização. Antes de entender, primeiramente, o HHL, é importante entender o que é um problema de otimização. Então, imagina que você trabalha uma empresa de logística e precisa encontrar a melhor rota para entregar pacotes em várias cidades. Então, você quer minimizar o tempo de viagem e o combustível gasto. Esse é um exemplo de otimização. Ou, então, que o engenheiro precisa ajustar os centros de uma máquina e que é para que ela funcione da forma mais eficiente. Ou, um pesquisador que quer encontrar a melhor configuração de uma rede neural para resolver um problema específico. Então, esses são alguns exemplos de alguns problemas de otimização, mesmo até anos de processamento. E aí que entram esses algoritmos inteligentes, porque, em vez de testar tudo, eles usam estratégias boas soluções de forma mais rápida. Então, basicamente é isso. Então, o que são essas metadeurísticas? Como que a gente vai resolver esses problemas complexos de forma eficiente? Então, a gente resolve através dessas metadeurísticas, que são algoritmos de busca que inspiram em fenômenos naturais. Então, eles podem ser baseados em evolução, comportamento de animais, que é esse caso do falcão de Harris, física e outras coisas da própria natureza. Então, a ideia principal é que a natureza já resolveu muitos problemas complexos de uma forma muito elegante, muito simples. Então, os animais ainda encontram comida, constrói estruturas, se adapta ao ambiente e tudo isso sem o computador. Então, por que que copiar essas estratégias? Qual seria o sentido disso? Então, alguns exemplos de metadeurísticas. Então, temos algoritmos genéticos, que eles se inspiram na evolução natural de Darwin. O Particle Swarm Optimization, que outro grupo está cobrindo isso aí, é que se baseia no comportamento de enxame de pássaros. O End Colony Optimization, que o professor já falou em sala, que copia o comportamento das formigas, com os feromonias. Então, o diferencial dessas metadeurísticas é que elas não exploram exaustivamente todo o espaço de busca. Então, em vez disso, elas usam as heurísticas, que são regras práticas, basicamente, para guiar essa busca de uma forma inteligente. Então, isso permite encontrar boas soluções rapidamente, mesmo que o problema tenha bilhões de possibilidades. Então, claro que não garantem que a gente vai encontrar a solução perfeita. Mas, na maioria dos casos práticos, eles encontram soluções muito boas e no tempo razoável. Então, a otimização é bem útil nesses casos. Então, agora que a gente entendeu essa metadeurística, vamos realmente entrar no algoritmo do Harris-Hawks Optimization, ou HHO. Então, ele foi proposto por Heidari, em 2019, e seus colaboradores. E, desde então, ganhou um destaque bastante forte na comunidade científica. E por quê? Porque ele combina essa simplicidade com a eficiência. Então, ele é relativamente fácil de implementar o algoritmo, só que ele consegue resolver problemas complexos de uma forma bem competitiva. Então, a inspiração, ela vem dos Falcon Age Harris, que são pássaros de rapina, né, encontrados principalmente na América do Norte. E esses falcones têm uma característica bem interessante. Eles caçam de forma cooperativa. Então, não é um falcon sozinho que tenta captar a presa. É um grupo trabalhando junto, cercando a presa e antecipando os movimentos. Então, o que que torna o HHO tão especial? É que ele consegue traduzir esse comportamento complexo da caça em um algoritmo computacional que funciona bem na prática. Então, não é só teoria. O HHO já foi aplicado em vários problemas reais, desde a otimização de redes elétricas até ajuste de parâmetros de marketing de aprendizado. Então, ele é basicamente um algoritmo que pega a inteligência coletiva dos falcones de Harris e usa para resolver os problemas de otimização. Então, fazendo um paralelo entre o algoritmo e a realidade, o falcon seria uma solução candidata. A presa a melhor solução encontrada, o movimento atualização da solução e o ataque a convergência para o ótimo. Então, como é que ele vai funcionar? Vamos entender na prática. Ele funciona como um ciclo contínuo que replica as etapas da caça cooperativa dos falcones de Harris. Então, imagina assim. Você tem um problema para resolver, certo? Então, esse problema tem um espaço de soluções, que é um conjunto de todas as possíveis respostas. Então, o HHO começa colocando uma população de falcões ali, aleatoriamente nesse espaço. Aí, esses falcões não são reais, claro, são soluções candidatas, igual foi feita na relação anterior, e aí cada falcão representa uma possível solução para o seu problema. Agora, o algoritmo faz esses falcões se moverem pelo espaço de soluções, buscando as regiões melhores. E a parte interessante é que o movimento dos falcões não é aleatório. Então, ele segue regras que imitam o comportamento real dos pássaros. Então, os falcões exploram diferentes regiões, compartilham informações sobre onde encontraram as boas soluções e gradualmente focam em regiões promissoras. E, conforme o algoritmo progride, os falcões vão se concentrando cada vez mais em torno das melhores soluções encontradas. Então, é como se eles estivessem cercando a presa, apertando o cerco gradualmente. Então, no final, depois de várias interações, o algoritmo converge para uma solução que é bem boa para o seu problema, mas não é garantido que seja a melhor solução possível. Mas, na maioria dos casos, ela é uma solução muito satisfatória. Então, é o famoso de adapto-gasto. E aí, agora eu vou explicar a exploração versus a exploração intensiva. Então, eu vou detalhar um pouco essas duas principais fases do HHO. Então, na parte da exploração, os falcões estão espalhados pelo espaço de busca. Eles não sabem exatamente onde está presa, então, eles vão em diferentes direções, observando a área que eles têm. É como se eles tivessem fazendo um reconhecimento inicial, tentando descobrir em qual região a presa pode estar. E aí, essa fase é importante porque ela evita que o algoritmo fique preso numa solução ruim desde o começo. Então, os falcões exploram bastante, testam diferentes regiões e compartilham o que descobrem. E aí, temos a exploração intensiva, que depois dessa fase de exploração, de reconhecimento inicial, que aí os falcões já têm uma ideia de onde a presa está. Então, eles focam naquela região específica e vão refinando a busca. Então, é como se estivessem cercando a presa, apertando o cerco cada vez mais e afunilando ali o espaço de solução. Então, nessa fase, o movimento é mais localizado, é mais preciso. Então, os falcões ajustam suas posições com base no que os outros falcões descobriram. Então, eles tentam se aproximar cada vez mais dessa melhor solução. E aí, o legal é que a transição entre essas duas fases não é manual. Então, o algoritmo controla automaticamente quando mudar de uma fase para outra, usando uma equação de energia, vai ser falado posteriormente. E aí, conforme essa energia diminui, o algoritmo gradualmente passa de exploração para exploração intensiva. Então, ele é um algoritmo bem elegante. E aí, agora, o Felipe vai explicar mais sobre como funciona esse algoritmo. Olá, eu sou o Felipe e agora vou mostrar como o algoritmo funciona no passo a passo, através desse fluxograma. O fluxograma ilustra como o algoritmo do HLO se adapta dinamicamente, alternando entre fase de exploração e exploração intensiva, com base na energia da presa. O HLO segue um fluxo bem estruturado, nas decisões. Basicamente, a cada iteração o algoritmo calcula o nível de energia da presa. Esse valor de energia é crucial. Ele vai determinar qual fase o algoritmo está. Se a energia está muito alta, isso significa que a presa ainda tem bastante energia para fugir. Então, o algoritmo entra na fase de exploração. Nessa fase, os falcões se movem de forma mais aleatória, explorando as diferentes regiões do espaço de busca. Conforme as interações vão passando, a energia vai diminuir. Então, quando essa energia cai para baixo de um certo limiar, o algoritmo muda para a fase de exploração intensiva. Aí, nessa fase, os falcões fazem a busca em regiões específicas. Dentro de cada fase, vai existir diferentes estratégias de movimento. Então, por exemplo, na exploração intensiva, existem dois tipos de ataque. O ataque suave e o ataque duro. O ataque suave é usado quando a presa tem um pouco de energia ainda, mas já o ataque duro é usado quando a presa está quase sem energia. Tudo isso é controlado automaticamente pela equação de energia. Então, não precisa ajustar parâmetros manualmente para controlar quando vai mudar de fase. O algoritmo faz tudo isso sozinho, de forma eficiente. Agora, eu vou mostrar o pseudo código do algoritmo. Então, o pseudo código começa inicializando a população dos falcões, aleatoriamente, e cada falcão vai ter uma posição no espaço de busca. Isso representa uma solução candidata para o problema, tipo um PSO. Depois, ele vai entrar num loop principal, enquanto o número de interações não vai atingir o número máximo, que foi delimitado. E, primeiro, vai ser calculada a energia da presa, usando a equação que a Fabiana mencionou. Depois de calcular, para cada falcão, vai verificar se a energia está alta ou baixa. Se for alta, o falcão vai se mover usando as regras de exploração. Mas, se for baixa, vai usar as regras de exploração intensiva. Depois de atualizar a posição de cada falcão, o algoritmo vai avaliar a qualidade dessa nova posição. Então, se for melhor que a melhor solução encontrada até agora, ele vai atualizar o valor da melhor solução. Isso daí vai se repetir a cada interação. E, a cada interação, os falcões vão se mover também. Vai explorar e, gradualmente, eles vão se convergir para uma solução boa. Agora, eu vou falar da equação da energia da presa. O E vai ser a energia atual. O E0 é a energia inicial. Ela, geralmente, é um valor aleatório de menos um em um. O T maiúsculo é o número total de interações que o algoritmo vai rodar. E o T minúsculo é a interação atual. Basicamente, conforme o tempo vai passar, conforme o T aumenta, a energia E vai diminuir. No começo, o T vai ser pequeno. E a energia vai ser próxima de duas vezes a energia inicial. No final, quando o T está aproximando o T grande, o T maiúsculo, a energia se aproxima de zero. Isso vai simular o comportamento real da presa. No começo, a presa vai ter bastante energia para fugir. Conforme o tempo vai passar, e os falcões percebem da presa, essa presa vai ficar cansada e a energia dela vai diminuir. A equação é muito boa porque ela não precisa de parâmetros adicionais para controlar a transição entre as fases. Então, tudo isso daqui vai ser automático. Quando a energia é maior do que um, o algoritmo está na fase de exploração. E quando essa energia é menor do que um, vai estar na fase de exploração intensiva. Muitos outros algoritmos precisam de parâmetros que você tem que ajustar manualmente. Mas nesse algoritmo aqui não precisa disso. A energia vai controlar tudo automaticamente. Por isso que o HHO é considerado um algoritmo inovador. Esse mecanismo de controle é automático e bem eficiente. Então, eu vou falar das aplicações do HHO. Uma dessas aplicações, o mais comum é a otimização de rede elétrica. Os engenheiros usam esse algoritmo para encontrar a melhor forma de distribuir a energia pela rede. Isso vai minimizar a perda e custo nessa rede. Outra aplicação que também tem que ser feita é essa em Machine Learning. Os pesquisadores ele vai usar, o HHO, para ajustar automaticamente os parâmetros do modelo. Isso inclui redes neurais, máquinas de vetores de suporte e também outras coisas. Na engenharia, esse algoritmo também é usado para otimizar design. Por exemplo, para encontrar a melhor forma da asa de um avião. Ou então, a melhor configuração dos componentes de um circuito eletrônico. Por isso então, a gente conclui que esse é um algoritmo bem versátil. Se tiver qualquer um problema de otimização, tem uma grande probabilidade que esse algoritmo vai poder ajudar. Nem sempre ele vai ser a melhor escolha, mas ele é bem útil. Dando agora um exemplo de como esse algoritmo é usado na prática, imagina que você tem que treinar uma rede neural artificial. E para isso, você vai ter que ajustar os hiperparâmetros dela. No caso, esses hiperparâmetros são como as quantidades de camada que a rede tem, a quantidade de neurônio que cada camada vai ter e por aí vai. Normalmente, você teria que testar manualmente essas diferentes combinações que existem. Treinar a rede com cada uma e ver qual que ia dar o melhor resultado. Só que isso é bem demorado. Então, com esse algoritmo, é possível automatizar esse processo. Cada falcão vai representar uma combinação diferente dos hiperparâmetros que a rede vai usar. O algoritmo vai testar essas diferentes combinações e também avaliar o desempenho de cada uma. Gradualmente, ele vai convergir uma combinação que vai funcionar bem. O legal desse algoritmo é que ele vai conseguir explorar o espaço dos hiperparâmetros de uma forma bem inteligente. Ele não vai sair testando tudo aleatoriamente. Ele vai aprender com as tentativas anteriores, as interações iniciais e também vai focar mais nas regiões promissoras. No final, ele vai conseguir encontrar uma boa configuração desses hiperparâmetros e muito mais rápido do que testado manualmente. E, às vezes, ele pode até encontrar uma configuração que nem passou pela sua cabeça de testar ela. Olá a todos. Espero que todos estejam muito bem. Eu sou o Mateus Cruz e eu vou falar sobre as vantagens do HHO e os pontos mais fortes. Primeiramente, a primeira vantagem é a sua suplicidade. O algoritmo é relativamente fácil de compreender, de entender e também de implementar. Você não precisa de ter um conhecimento muito avançado em matemática para usar ele. E também o pseudo código dele é bem direto e existem implementações em diversas linguagens de programação. A convergência dele acaba sendo bem rápida também. Ele encontra boas soluções em um número relativamente baixo de interações e isso faz ele se tornar bastante eficiente. O desempenho dele é comparado com outros algoritmos de otimização. Ele geralmente se sai bem. Em muitas benchmarks ele fica entre os melhores. E, como a Fabi e o Felipe mencionaram, a equação de energia controla automaticamente a transição entre a exploração e a exploração intensa. E você não precisa ajustar muitos parâmetros manualmente, que em alguns outros algoritmos precisam disso. E a versatilidade dele é bem interessante, porque ele não é um algoritmo especializado. Então ele pode ser aplicado em diversos tipos de problemas diferentes. E também uma ótima vantagem é sobre a comunidade, que ela é bastante ativa. Como ele foi proposto em 2019, ainda é um algoritmo bem novo. Ele é mais recente comparado aos outros. Tem alguns de 1.900 e 90 e pouco. E tem bastante precisadores na área que estão trabalhando em cima dele e cada vez mais melhorando suas aplicações e desenvolvendo alguns tipos de variações dele. E, basicamente, essas foram as vantagens. É uma escolha bastante interessante para alguns tipos de problemas e de otimização. E sobre a desvantagem do algoritmo e também algumas limitações dele. Bom, a primeira é sobre a garantia do ótimo algoritmo global. Ele não vai ter essa garantia. Ele acaba encontrando uma boa solução, mas provavelmente ela não vai ser a melhor. Mas isso se aplica praticamente todos os algoritmos de otimização. E, bom, tem algumas dependências também de parâmetros que ele possui. Normalmente é um pouco menos do que a que eles acabam usando bastante. Mas, por exemplo, se você tiver um tamanho de população de falcão muito diferente, um número de interações pode acabar afetando bastante o desempenho. O custo computacional desse algoritmo vai depender do tamanho do problema. E, dependendo, pode tornar bastante caro computacionalmente falando. E se você tem um espaço de busca muito grande, ele pode acabar levando bastante tempo para rodar. Tem alguns problemas com convergência prematura também. Em alguns casos o algoritmo acaba convergindo para uma solução local ruim e fica preso por lá. E isso é, na verdade, se o espaço de busca tiver muitos mínimos locais. Também tem um problema com a parte teórica dele. Apesar da questão matemática eu falo, mas, apesar dele funcionar bastante na prática, essa parte teórica dele ainda está sendo muito estudada, então ela é um pouco limitada. Sobre a sua aplicação, ela pode ser um pouquinho limitada também em alguns domínios. Embora esse algoritmo seja bastante versátil, ele não aplica em alguns tipos de problemas que outros algoritmos específicos podem resolver bem mais eficiente do que ele. Mas nenhum outro algoritmo também é assim que funciona para todos os casos. E agora vamos fazer uma comparação entre os algoritmos mais famosos, que inclusive a gente viu durante esse período, e um que é um pouquinho mais recente, mas também que é bastante interessante. O algoritmo genético, o AG, ele se inspira na evolução e usa aqueles operadores de crossover, mutação. Ele é um algoritmo mais antigo, mas ele é bastante estabelecido, com bastante parte teórica sobre ele e todas as implementações são bastante disponíveis. Várias e diversas implementações diferentes, mas que tem muitos parâmetros para fazer esses ajustes. O próximo é o ACO, que é das formigas. Vimos bastante também sobre ele. Ele que faz esse, copia esse comportamento das formigas, com cerimônias sobre os caminhos, que aplica em problemas de menor caminho e outros tipos de problemas de roteamento. E eles são um pouquinho mais especializados do que o HHO, e sobre o PSO, que é das partículas, também usado referência dos pássaros, dos cardíomos de peixe, que é um pouquinho mais simples e rápido, mas ele pode acabar tendo muita dificuldade com alguns tipos de problemas muito complexos. E sobre o do lobo, que é o GWO, que ele faz essa inspiração na hierarquia dos lobos, o alpha, o beta, e que também era um pouquinho um algoritmo um pouco mais novo e que acaba desempenhando um papel, tendo um bom desempenho, desempenhando um papel bem interessante também nessas partes de algoritmos, que só que ele tem o mesmo problema, que por ser recente ainda falta um pouco desse estudo teórico sobre ele. E o HHO, que ele foi estabelecido em 2019, e ele faz essa combinação, ele tem a simplicidade do PSO, ele também tem essa versatilidade do AG, e ele faz um controle automático de fases como outros algoritmos, como outros algoritmos não possuem, perdão. E o diferencial dele é isso mesmo, é a parte do controle automático, dessas equações de energia, de intenso a não intenso, e ele acaba eliminando essa necessidade de ajuste dos parâmetros de controle. E muitos desses pesquisadores acham que é uma inovação muito importante por ter esse diferencial. Mas claro que ele não resolve todos os tipos de problemas, mas ele acaba sendo uma solução bem enviada, e está sendo bastante estudado. E agora na conclusão, essa etapa final, vou fazer um pequeno resumo do que foi o nosso trabalho, que descobrimos e achamos mais interessante sobre esse algoritmo, que é bem atual e está sendo muito pesquisado pela comunidade. Basicamente o HHO é inspirado no comportamento cooperativo de caça dos falcões de Harris, e ele faz essa tradução do comportamento do animal em um algoritmo computacional que funcionou muito bem na prática e está causando cada vez mais interesse pelos desenvolvedores. Ele é feito por duas fases, a fase de exploração e a exploração intensiva, que são controladas automaticamente por uma equação de energia, assim como foi visto, que isso que traz a eficiência e a diferenciação desse algoritmo. A sua versatilidade, que também pode ser aplicada em diversos tipos de problemas diferentes, claro, em alguns não sendo melhor. Às vezes é melhor você aplicar um algoritmo mais específico, mas que ele acaba desempenhando em diversos tipos de problemas, mesmo pelo sítio um pouco tempo em que está aí no mercado, mostrou que ele tem um potencial bem grande, desde de otimização de redes elétricas até os ajustes de parâmetros de aprendizagem máquina. As suas vantagens e desvantagens da limitações acabamos de falar, mas resumindo basicamente ele é bem simples, então isso acaba sendo uma vantagem. Ele tem esse controle automático de fase, ele converge rapidamente e também o desempenho dele acaba sendo bem competitivo comparando aos outros algoritmos. E nessa parte de limitações, como a gente falou, ele não garante esse ótimo global, que pode ser um problema, dependendo, pode ser um grande problema, pode também ter convergência prematura e pode, dependendo do seu tamanho, do seu espaço de busca, ter um alto custo computacional. Fazendo o comparativo que fizemos com os algoritmos mais famosos e populares que a gente tem, os que foram citados durante o nosso período, o ACO, o PSO, o AG e o baseado na Alcatéia, que também é um pouco mais recente. Esse algoritmo, o HHO acaba se destacando por esse mecanismo de controle automático com a equação de energia e faz essa diferenciação dele. E também sobre a sua atenção que está tendo na comunidade. Como ele é um algoritmo mais novo de 2019, ele ganhou bastante atenção já dos pesquisadores e também existem diversas citações e pesquisa em andamentos e tese e tudo que vai nessa área científica. Está sendo muito badalado pelos profissionais da pesquisa. Basicamente resumindo, ele é um excelente algoritmo, bastante versátil, bem poderoso para resolver esses problemas e otimização. Se você tiver um problema um pouco mais complexo, pode ser uma possível solução usar esse algoritmo. Mas sempre lembrando que não existe algoritmo perfeito, ele tem suas falhas e dependendo do tipo, também é melhor utilizar um mais especializado. Como ele é um pouco mais geral em alguns tipos de problemas, é melhor um mais especializado. Mas a nossa pesquisa foi essa, foi muito interessante e muito importante saber sobre esse algoritmo e gostaria de agradecer todos pela atenção e até mais.
+
+--- Transcrição com marcação de tempo ---
+
+[00:00:00.270 -> 00:00:06.670] Olá, eu sou a Fabiana e o meu grupo junto com o Felipe e o Matheus a gente vai
+[00:00:06.670 -> 00:00:13.990] apresentar sobre o algoritmo de Harry's Hawks Optimization. Então, ele é um
+[00:00:13.990 -> 00:00:18.390] algoritmo de otimização que baseia-se no comportamento do falcão de Harry's,
+[00:00:18.390 -> 00:00:24.470] que é um pássaro de caça específico. Então, primeiramente, já pararam para
+[00:00:24.470 -> 00:00:28.670] pensar que como alguns animais, eles conseguem resolver os problemas
+[00:00:28.670 -> 00:00:33.150] de forma muito eficiente. Então, esses falcões de Harry's, por exemplo, eles têm uma
+[00:00:33.150 -> 00:00:39.030] estratégia de caça muito interessante, que ela é cooperativa e eles
+[00:00:39.030 -> 00:00:43.790] trabalham juntos, cercam a presa e ajustam seus movimentos em tempo real
+[00:00:43.790 -> 00:00:48.470] conforme a situação muda. Então, o que os cientistas perceberam? Que esse
+[00:00:48.470 -> 00:00:52.550] comportamento poderia ser traduzido em um algoritmo computacional e
+[00:00:52.550 -> 00:00:58.470] exatamente isso que eles fizeram em 2019 com a criação do HHL, que é o
+[00:00:58.470 -> 00:01:03.510] problema que a gente vai explorar nesse vídeo. Então, sobre o problema de
+[00:01:03.510 -> 00:01:09.830] otimização. Antes de entender, primeiramente, o HHL, é importante entender o que é um
+[00:01:09.830 -> 00:01:14.590] problema de otimização. Então, imagina que você trabalha uma empresa de
+[00:01:14.590 -> 00:01:19.350] logística e precisa encontrar a melhor rota para entregar pacotes em várias
+[00:01:19.350 -> 00:01:23.390] cidades. Então, você quer minimizar o tempo de viagem e o combustível
+[00:01:23.390 -> 00:01:27.470] gasto. Esse é um exemplo de otimização. Ou, então, que o engenheiro precisa ajustar os
+[00:01:27.470 -> 00:01:33.710] centros de uma máquina e que é para que ela funcione da forma mais eficiente.
+[00:01:33.710 -> 00:01:37.710] Ou, um pesquisador que quer encontrar a melhor configuração de uma rede neural
+[00:01:37.710 -> 00:01:42.310] para resolver um problema específico. Então, esses são alguns exemplos de alguns
+[00:01:42.310 -> 00:01:50.710] problemas de otimização, mesmo até anos de processamento. E aí que entram
+[00:01:50.710 -> 00:01:55.030] esses algoritmos inteligentes, porque, em vez de testar tudo, eles usam estratégias
+[00:01:55.630 -> 00:02:04.070] boas soluções de forma mais rápida. Então, basicamente é isso. Então, o que são
+[00:02:04.070 -> 00:02:09.950] essas metadeurísticas? Como que a gente vai resolver esses
+[00:02:09.950 -> 00:02:14.470] problemas complexos de forma eficiente? Então, a gente resolve através
+[00:02:14.470 -> 00:02:21.430] dessas metadeurísticas, que são algoritmos de busca que inspiram em
+[00:02:21.550 -> 00:02:27.830] fenômenos naturais. Então, eles podem ser baseados em evolução, comportamento de
+[00:02:27.830 -> 00:02:33.790] animais, que é esse caso do falcão de Harris, física e outras coisas da própria
+[00:02:33.790 -> 00:02:38.110] natureza. Então, a ideia principal é que a natureza já resolveu muitos
+[00:02:38.110 -> 00:02:42.390] problemas complexos de uma forma muito elegante, muito simples. Então, os
+[00:02:42.390 -> 00:02:46.750] animais ainda encontram comida, constrói estruturas, se adapta ao ambiente
+[00:02:46.950 -> 00:02:52.870] e tudo isso sem o computador. Então, por que que copiar essas estratégias? Qual
+[00:02:52.870 -> 00:02:58.430] seria o sentido disso? Então, alguns exemplos de metadeurísticas. Então, temos
+[00:02:58.430 -> 00:03:03.670] algoritmos genéticos, que eles se inspiram na evolução natural de Darwin. O
+[00:03:03.670 -> 00:03:08.870] Particle Swarm Optimization, que outro grupo está cobrindo isso aí, é que se
+[00:03:08.870 -> 00:03:13.390] baseia no comportamento de enxame de pássaros. O End Colony Optimization,
+[00:03:13.390 -> 00:03:16.870] que o professor já falou em sala, que copia o comportamento das formigas,
+[00:03:16.870 -> 00:03:21.150] com os feromonias. Então, o diferencial dessas metadeurísticas é que elas não
+[00:03:21.150 -> 00:03:26.230] exploram exaustivamente todo o espaço de busca. Então, em vez disso, elas usam
+[00:03:26.230 -> 00:03:31.110] as heurísticas, que são regras práticas, basicamente, para guiar essa
+[00:03:31.110 -> 00:03:35.190] busca de uma forma inteligente. Então, isso permite encontrar boas
+[00:03:35.190 -> 00:03:38.310] soluções rapidamente, mesmo que o problema tenha bilhões de
+[00:03:38.310 -> 00:03:42.310] possibilidades. Então, claro que não garantem que a gente vai
+[00:03:42.310 -> 00:03:45.990] encontrar a solução perfeita. Mas, na maioria dos casos práticos, eles
+[00:03:45.990 -> 00:03:50.390] encontram soluções muito boas e no tempo razoável. Então, a otimização é
+[00:03:50.390 -> 00:03:58.070] bem útil nesses casos. Então, agora que a gente entendeu essa
+[00:03:58.070 -> 00:04:02.750] metadeurística, vamos realmente entrar no algoritmo do Harris-Hawks
+[00:04:02.750 -> 00:04:09.750] Optimization, ou HHO. Então, ele foi proposto por Heidari, em 2019, e seus
+[00:04:09.750 -> 00:04:15.270] colaboradores. E, desde então, ganhou um destaque bastante forte na comunidade
+[00:04:15.270 -> 00:04:19.030] científica. E por quê? Porque ele combina essa
+[00:04:19.030 -> 00:04:23.390] simplicidade com a eficiência. Então, ele é relativamente fácil de
+[00:04:23.390 -> 00:04:26.950] implementar o algoritmo, só que ele consegue resolver problemas complexos
+[00:04:26.950 -> 00:04:30.950] de uma forma bem competitiva. Então, a inspiração, ela vem dos
+[00:04:30.950 -> 00:04:35.230] Falcon Age Harris, que são pássaros de rapina, né, encontrados
+[00:04:35.230 -> 00:04:41.070] principalmente na América do Norte. E esses falcones têm uma característica bem
+[00:04:41.070 -> 00:04:46.390] interessante. Eles caçam de forma cooperativa. Então, não é um falcon
+[00:04:46.390 -> 00:04:50.830] sozinho que tenta captar a presa. É um grupo trabalhando junto, cercando a
+[00:04:50.830 -> 00:04:54.790] presa e antecipando os movimentos. Então, o que que torna o HHO tão
+[00:04:54.790 -> 00:04:58.670] especial? É que ele consegue traduzir esse comportamento complexo da caça
+[00:04:58.670 -> 00:05:03.710] em um algoritmo computacional que funciona bem na prática. Então, não
+[00:05:03.790 -> 00:05:08.070] é só teoria. O HHO já foi aplicado em vários problemas reais, desde a
+[00:05:08.070 -> 00:05:12.110] otimização de redes elétricas até ajuste de parâmetros de marketing de
+[00:05:12.110 -> 00:05:15.630] aprendizado. Então, ele é basicamente um algoritmo que pega a
+[00:05:15.630 -> 00:05:19.670] inteligência coletiva dos falcones de Harris e usa para resolver os
+[00:05:19.670 -> 00:05:25.430] problemas de otimização. Então, fazendo um paralelo entre o
+[00:05:25.430 -> 00:05:29.910] algoritmo e a realidade, o falcon seria uma solução candidata. A
+[00:05:29.910 -> 00:05:35.190] presa a melhor solução encontrada, o movimento atualização da solução e o
+[00:05:35.190 -> 00:05:41.030] ataque a convergência para o ótimo. Então, como é que ele vai funcionar?
+[00:05:41.030 -> 00:05:46.990] Vamos entender na prática. Ele funciona como um ciclo contínuo que
+[00:05:46.990 -> 00:05:52.550] replica as etapas da caça cooperativa dos falcones de Harris. Então,
+[00:05:52.550 -> 00:05:56.070] imagina assim. Você tem um problema para resolver, certo? Então, esse
+[00:05:56.070 -> 00:05:59.990] problema tem um espaço de soluções, que é um conjunto de todas as
+[00:05:59.990 -> 00:06:05.350] possíveis respostas. Então, o HHO começa colocando uma
+[00:06:05.350 -> 00:06:10.070] população de falcões ali, aleatoriamente nesse espaço. Aí, esses
+[00:06:10.070 -> 00:06:14.550] falcões não são reais, claro, são soluções candidatas, igual foi feita na
+[00:06:14.550 -> 00:06:18.550] relação anterior, e aí cada falcão representa uma
+[00:06:18.550 -> 00:06:22.430] possível solução para o seu problema. Agora, o algoritmo faz esses
+[00:06:22.470 -> 00:06:27.470] falcões se moverem pelo espaço de soluções, buscando as regiões melhores.
+[00:06:27.470 -> 00:06:32.390] E a parte interessante é que o movimento dos falcões não é aleatório.
+[00:06:32.390 -> 00:06:36.590] Então, ele segue regras que imitam o comportamento real dos pássaros. Então,
+[00:06:36.590 -> 00:06:41.470] os falcões exploram diferentes regiões, compartilham informações sobre
+[00:06:41.470 -> 00:06:45.910] onde encontraram as boas soluções e gradualmente focam em regiões
+[00:06:45.910 -> 00:06:49.910] promissoras. E, conforme o algoritmo progride, os falcões vão se
+[00:06:49.950 -> 00:06:54.710] concentrando cada vez mais em torno das melhores soluções encontradas.
+[00:06:54.710 -> 00:06:58.790] Então, é como se eles estivessem cercando a presa, apertando o cerco
+[00:06:58.790 -> 00:07:03.190] gradualmente. Então, no final, depois de várias
+[00:07:03.190 -> 00:07:08.390] interações, o algoritmo converge para uma solução que é bem boa
+[00:07:08.390 -> 00:07:11.870] para o seu problema, mas não é garantido que seja a melhor solução
+[00:07:11.870 -> 00:07:15.270] possível. Mas, na maioria dos casos, ela é uma solução muito satisfatória.
+[00:07:15.270 -> 00:07:23.630] Então, é o famoso de adapto-gasto. E aí, agora eu vou explicar a
+[00:07:23.630 -> 00:07:30.190] exploração versus a exploração intensiva. Então, eu vou detalhar um pouco
+[00:07:30.190 -> 00:07:36.150] essas duas principais fases do HHO. Então, na parte da exploração,
+[00:07:36.150 -> 00:07:39.470] os falcões estão espalhados pelo espaço de busca.
+[00:07:39.470 -> 00:07:42.750] Eles não sabem exatamente onde está presa, então, eles vão em diferentes
+[00:07:42.750 -> 00:07:47.630] direções, observando a área que eles têm. É como se eles tivessem fazendo um
+[00:07:47.630 -> 00:07:52.110] reconhecimento inicial, tentando descobrir em qual região a presa pode
+[00:07:52.110 -> 00:07:56.070] estar. E aí, essa fase é importante porque ela evita que o algoritmo fique
+[00:07:56.070 -> 00:08:00.950] preso numa solução ruim desde o começo. Então, os falcões exploram
+[00:08:00.950 -> 00:08:06.270] bastante, testam diferentes regiões e compartilham o que descobrem. E aí,
+[00:08:06.270 -> 00:08:11.510] temos a exploração intensiva, que depois dessa fase de
+[00:08:11.510 -> 00:08:15.750] exploração, de reconhecimento inicial, que aí os falcões já têm uma ideia de onde a
+[00:08:15.750 -> 00:08:21.870] presa está. Então, eles focam naquela região específica e vão refinando a
+[00:08:21.870 -> 00:08:26.510] busca. Então, é como se estivessem cercando a presa, apertando o cerco cada vez
+[00:08:26.510 -> 00:08:32.630] mais e afunilando ali o espaço de solução. Então, nessa fase, o
+[00:08:32.630 -> 00:08:38.190] movimento é mais localizado, é mais preciso. Então, os falcões ajustam suas
+[00:08:38.190 -> 00:08:43.190] posições com base no que os outros falcões descobriram. Então, eles
+[00:08:43.190 -> 00:08:48.150] tentam se aproximar cada vez mais dessa melhor solução. E aí, o legal é que a
+[00:08:48.150 -> 00:08:52.350] transição entre essas duas fases não é manual. Então, o algoritmo controla
+[00:08:52.350 -> 00:08:57.870] automaticamente quando mudar de uma fase para outra, usando uma equação
+[00:08:57.870 -> 00:09:02.550] de energia, vai ser falado posteriormente. E aí, conforme essa energia diminui, o
+[00:09:02.550 -> 00:09:06.390] algoritmo gradualmente passa de exploração para exploração intensiva.
+[00:09:06.950 -> 00:09:13.390] Então, ele é um algoritmo bem elegante. E aí, agora, o Felipe vai explicar mais
+[00:09:13.390 -> 00:09:17.630] sobre como funciona esse algoritmo.
+[00:09:17.630 -> 00:09:27.020] Olá, eu sou o Felipe e agora vou mostrar como o algoritmo funciona no passo a
+[00:09:27.020 -> 00:09:32.380] passo, através desse fluxograma. O fluxograma ilustra como o algoritmo do
+[00:09:32.380 -> 00:09:38.020] HLO se adapta dinamicamente, alternando entre fase de exploração e
+[00:09:38.100 -> 00:09:44.740] exploração intensiva, com base na energia da presa. O HLO segue um fluxo bem
+[00:09:44.740 -> 00:09:52.060] estruturado, nas decisões. Basicamente, a cada iteração o algoritmo calcula o
+[00:09:52.060 -> 00:09:58.300] nível de energia da presa. Esse valor de energia é crucial. Ele vai
+[00:09:58.300 -> 00:10:04.900] determinar qual fase o algoritmo está. Se a energia está muito alta, isso significa
+[00:10:04.900 -> 00:10:10.700] que a presa ainda tem bastante energia para fugir. Então, o algoritmo entra na
+[00:10:10.700 -> 00:10:16.340] fase de exploração. Nessa fase, os falcões se movem de forma mais aleatória,
+[00:10:16.340 -> 00:10:21.820] explorando as diferentes regiões do espaço de busca. Conforme as
+[00:10:21.820 -> 00:10:27.340] interações vão passando, a energia vai diminuir. Então, quando essa energia
+[00:10:27.340 -> 00:10:31.780] cai para baixo de um certo limiar, o algoritmo muda para a fase de
+[00:10:31.780 -> 00:10:37.540] exploração intensiva. Aí, nessa fase, os falcões fazem a busca em regiões
+[00:10:37.540 -> 00:10:41.700] específicas. Dentro de cada fase, vai existir
+[00:10:41.700 -> 00:10:45.700] diferentes estratégias de movimento. Então, por exemplo, na exploração
+[00:10:45.700 -> 00:10:50.980] intensiva, existem dois tipos de ataque. O ataque suave e o ataque duro.
+[00:10:50.980 -> 00:10:56.340] O ataque suave é usado quando a presa tem um pouco de energia ainda, mas já
+[00:10:56.340 -> 00:11:01.260] o ataque duro é usado quando a presa está quase sem energia. Tudo isso é
+[00:11:01.260 -> 00:11:05.820] controlado automaticamente pela equação de energia. Então, não precisa
+[00:11:05.820 -> 00:11:09.860] ajustar parâmetros manualmente para controlar quando vai mudar de fase.
+[00:11:09.860 -> 00:11:14.270] O algoritmo faz tudo isso sozinho, de forma eficiente.
+[00:11:14.270 -> 00:11:19.670] Agora, eu vou mostrar o pseudo código do algoritmo. Então, o pseudo código
+[00:11:19.670 -> 00:11:25.190] começa inicializando a população dos falcões, aleatoriamente, e cada
+[00:11:25.190 -> 00:11:29.070] falcão vai ter uma posição no espaço de busca. Isso representa uma
+[00:11:29.070 -> 00:11:34.070] solução candidata para o problema, tipo um PSO.
+[00:11:34.070 -> 00:11:38.350] Depois, ele vai entrar num loop principal, enquanto o número de
+[00:11:38.350 -> 00:11:44.430] interações não vai atingir o número máximo, que foi delimitado. E, primeiro, vai
+[00:11:44.430 -> 00:11:47.910] ser calculada a energia da presa, usando a equação que a Fabiana
+[00:11:47.910 -> 00:11:54.070] mencionou. Depois de calcular, para cada falcão, vai verificar se a energia está
+[00:11:54.070 -> 00:11:58.910] alta ou baixa. Se for alta, o falcão vai se mover usando as regras de
+[00:11:58.910 -> 00:12:04.750] exploração. Mas, se for baixa, vai usar as regras de exploração intensiva.
+[00:12:04.750 -> 00:12:10.950] Depois de atualizar a posição de cada falcão, o algoritmo vai avaliar a
+[00:12:10.950 -> 00:12:15.630] qualidade dessa nova posição. Então, se for melhor que a melhor solução
+[00:12:15.630 -> 00:12:19.510] encontrada até agora, ele vai atualizar o valor da melhor solução.
+[00:12:20.430 -> 00:12:26.150] Isso daí vai se repetir a cada interação. E, a cada interação, os
+[00:12:26.150 -> 00:12:30.070] falcões vão se mover também. Vai explorar e, gradualmente, eles vão se
+[00:12:30.070 -> 00:12:35.580] convergir para uma solução boa. Agora, eu vou falar da equação da energia da
+[00:12:35.580 -> 00:12:42.620] presa. O E vai ser a energia atual. O E0 é a energia inicial. Ela,
+[00:12:42.620 -> 00:12:47.180] geralmente, é um valor aleatório de menos um em um. O T maiúsculo é o
+[00:12:47.220 -> 00:12:52.500] número total de interações que o algoritmo vai rodar. E o T minúsculo é a
+[00:12:52.500 -> 00:12:58.860] interação atual. Basicamente, conforme o tempo vai passar, conforme o T
+[00:12:58.860 -> 00:13:06.900] aumenta, a energia E vai diminuir. No começo, o T vai ser pequeno. E a
+[00:13:06.900 -> 00:13:12.820] energia vai ser próxima de duas vezes a energia inicial. No final, quando o
+[00:13:12.820 -> 00:13:18.500] T está aproximando o T grande, o T maiúsculo, a energia se aproxima de zero.
+[00:13:18.500 -> 00:13:26.660] Isso vai simular o comportamento real da presa. No começo, a presa vai ter
+[00:13:26.660 -> 00:13:32.500] bastante energia para fugir. Conforme o tempo vai passar, e os falcões
+[00:13:32.500 -> 00:13:36.780] percebem da presa, essa presa vai ficar cansada e a energia dela vai
+[00:13:36.780 -> 00:13:43.500] diminuir. A equação é muito boa porque ela não precisa de parâmetros
+[00:13:43.500 -> 00:13:48.260] adicionais para controlar a transição entre as fases. Então, tudo isso
+[00:13:48.260 -> 00:13:53.940] daqui vai ser automático. Quando a energia é maior do que um, o algoritmo
+[00:13:53.940 -> 00:13:58.980] está na fase de exploração. E quando essa energia é menor do que um, vai
+[00:13:58.980 -> 00:14:03.300] estar na fase de exploração intensiva. Muitos outros algoritmos
+[00:14:03.740 -> 00:14:09.580] precisam de parâmetros que você tem que ajustar manualmente. Mas nesse
+[00:14:09.580 -> 00:14:14.900] algoritmo aqui não precisa disso. A energia vai controlar tudo
+[00:14:14.900 -> 00:14:20.340] automaticamente. Por isso que o HHO é considerado um algoritmo
+[00:14:20.340 -> 00:14:27.740] inovador. Esse mecanismo de controle é automático e bem eficiente.
+[00:14:29.740 -> 00:14:35.900] Então, eu vou falar das aplicações do HHO. Uma dessas aplicações, o mais
+[00:14:35.900 -> 00:14:40.820] comum é a otimização de rede elétrica. Os engenheiros usam esse algoritmo
+[00:14:40.820 -> 00:14:47.020] para encontrar a melhor forma de distribuir a energia pela rede. Isso
+[00:14:47.020 -> 00:14:52.300] vai minimizar a perda e custo nessa rede. Outra aplicação que também
+[00:14:52.300 -> 00:14:57.940] tem que ser feita é essa em Machine Learning. Os pesquisadores ele vai usar, o HHO,
+[00:14:57.940 -> 00:15:05.660] para ajustar automaticamente os parâmetros do modelo. Isso inclui
+[00:15:05.660 -> 00:15:11.780] redes neurais, máquinas de vetores de suporte e também outras coisas. Na
+[00:15:11.780 -> 00:15:17.500] engenharia, esse algoritmo também é usado para otimizar design. Por exemplo,
+[00:15:17.500 -> 00:15:23.700] para encontrar a melhor forma da asa de um avião. Ou então, a melhor
+[00:15:23.700 -> 00:15:29.220] configuração dos componentes de um circuito eletrônico. Por isso então, a
+[00:15:29.220 -> 00:15:34.060] gente conclui que esse é um algoritmo bem versátil. Se tiver qualquer um
+[00:15:34.060 -> 00:15:39.540] problema de otimização, tem uma grande probabilidade que esse algoritmo vai
+[00:15:39.540 -> 00:15:46.020] poder ajudar. Nem sempre ele vai ser a melhor escolha, mas ele é bem útil.
+[00:15:46.140 -> 00:15:51.220] Dando agora um exemplo de como esse algoritmo é usado na prática, imagina
+[00:15:51.220 -> 00:15:55.620] que você tem que treinar uma rede neural artificial. E para isso, você vai ter
+[00:15:55.620 -> 00:16:00.140] que ajustar os hiperparâmetros dela. No caso, esses hiperparâmetros são
+[00:16:00.140 -> 00:16:04.660] como as quantidades de camada que a rede tem, a quantidade de neurônio que cada
+[00:16:04.660 -> 00:16:10.660] camada vai ter e por aí vai. Normalmente, você teria que testar manualmente
+[00:16:10.660 -> 00:16:15.300] essas diferentes combinações que existem. Treinar a rede com cada uma e ver
+[00:16:15.300 -> 00:16:20.180] qual que ia dar o melhor resultado. Só que isso é bem demorado. Então, com esse
+[00:16:20.180 -> 00:16:24.940] algoritmo, é possível automatizar esse processo.
+[00:16:24.940 -> 00:16:30.180] Cada falcão vai representar uma combinação diferente dos hiperparâmetros
+[00:16:30.180 -> 00:16:35.620] que a rede vai usar. O algoritmo vai testar essas diferentes combinações e
+[00:16:35.620 -> 00:16:41.060] também avaliar o desempenho de cada uma. Gradualmente, ele vai convergir
+[00:16:41.220 -> 00:16:47.060] uma combinação que vai funcionar bem. O legal desse algoritmo é que ele vai
+[00:16:47.060 -> 00:16:52.540] conseguir explorar o espaço dos hiperparâmetros de uma forma bem
+[00:16:52.540 -> 00:16:58.300] inteligente. Ele não vai sair testando tudo aleatoriamente. Ele vai aprender com as
+[00:16:58.300 -> 00:17:03.740] tentativas anteriores, as interações iniciais e também vai focar mais nas
+[00:17:03.740 -> 00:17:08.540] regiões promissoras. No final, ele vai conseguir encontrar uma boa
+[00:17:08.540 -> 00:17:13.380] configuração desses hiperparâmetros e muito mais rápido do que testado
+[00:17:13.380 -> 00:17:19.100] manualmente. E, às vezes, ele pode até encontrar uma configuração que nem
+[00:17:19.100 -> 00:17:21.740] passou pela sua cabeça de testar ela.
+[00:17:21.740 -> 00:17:27.340] Olá a todos. Espero que todos estejam muito bem. Eu sou o Mateus Cruz e eu vou falar
+[00:17:27.340 -> 00:17:32.860] sobre as vantagens do HHO e os pontos mais fortes.
+[00:17:32.860 -> 00:17:37.020] Primeiramente, a primeira vantagem é a sua suplicidade. O algoritmo é relativamente
+[00:17:37.220 -> 00:17:43.620] fácil de compreender, de entender e também de implementar. Você não precisa
+[00:17:43.620 -> 00:17:47.940] de ter um conhecimento muito avançado em matemática para usar ele. E também o
+[00:17:47.940 -> 00:17:52.260] pseudo código dele é bem direto e existem implementações em diversas
+[00:17:52.260 -> 00:17:56.620] linguagens de programação. A convergência dele acaba sendo bem
+[00:17:56.620 -> 00:18:01.020] rápida também. Ele encontra boas soluções em um número relativamente
+[00:18:01.340 -> 00:18:08.180] baixo de interações e isso faz ele se tornar bastante eficiente. O desempenho
+[00:18:08.180 -> 00:18:15.100] dele é comparado com outros algoritmos de otimização. Ele geralmente se sai bem.
+[00:18:15.100 -> 00:18:22.180] Em muitas benchmarks ele fica entre os melhores. E, como a Fabi e o
+[00:18:22.180 -> 00:18:28.060] Felipe mencionaram, a equação de energia controla automaticamente a
+[00:18:28.060 -> 00:18:32.980] transição entre a exploração e a exploração intensa. E você não precisa
+[00:18:32.980 -> 00:18:38.980] ajustar muitos parâmetros manualmente, que em alguns outros algoritmos precisam
+[00:18:38.980 -> 00:18:48.220] disso. E a versatilidade dele é bem interessante, porque ele não é um
+[00:18:48.220 -> 00:18:52.900] algoritmo especializado. Então ele pode ser aplicado em diversos tipos de
+[00:18:52.900 -> 00:18:59.380] problemas diferentes. E também uma ótima vantagem é sobre a comunidade, que
+[00:18:59.380 -> 00:19:05.340] ela é bastante ativa. Como ele foi proposto em 2019, ainda é um
+[00:19:05.340 -> 00:19:11.020] algoritmo bem novo. Ele é mais recente comparado aos outros. Tem alguns de
+[00:19:11.020 -> 00:19:18.900] 1.900 e 90 e pouco. E tem bastante precisadores na área que estão
+[00:19:18.900 -> 00:19:24.380] trabalhando em cima dele e cada vez mais melhorando suas aplicações e
+[00:19:24.380 -> 00:19:28.980] desenvolvendo alguns tipos de variações dele. E, basicamente, essas foram as
+[00:19:28.980 -> 00:19:33.500] vantagens. É uma escolha bastante interessante para alguns tipos de
+[00:19:33.500 -> 00:19:43.060] problemas e de otimização. E sobre a desvantagem do algoritmo e também
+[00:19:43.060 -> 00:19:47.300] algumas limitações dele. Bom, a primeira é sobre a garantia do ótimo
+[00:19:47.300 -> 00:19:53.900] algoritmo global. Ele não vai ter essa garantia. Ele acaba encontrando uma boa
+[00:19:53.900 -> 00:19:59.620] solução, mas provavelmente ela não vai ser a melhor. Mas isso se aplica praticamente
+[00:19:59.620 -> 00:20:07.100] todos os algoritmos de otimização. E, bom, tem algumas dependências também
+[00:20:07.100 -> 00:20:12.660] de parâmetros que ele possui. Normalmente é um pouco menos do que a
+[00:20:13.260 -> 00:20:19.500] que eles acabam usando bastante. Mas, por exemplo, se você tiver um tamanho de
+[00:20:19.500 -> 00:20:25.860] população de falcão muito diferente, um número de interações pode
+[00:20:25.860 -> 00:20:30.660] acabar afetando bastante o desempenho. O custo computacional desse algoritmo
+[00:20:30.660 -> 00:20:36.660] vai depender do tamanho do problema. E, dependendo, pode tornar
+[00:20:36.660 -> 00:20:41.700] bastante caro computacionalmente falando. E se você tem um espaço de
+[00:20:41.700 -> 00:20:47.420] busca muito grande, ele pode acabar levando bastante tempo para rodar. Tem
+[00:20:47.420 -> 00:20:50.820] alguns problemas com convergência prematura também. Em alguns casos o
+[00:20:50.820 -> 00:20:55.820] algoritmo acaba convergindo para uma solução local ruim e fica preso por lá.
+[00:20:55.820 -> 00:21:03.540] E isso é, na verdade, se o espaço de busca tiver muitos mínimos locais.
+[00:21:03.540 -> 00:21:09.180] Também tem um problema com a parte teórica dele. Apesar da questão
+[00:21:09.180 -> 00:21:15.300] matemática eu falo, mas, apesar dele funcionar bastante na prática, essa parte
+[00:21:15.300 -> 00:21:19.260] teórica dele ainda está sendo muito estudada, então ela é um pouco limitada.
+[00:21:19.260 -> 00:21:24.820] Sobre a sua aplicação, ela pode ser um pouquinho limitada também em alguns
+[00:21:24.820 -> 00:21:34.020] domínios. Embora esse algoritmo seja bastante versátil, ele não aplica em
+[00:21:34.020 -> 00:21:39.460] alguns tipos de problemas que outros algoritmos específicos podem resolver
+[00:21:39.460 -> 00:21:45.980] bem mais eficiente do que ele. Mas nenhum outro algoritmo também é assim
+[00:21:45.980 -> 00:21:53.330] que funciona para todos os casos. E agora vamos fazer uma comparação entre
+[00:21:53.330 -> 00:22:01.250] os algoritmos mais famosos, que inclusive a gente viu durante esse período, e um
+[00:22:01.250 -> 00:22:05.570] que é um pouquinho mais recente, mas também que é bastante interessante.
+[00:22:05.570 -> 00:22:14.250] O algoritmo genético, o AG, ele se inspira na evolução e usa aqueles
+[00:22:14.250 -> 00:22:20.330] operadores de crossover, mutação. Ele é um algoritmo mais antigo, mas ele é
+[00:22:20.330 -> 00:22:25.370] bastante estabelecido, com bastante parte teórica sobre ele e todas as
+[00:22:25.370 -> 00:22:30.410] implementações são bastante disponíveis. Várias e diversas
+[00:22:30.410 -> 00:22:35.410] implementações diferentes, mas que tem muitos parâmetros para fazer esses
+[00:22:35.410 -> 00:22:39.650] ajustes. O próximo é o ACO, que é das
+[00:22:39.650 -> 00:22:45.530] formigas. Vimos bastante também sobre ele. Ele que faz esse, copia esse
+[00:22:45.530 -> 00:22:51.250] comportamento das formigas, com cerimônias sobre os caminhos, que
+[00:22:51.250 -> 00:22:56.810] aplica em problemas de menor caminho e outros tipos de problemas de
+[00:22:56.810 -> 00:23:05.850] roteamento. E eles são um pouquinho mais especializados do que o HHO, e sobre o
+[00:23:05.850 -> 00:23:11.050] PSO, que é das partículas, também usado
+[00:23:11.050 -> 00:23:15.210] referência dos pássaros, dos cardíomos de peixe, que é um pouquinho mais
+[00:23:15.210 -> 00:23:19.690] simples e rápido, mas ele pode acabar tendo muita dificuldade com alguns
+[00:23:19.690 -> 00:23:27.290] tipos de problemas muito complexos. E sobre o do lobo, que é o GWO, que
+[00:23:27.290 -> 00:23:32.650] ele faz essa inspiração na hierarquia dos lobos, o alpha, o beta, e que também
+[00:23:32.650 -> 00:23:36.930] era um pouquinho um algoritmo um pouco mais novo e que acaba desempenhando um
+[00:23:36.930 -> 00:23:41.130] papel, tendo um bom desempenho, desempenhando um papel bem interessante
+[00:23:41.130 -> 00:23:45.930] também nessas partes de algoritmos, que só que ele tem o mesmo problema, que
+[00:23:45.930 -> 00:23:51.530] por ser recente ainda falta um pouco desse estudo teórico sobre ele. E o
+[00:23:51.530 -> 00:23:58.090] HHO, que ele foi estabelecido em 2019, e ele faz essa combinação, ele tem a
+[00:23:58.090 -> 00:24:05.450] simplicidade do PSO, ele também tem essa versatilidade do AG, e ele
+[00:24:05.450 -> 00:24:09.970] faz um controle automático de fases como outros algoritmos, como
+[00:24:09.970 -> 00:24:15.650] outros algoritmos não possuem, perdão. E o diferencial dele é isso mesmo, é
+[00:24:15.650 -> 00:24:20.970] a parte do controle automático, dessas equações de energia, de
+[00:24:20.970 -> 00:24:26.130] intenso a não intenso, e ele acaba eliminando essa necessidade de ajuste dos
+[00:24:26.130 -> 00:24:31.650] parâmetros de controle. E muitos desses pesquisadores acham que é uma
+[00:24:31.650 -> 00:24:38.650] inovação muito importante por ter esse diferencial. Mas claro que ele não
+[00:24:38.650 -> 00:24:44.570] resolve todos os tipos de problemas, mas ele acaba sendo uma solução bem
+[00:24:44.570 -> 00:24:51.530] enviada, e está sendo bastante estudado. E agora na conclusão, essa etapa final,
+[00:24:51.530 -> 00:24:56.890] vou fazer um pequeno resumo do que foi o nosso trabalho, que descobrimos e
+[00:24:56.890 -> 00:25:03.850] achamos mais interessante sobre esse algoritmo, que é bem atual e está
+[00:25:03.850 -> 00:25:08.650] sendo muito pesquisado pela comunidade.
+[00:25:08.850 -> 00:25:15.170] Basicamente o HHO é inspirado no comportamento cooperativo de caça dos
+[00:25:15.170 -> 00:25:21.730] falcões de Harris, e ele faz essa tradução do comportamento do animal
+[00:25:21.730 -> 00:25:28.490] em um algoritmo computacional que funcionou muito bem na prática e está
+[00:25:28.490 -> 00:25:35.050] causando cada vez mais interesse pelos desenvolvedores. Ele é feito por
+[00:25:35.050 -> 00:25:42.170] duas fases, a fase de exploração e a exploração intensiva, que são
+[00:25:42.170 -> 00:25:47.130] controladas automaticamente por uma equação de energia, assim como foi
+[00:25:47.130 -> 00:25:52.250] visto, que isso que traz a eficiência e a diferenciação desse algoritmo.
+[00:25:52.250 -> 00:25:58.210] A sua versatilidade, que também pode ser aplicada em
+[00:25:58.210 -> 00:26:02.610] diversos tipos de problemas diferentes, claro, em alguns não sendo melhor. Às vezes
+[00:26:02.650 -> 00:26:07.770] é melhor você aplicar um algoritmo mais específico, mas que ele acaba
+[00:26:07.770 -> 00:26:11.890] desempenhando em diversos tipos de problemas, mesmo pelo sítio um pouco
+[00:26:11.890 -> 00:26:18.490] tempo em que está aí no mercado, mostrou que ele tem um potencial bem
+[00:26:18.490 -> 00:26:23.490] grande, desde de otimização de redes elétricas até os ajustes de
+[00:26:23.490 -> 00:26:30.850] parâmetros de aprendizagem máquina. As suas vantagens e desvantagens
+[00:26:30.890 -> 00:26:35.890] da limitações acabamos de falar, mas resumindo basicamente ele é bem simples,
+[00:26:35.890 -> 00:26:40.690] então isso acaba sendo uma vantagem. Ele tem esse controle automático de
+[00:26:40.690 -> 00:26:47.050] fase, ele converge rapidamente e também o desempenho dele acaba sendo bem
+[00:26:47.050 -> 00:26:52.090] competitivo comparando aos outros algoritmos. E nessa parte de
+[00:26:52.090 -> 00:26:55.810] limitações, como a gente falou, ele não garante esse ótimo global, que
+[00:26:55.970 -> 00:27:00.970] pode ser um problema, dependendo, pode ser um grande problema, pode também
+[00:27:00.970 -> 00:27:07.530] ter convergência prematura e pode, dependendo do seu tamanho, do seu
+[00:27:07.530 -> 00:27:13.210] espaço de busca, ter um alto custo computacional. Fazendo o comparativo
+[00:27:13.210 -> 00:27:19.170] que fizemos com os algoritmos mais famosos e populares que a gente tem,
+[00:27:19.730 -> 00:27:29.130] os que foram citados durante o nosso período, o ACO, o PSO, o AG e o
+[00:27:29.130 -> 00:27:37.370] baseado na Alcatéia, que também é um pouco mais recente. Esse
+[00:27:37.370 -> 00:27:42.210] algoritmo, o HHO acaba se destacando por esse mecanismo de controle
+[00:27:42.210 -> 00:27:49.170] automático com a equação de energia e faz essa diferenciação dele.
+[00:27:49.170 -> 00:27:58.650] E também sobre a sua atenção que está tendo na comunidade. Como ele é um
+[00:27:58.650 -> 00:28:03.970] algoritmo mais novo de 2019, ele ganhou bastante atenção já dos
+[00:28:03.970 -> 00:28:09.890] pesquisadores e também existem diversas citações e pesquisa em
+[00:28:09.890 -> 00:28:17.490] andamentos e tese e tudo que vai nessa área científica. Está sendo
+[00:28:17.490 -> 00:28:25.890] muito badalado pelos profissionais da pesquisa. Basicamente resumindo,
+[00:28:25.890 -> 00:28:31.890] ele é um excelente algoritmo, bastante versátil, bem poderoso para
+[00:28:31.890 -> 00:28:38.610] resolver esses problemas e otimização. Se você tiver um problema
+[00:28:38.610 -> 00:28:43.010] um pouco mais complexo, pode ser uma possível solução usar esse algoritmo.
+[00:28:43.010 -> 00:28:49.210] Mas sempre lembrando que não existe algoritmo perfeito, ele tem suas
+[00:28:49.210 -> 00:28:54.210] falhas e dependendo do tipo, também é melhor utilizar um mais
+[00:28:54.210 -> 00:28:58.010] especializado. Como ele é um pouco mais geral em alguns tipos de
+[00:28:58.010 -> 00:29:01.810] problemas, é melhor um mais especializado. Mas a nossa pesquisa
+[00:29:01.810 -> 00:29:05.810] foi essa, foi muito interessante e muito importante saber sobre esse
+[00:29:05.810 -> 00:29:12.410] algoritmo e gostaria de agradecer todos pela atenção e até mais.

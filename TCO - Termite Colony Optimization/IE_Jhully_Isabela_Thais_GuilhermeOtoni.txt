@@ -1,0 +1,199 @@
+Transcrição de: IE_Jhully_Isabela_Thais_GuilhermeOtoni.mp4
+============================================================
+
+--- Texto completo ---
+
+Oi, pessoal, eu sou a Julio Vitória e eu e o grupo a qual eu faço parte a gente vai estar apresentando sobre algoritmo de otimização por colônia de cupins. A gente vai começar pela introdução, introduzindo vocês ao assunto sobre o que é a inteligência coletiva, o que são metas heurísticas bio-inspiradas e por que os cupins chamam a atenção para computação. Então, começando pela inteligência coletiva, ela é uma propriedade emergente de sistemas naturalizados, que são compostos por diversos agentes, esses agentes não necessariamente são agentes inteligentes de forma isolada, mas eles interagem entre si com o ambiente e por meio dessa interação, eles conseguem solucionar problemas complexos. Então, basicamente em conjunto eles são inteligentes, mas isolados nem tanto. O que são metas heurísticas bio-inspiradas? São estratégias que vão tentar imitar comportamentos biológicos para poder encontrar soluções para problemas complexos, onde outras estratégias computacionais tradicionais não conseguiram ou foram ineficientes. Então, alguns exemplos de metas heurísticas bio-inspiradas é a EG, a evolução genética que a gente viu, por exemplo, onde a gente tinha uma população de indivíduos e cada indivíduo era uma solução candidata, a gente tinha o crossover e etc, a busca da formiga pelo alimento, o voo dos pássaros, onde tinha... cada partícula tinha uma posição e tinha a velocidade da posição, enfim, todos esses algoritmos que eu acabei de falar são exemplos de metas heurísticas bio-inspiradas, inclusive o TCO, que é o de cupins que a gente vai estar apresentando ao longo do trabalho. Os cupins eles chamam a atenção para computação porque é uma técnica que é tolerante a falhas, então a remoção ou a falha de algum indivíduo, de algum cupim não vai interferir na solução final do problema, então é uma ferramenta ideal, por exemplo, para sistemas distribuídos e computação em grade. Agora falando sobre um pouquinho sobre a biologia dos cupins. Os cupins eles são insetos eu-sociais, que significa que eles são insetos altamente organizados, ou seja, a sobrevivência da colônia ela sempre está acima do do indivíduo e as atividades nessa colônia são divididas, então cada cupim específico ele vai ter uma tarefa específica, então os operários, por exemplo, eles vão ser responsáveis pela construção dos ninhos e a coleta da comida, do alimento, né? Os soldados, por eles terem as mandíbulas grandes, eles vão ficar com o direito de proteger a colônia e já o rei e a rainha eles têm como objetivo só reproduzir, é basicamente isso. Por mais que a gente tenha um rei e uma rainha, ainda assim o controle dessa colônia ele é descentralizado, porque eles só vão ter a, como eu falei anteriormente, a função de reproduzir, né? E aí como é que é a comunicação entre esses cupins? A comunicação entre esses cupins é feita por meio da estigmergia, que é a comunicação indireta, é semelhante com o do ACO, a colônia de formigas, onde o cupim ele vai depositar a bolota de terra dele ali no caminho e vai impregnar feromônio a essa bolota de terra, o cupim operário no caso. E aí ele, com essa impregnação do feromônio, ele vai atrair os outros cupins operários para poder de forma extintiva também depositar a sua bolota de terra lá com a impregnação do feromônio. Então, por meio dessa ação simples de cada cupim indo ali, depositando feromônio, eles conseguem criar estruturas flexas como pilares e desses pilares podem surgir arcos e outras estruturas. O arco, ele se dá, por exemplo, se tiverem duas soluções candidatas ali uma próxima da outra, então com depósito de feromônio nessas dois pilares, eles vão construindo o arco. Agora eu vou falar um pouco sobre como esse comportamento ele vai inspirar um algoritmo. O cupim ele vai representar uma solução candidata que tá explorando ali o espaço de busca do problema. Esse espaço de busca depende de cada problema que você vai aplicar esse algoritmo. A estigmeria digital, ela pode ser aplicada por meio de um vetor, ou uma matriz onde os agentes que representam os cupins, eles depositam valores proporcionais à qualidade daquela solução que foi encontrada. Já a transição de estado, o que seria? Eu tenho um cupim no estado I, ele quer ir para o estado J. Para ele ir para o estado J, essa transição acontece de forma aleatória. Ela é uma decisão probabilística e guiada pelo acúmulo de feromônio, que eu falei anteriormente, que é deixado pelos outros cupins. Então, possivelmente, aquele caminho que tiver uma maior concentração de bolota de terra impregnada por feromônio, é a que vai ser possivelmente escolhida pelo outro cupim operário. A evaporação do feromônio, por exemplo, aqui no caso, as soluções ruins, elas vão perder a força ao longo do tempo e elas vão acabar sendo abandonadas pelo algoritmo. Agora, se for uma solução boa, ela vai ter um reforço positivo, vai sempre ter algum cupim ali depositando feromônio naquela solução. Bom, agora a Isabela vai dar continuidade no trabalho. Agora falando dos conceitos fundamentais, dando continuidade, então a gente vai falar sobre a base de como o algoritmo dos cupins funciona. Assim como a gente viu nas condenas de permiga, a inteligência aqui não está no indivíduo, mas sim no grupo. Então, nós temos a população que vai ser o nosso enxame de cupins artificiais operando em um ambiente que vai representar o espaço de busca do nosso problema. E aqui o ponto-chave do nosso algoritmo vai ser a comunicação indireta, que vai ser a estigmergia, que os cupins artificiais não vão conversar entre si, eles vão alterar o ambiente e vai deixando um rastro de Então, para que o algoritmo não fique viciado em uma única resposta, ele vai ter um balanceamento entre a exploração e a exploração local. A exploração vai ser a diversificação, que vai ser o ato de buscar caminhos novos e aleatórios, e já a exploração local vai ser a intensificação, que é a tendência natural do cupim em seguir as trilhas que já tem um cheiro mais forte de feromônio. Então, ele sempre vai tender a ir para esse caminho com cheiro mais forte. E, por fim, a gente vai ter o fitness, ou aptidão, que é basicamente a nota, uma medida de qualidade que dá solução que cada agente, cada cupim vai encontrar. Então, quanto melhor for a qualidade desse caminho, mais forte vai ser a marca de feromônio que o cupim vai deixar para os próximos e vai estar ali criando uma realimentação positiva do sistema. Agora, mostrando os passos do funcionamento do algoritmo, a gente vai começar pelo passo 1, que é a inicialização. O algoritmo vai espalhar os cupins aleatoriamente pelo ambiente e vai zerar a busca. Ou ele vai ter ali um valor inicial básico definido para os níveis de feromônio. E o próximo passo, o passo 2, vai ser a exploração, que vão ser onde os cupins vão construir as suas soluções passo a passo, decidindo os caminhos baseados numa probabilidade que vai considerar o quanto de feromônio já tem ali ou alguma aurística do problema, como, por exemplo, a distância mais curta. E depois que eles terminam o trajeto, vai entrar ali a avaliação. E aí o algoritmo vai olhar para o caminho completo de cada cupim e vai calcular a qualidade dessa solução, que é o famoso fitness, a nossa avaliação. Continuando, vendo ali qual dos agentes foi melhor e quem foi pior, a gente vai passar para a avaliação do ambiente. Então os cupins vão depositar o feromônio. E a quantidade é aqui, para ressaltar, a quantidade deixada é proporcional ao fitness. Então o caminho excelente vai ganhar muito feromônio e vai atrair mais cupins no futuro. É uma realimentação positiva. Aqui no passo 5 vai ser feita a atualização do ambiente, que vai incluir um processo vital, que é a evaporação. Então o feromônio antigo ele evapora um pouco, isso é crucial para o algoritmo não ficar viciado no primeiro caminho razoável que ele encontrar e vai permitir que a colônia esqueça as decisões passadas e ela continue explorando. E por fim, no passo 6, a gente vai ter a nova iteração, que é onde o ciclo ele recomeça a partir da exploração e vai rodando a gente chegar no critério de parada, como número limite de rodado, ou se a gente atingir a solução que a gente queria. Aqui ainda sobre o funcionamento do algoritmo tem o fluxograma, que como o algoritmo ele está funcionando em ciclos, a gente tem que começar na inicialização, onde é definida as regras e espalhando um pouco de feromônio inicial. Aí a gente tem a próxima fase, que é a de construção, aí a fase 2, onde vão ser definidas quando os agentes eles vão formar suas rotas, né, guiados pelo feromônio, pela toda a lógica do problema. Aí no passo 3 vai ter a avaliação e aí ele pode ir para o caminho bom ou para o caminho ruim e no caminho bom ele vai receber um reforço de feromônio para atrair mais agentes, enquanto os ruins eles vão fazer evaporação, ajudando o sistema a esquecer esses caminhos piores. E o sistema ele vai fazer essa atualização global e vai checar se a condição de parada foi atingida. Se essa condição de parada for atingida, o algoritmo termina e vai entregar o melhor caminho encontrado. Se ela não for atingida, o ciclo vai recomeçar para refinar as rotas e começar de novo o ciclo do TCL. Agora eu vou explicar como a lógica do TCL é representada em um algoritmo e quais os fatores que influenciam o seu desempenho. Até agora a gente viu o funcionamento do algoritmo de forma conceitual. Nesse slide a gente tem uma representação em pseudo código, que é uma descrição simplificada de como ele seria implementado. Primeiro, inicializamos a população de cupins e o ambiente de busca. Em seguida, enquanto o critério de parada não for atingido, cada cupim explora o espaço de busca e constrói uma solução. Depois que a solução é construída, ela é avaliada por meio da função fitness, que mede a qualidade. E com base nessa avaliação, o ambiente vai atualizando, utilizando a estigmergia. Então, as melhores soluções deixam mais informações para orientar os próximos agentes. Esse processo se repete por várias soluções até que o algoritmo encontre uma solução satisfatória ou até atingir um limite definido. E no final ele retorna a melhor solução encontrada. Embora o funcionamento seja sempre o mesmo, alguns parâmetros podem alterar bastante o desempenho do algoritmo. O tamanho da população define quantos cupins artificiais irão explorar o ambiente ao mesmo tempo. Uma população maior aumenta a diversidade de soluções, mas também existe mais processamento. O número de iterações determina por quanto tempo o algoritmo continuará procurando soluções. Poucas iterações, pode fazer convergência de mais, mas muitas muitas iterações vão aumentar demais o tempo de execução. Esse parâmetro de intensidade controla quantas ou quantas boas soluções influenciam os demais agentes. Quanto maior a intensidade, mais rapidamente os cupins passam a seguir os melhores caminhos encontrados. Essa taxa de evaporação é um dos parâmetros mais importantes. A evaporação faz com que as informações antigas percam a importância ao longo do tempo e isso evita que o algoritmo fique preso em soluções que pareciam boas no início, mas que agora elas deixaram de ser melhores. E, por fim, o critério de parada define quando a execução termina. Isso pode acontecer pelo número fixo de iterações ou se deixar de apresentar melhorias. Encontrar um bom equilíbrio entre esses parâmetros é essencial para que o algoritmo tenha boas soluções, mas com um custo computacional adequado. Como esse algoritmo é uma metaeorística de otimização, ele pode ser aplicado em diversos tipos de problemas complexos. Ele pode ser utilizado em problemas NP difíceis, nos quais encontrar a solução ótima por métodos tradicionais pode ser inviável devido ao alto custo computacional. Na área de redes de logística pode ser empregado para encontrar rodas mais eficientes para transporte ou comunicação de dados. Na indústria ele auxilia no escalonamento da produção, distribuição de tarefas e utilização das máquinas. Também é utilizado em robótica de enxame, permitindo que vários robôs comparem entre si sem a necessidade de um controlador central. E na ciência de dados pode ser aplicado em tarefas como seleção de atributos e mineração de dados, contribuindo para o melhor desempenho de modelos de aprendizagem de máquina. Esses exemplos mostram que os princípios observados, o comportamento coletivo e os cupins podem ser adaptados para resolver problemas reais em diferentes áreas da computação e também da engenharia. Agora eu vou falar um pouco sobre as vantagens do TCO. Então a simplicidade de descentralização. Então por ele não depender de uma unidade central de processamento e não ter um líder ou algum coordenador desses agentes, cada cupim ele opera de forma autônoma. Como ele é um sistema distribuído e baseado nesse superorganismo, que é o conjunto de todos os organismos, a perca ou a falha de algum desses indivíduos não compromete a solução final. A busca balanceada, então é o uso da estigmergia combinada evaporação do feromônio, ele permite que o algoritmo ele esteja sempre explorando novas regiões, enquanto intensifica o refinamento das regiões mais promissoras. E a alta adaptabilidade, então o algoritmo ele funciona de maneira muito fluida em ambientes dinâmicos, se ajustando sempre a caminhos conforme novas informações apareçam no ambiente. Desvantagens, a sensibilidade dos parâmetros, então o desempenho do algoritmo ele vai depender diretamente do ajuste desses parâmetros, de uma forma que por exemplo se a taxa de evaporação ou a taxa de depósito de feromônio não estiver bem balanceada, esses parâmetros vai ter uma grande vantagem para o algoritmo. Se a evaporação, por exemplo, for muito baixa ou o reforço de feromônio for muito forte no início, esse algoritmo vai ficar preso em ótimos locais, ele vai ter uma estagnação e caso contrário, ele deixa a busca muito baixa. Um outro ponto é que ele tem uma menor literatura, então por ele ser um algoritmo menos popular do que, por exemplo, o PSO, do que o ACO, ele tem menos bibliotecas e menos estudos, fazendo com que quem quiser aplicar ele vai ter que desenvolver essas modelagens. Um outro ponto é a implementação variável, porque esse algoritmo não é pronto para uso, se você quiser usar ele, você vai ter que adaptar a mecânica do zero, de acordo com a sua situação, porque ela varia bastante. Eu vou comparar também o TCO com alguns outros algoritmos, com o PSO e com o ACO. Então, no mecanismo de comunicação, tanto o TCO quanto o ACO, eles usam da estigmergia, que nada mais é do que essa comunicação usando o ambiente. Então, a diferença é que o TCO usa uma matriz digital para depositar as marcas no espaço e o ACO deposita os feromones nas arestas de um grafo. O PSO tem uma comunicação direta, que os indivíduos vão comunicar suas velocidades, seu espaço e aí a troca vai ser baseada neles. É a presença de um líder. Então, tanto o TCO quanto o ACO têm um controle descentralizado, ou seja, eles não têm um líder ou alguma ferramenta para controlar os indivíduos, mas no PSO a gente tem o GBST, que as partículas vão sendo atraídas pelo GBST, e é uma melhor solução. Então, ele vai atraindo os indivíduos para aquele local. Mecanismo de busca. Então, tanto o TCO opera por meio de uma transição probabilística, que o ACO também usa um caminho probabilístico. A diferença é que o Cupim constrói a solução passo a passo, combinando uma informação heurística com esse acúmulo de marcas e o ACO faz o caminho probabilístico baseado numa aresta de gráficos. E o PSO tem uma abordagem muito diferente, que em vez de construir a solução do zero, as partículas vão se deslocando pelo espaço e atualizando a sua busca, sua velocidade e seu espaço. A comparação das aplicações. Então, o TCO é muito versátil para utilizações combinatórias em geral. Ele também é muito bom para problemas LPDifíceis, enquanto o PSO destaca problemas contínuos, e o ACO é especialista em problemas de caminhos e grafos, que é no caso do problema do Caxiro Viajante. Para concluir, a gente tem que o TCO é uma solução muito eficiente, utilizado em inteligência coletiva, e por ele ter ele utilizado a inteligência coletiva, ele tem um ponto muito forte, que é usar de agentes simples para resolver problemas mais complexos. E quando ele aplica a estigmergia do Cupim, o algoritmo usa o próprio ambiente para construir uma espécie de memória compartilhada, garantindo que a busca seja descentralizada. Isso faz ela ser muito resistente a falhas, porque os eles vão ser conduzidos pelo ambiente que eles mesmos construíram. Ele é uma ferramenta versátil, sendo utilizado para combinação aleatória e problemas LPDifíceis, para roteamento em redes de comunicação, para sistemas distribuídos, que não podem depender do ponto central do controle. E é isso, obrigado.
+
+--- Transcrição com marcação de tempo ---
+
+[00:00:03.540 -> 00:00:08.940] Oi, pessoal, eu sou a Julio Vitória e eu e o grupo a qual eu faço parte a gente vai estar
+[00:00:08.940 -> 00:00:14.580] apresentando sobre algoritmo de otimização por colônia de cupins. A gente vai começar pela
+[00:00:14.580 -> 00:00:19.380] introdução, introduzindo vocês ao assunto sobre o que é a inteligência coletiva, o que são
+[00:00:19.380 -> 00:00:24.060] metas heurísticas bio-inspiradas e por que os cupins chamam a atenção para computação.
+[00:00:24.060 -> 00:00:31.580] Então, começando pela inteligência coletiva, ela é uma propriedade emergente de sistemas
+[00:00:31.580 -> 00:00:37.380] naturalizados, que são compostos por diversos agentes, esses agentes não necessariamente são
+[00:00:37.380 -> 00:00:44.900] agentes inteligentes de forma isolada, mas eles interagem entre si com o ambiente e por meio
+[00:00:44.900 -> 00:00:51.620] dessa interação, eles conseguem solucionar problemas complexos. Então, basicamente em
+[00:00:51.620 -> 00:00:57.540] conjunto eles são inteligentes, mas isolados nem tanto. O que são metas heurísticas
+[00:00:57.540 -> 00:01:07.620] bio-inspiradas? São estratégias que vão tentar imitar comportamentos biológicos para poder
+[00:01:07.620 -> 00:01:14.740] encontrar soluções para problemas complexos, onde outras estratégias computacionais tradicionais
+[00:01:14.740 -> 00:01:20.540] não conseguiram ou foram ineficientes. Então, alguns exemplos de metas heurísticas
+[00:01:20.540 -> 00:01:26.180] bio-inspiradas é a EG, a evolução genética que a gente viu, por exemplo,
+[00:01:26.180 -> 00:01:33.220] onde a gente tinha uma população de indivíduos e cada indivíduo era uma solução candidata,
+[00:01:33.220 -> 00:01:40.460] a gente tinha o crossover e etc, a busca da formiga pelo alimento, o voo dos pássaros,
+[00:01:40.460 -> 00:01:47.020] onde tinha... cada partícula tinha uma posição e tinha a velocidade da posição, enfim,
+[00:01:47.020 -> 00:01:51.980] todos esses algoritmos que eu acabei de falar são exemplos de metas heurísticas
+[00:01:51.980 -> 00:01:59.260] bio-inspiradas, inclusive o TCO, que é o de cupins que a gente vai estar apresentando
+[00:01:59.260 -> 00:02:05.380] ao longo do trabalho. Os cupins eles chamam a atenção para computação porque é uma técnica
+[00:02:05.380 -> 00:02:11.540] que é tolerante a falhas, então a remoção ou a falha de algum indivíduo, de algum cupim
+[00:02:11.540 -> 00:02:17.340] não vai interferir na solução final do problema, então é uma ferramenta ideal,
+[00:02:17.340 -> 00:02:24.300] por exemplo, para sistemas distribuídos e computação em grade. Agora falando sobre um
+[00:02:24.300 -> 00:02:32.660] pouquinho sobre a biologia dos cupins. Os cupins eles são insetos eu-sociais,
+[00:02:32.660 -> 00:02:41.180] que significa que eles são insetos altamente organizados, ou seja, a sobrevivência da
+[00:02:41.180 -> 00:02:48.620] colônia ela sempre está acima do do indivíduo e as atividades nessa colônia são divididas,
+[00:02:48.620 -> 00:02:54.740] então cada cupim específico ele vai ter uma tarefa específica, então os operários,
+[00:02:54.740 -> 00:03:01.220] por exemplo, eles vão ser responsáveis pela construção dos ninhos e a coleta da comida,
+[00:03:01.220 -> 00:03:08.740] do alimento, né? Os soldados, por eles terem as mandíbulas grandes, eles vão ficar com o
+[00:03:08.740 -> 00:03:15.500] direito de proteger a colônia e já o rei e a rainha eles têm como objetivo só reproduzir,
+[00:03:15.500 -> 00:03:23.940] é basicamente isso. Por mais que a gente tenha um rei e uma rainha, ainda assim o controle
+[00:03:23.940 -> 00:03:29.340] dessa colônia ele é descentralizado, porque eles só vão ter a, como eu falei anteriormente,
+[00:03:29.340 -> 00:03:37.540] a função de reproduzir, né? E aí como é que é a comunicação entre esses cupins?
+[00:03:37.700 -> 00:03:43.500] A comunicação entre esses cupins é feita por meio da estigmergia, que é a comunicação
+[00:03:43.500 -> 00:03:52.420] indireta, é semelhante com o do ACO, a colônia de formigas, onde o cupim ele vai
+[00:03:52.420 -> 00:04:02.180] depositar a bolota de terra dele ali no caminho e vai impregnar feromônio a essa bolota de
+[00:04:02.180 -> 00:04:09.380] terra, o cupim operário no caso. E aí ele, com essa impregnação do feromônio,
+[00:04:09.380 -> 00:04:17.380] ele vai atrair os outros cupins operários para poder de forma extintiva também depositar
+[00:04:17.380 -> 00:04:23.540] a sua bolota de terra lá com a impregnação do feromônio. Então, por meio dessa ação
+[00:04:23.540 -> 00:04:29.740] simples de cada cupim indo ali, depositando feromônio, eles conseguem criar estruturas
+[00:04:29.740 -> 00:04:39.100] flexas como pilares e desses pilares podem surgir arcos e outras estruturas. O arco,
+[00:04:39.100 -> 00:04:48.620] ele se dá, por exemplo, se tiverem duas soluções candidatas ali uma próxima da outra,
+[00:04:48.620 -> 00:04:53.260] então com depósito de feromônio nessas dois pilares, eles vão construindo o arco.
+[00:04:53.260 -> 00:05:01.510] Agora eu vou falar um pouco sobre como esse comportamento ele vai inspirar um algoritmo.
+[00:05:01.510 -> 00:05:08.150] O cupim ele vai representar uma solução candidata que tá explorando ali o espaço
+[00:05:08.150 -> 00:05:13.590] de busca do problema. Esse espaço de busca depende de cada problema que você
+[00:05:13.590 -> 00:05:20.150] vai aplicar esse algoritmo. A estigmeria digital, ela pode ser aplicada por meio de um vetor,
+[00:05:20.710 -> 00:05:28.230] ou uma matriz onde os agentes que representam os cupins, eles depositam valores proporcionais
+[00:05:28.230 -> 00:05:35.830] à qualidade daquela solução que foi encontrada. Já a transição de estado, o que seria? Eu tenho
+[00:05:35.830 -> 00:05:44.790] um cupim no estado I, ele quer ir para o estado J. Para ele ir para o estado J, essa transição
+[00:05:44.870 -> 00:05:51.270] acontece de forma aleatória. Ela é uma decisão probabilística e guiada pelo acúmulo de feromônio,
+[00:05:51.270 -> 00:05:56.670] que eu falei anteriormente, que é deixado pelos outros cupins. Então, possivelmente,
+[00:05:56.670 -> 00:06:02.830] aquele caminho que tiver uma maior concentração de bolota de terra impregnada por feromônio,
+[00:06:02.830 -> 00:06:10.070] é a que vai ser possivelmente escolhida pelo outro cupim operário. A evaporação do
+[00:06:10.150 -> 00:06:20.310] feromônio, por exemplo, aqui no caso, as soluções ruins, elas vão perder a força ao longo do tempo
+[00:06:20.310 -> 00:06:28.310] e elas vão acabar sendo abandonadas pelo algoritmo. Agora, se for uma solução boa,
+[00:06:28.310 -> 00:06:34.150] ela vai ter um reforço positivo, vai sempre ter algum cupim ali depositando feromônio
+[00:06:34.150 -> 00:06:59.140] naquela solução. Bom, agora a Isabela vai dar continuidade no trabalho.
+[00:06:59.140 -> 00:07:26.030] Agora falando dos conceitos fundamentais, dando continuidade, então a gente vai falar
+[00:07:26.030 -> 00:07:31.830] sobre a base de como o algoritmo dos cupins funciona. Assim como a gente viu nas condenas
+[00:07:31.830 -> 00:07:36.150] de permiga, a inteligência aqui não está no indivíduo, mas sim no grupo. Então,
+[00:07:36.150 -> 00:07:43.590] nós temos a população que vai ser o nosso enxame de cupins artificiais operando em um
+[00:07:43.590 -> 00:07:52.470] ambiente que vai representar o espaço de busca do nosso problema. E aqui o ponto-chave do nosso
+[00:07:52.470 -> 00:07:58.510] algoritmo vai ser a comunicação indireta, que vai ser a estigmergia, que os cupins artificiais
+[00:07:58.510 -> 00:08:03.390] não vão conversar entre si, eles vão alterar o ambiente e vai deixando um rastro de
+[00:08:04.390 -> 00:08:10.590] Então, para que o algoritmo não fique viciado em uma única resposta, ele vai ter um balanceamento
+[00:08:10.590 -> 00:08:14.870] entre a exploração e a exploração local. A exploração vai ser a diversificação,
+[00:08:14.870 -> 00:08:21.710] que vai ser o ato de buscar caminhos novos e aleatórios, e já a exploração local vai ser a
+[00:08:21.710 -> 00:08:26.990] intensificação, que é a tendência natural do cupim em seguir as trilhas que já tem um cheiro
+[00:08:26.990 -> 00:08:33.150] mais forte de feromônio. Então, ele sempre vai tender a ir para esse caminho com cheiro
+[00:08:33.150 -> 00:08:40.670] mais forte. E, por fim, a gente vai ter o fitness, ou aptidão, que é basicamente a nota, uma
+[00:08:40.670 -> 00:08:47.950] medida de qualidade que dá solução que cada agente, cada cupim vai encontrar. Então, quanto
+[00:08:47.950 -> 00:08:52.310] melhor for a qualidade desse caminho, mais forte vai ser a marca de feromônio que o cupim vai
+[00:08:52.310 -> 00:08:58.510] deixar para os próximos e vai estar ali criando uma realimentação positiva do sistema.
+[00:09:00.230 -> 00:09:08.590] Agora, mostrando os passos do funcionamento do algoritmo, a gente vai começar pelo passo 1,
+[00:09:08.590 -> 00:09:17.830] que é a inicialização. O algoritmo vai espalhar os cupins aleatoriamente pelo ambiente e vai
+[00:09:17.830 -> 00:09:24.630] zerar a busca. Ou ele vai ter ali um valor inicial básico definido para os níveis de
+[00:09:24.630 -> 00:09:30.390] feromônio. E o próximo passo, o passo 2, vai ser a exploração, que vão ser onde os cupins
+[00:09:30.390 -> 00:09:37.030] vão construir as suas soluções passo a passo, decidindo os caminhos baseados numa probabilidade
+[00:09:37.030 -> 00:09:42.590] que vai considerar o quanto de feromônio já tem ali ou alguma aurística do problema, como,
+[00:09:42.590 -> 00:09:51.030] por exemplo, a distância mais curta. E depois que eles terminam o trajeto, vai entrar ali a
+[00:09:51.030 -> 00:09:56.990] avaliação. E aí o algoritmo vai olhar para o caminho completo de cada cupim e vai calcular a
+[00:09:56.990 -> 00:10:05.990] qualidade dessa solução, que é o famoso fitness, a nossa avaliação. Continuando,
+[00:10:07.310 -> 00:10:13.990] vendo ali qual dos agentes foi melhor e quem foi pior, a gente vai passar para a
+[00:10:13.990 -> 00:10:21.790] avaliação do ambiente. Então os cupins vão depositar o feromônio. E a quantidade é aqui,
+[00:10:21.790 -> 00:10:27.590] para ressaltar, a quantidade deixada é proporcional ao fitness. Então o caminho excelente vai
+[00:10:27.590 -> 00:10:33.430] ganhar muito feromônio e vai atrair mais cupins no futuro. É uma realimentação positiva.
+[00:10:33.430 -> 00:10:39.550] Aqui no passo 5 vai ser feita a atualização do ambiente, que vai incluir um processo vital,
+[00:10:39.550 -> 00:10:47.830] que é a evaporação. Então o feromônio antigo ele evapora um pouco, isso é crucial para o algoritmo
+[00:10:47.830 -> 00:10:53.070] não ficar viciado no primeiro caminho razoável que ele encontrar e vai permitir que a colônia
+[00:10:53.070 -> 00:10:58.430] esqueça as decisões passadas e ela continue explorando. E por fim, no passo 6, a gente vai
+[00:10:58.430 -> 00:11:03.790] ter a nova iteração, que é onde o ciclo ele recomeça a partir da exploração e vai rodando
+[00:11:03.790 -> 00:11:10.390] a gente chegar no critério de parada, como número limite de rodado, ou se a gente atingir a solução
+[00:11:10.390 -> 00:11:20.390] que a gente queria. Aqui ainda sobre o funcionamento do algoritmo tem o fluxograma, que como o
+[00:11:20.390 -> 00:11:25.390] algoritmo ele está funcionando em ciclos, a gente tem que começar na inicialização, onde é
+[00:11:25.390 -> 00:11:30.190] definida as regras e espalhando um pouco de feromônio inicial. Aí a gente tem a próxima
+[00:11:30.190 -> 00:11:37.910] fase, que é a de construção, aí a fase 2, onde vão ser definidas quando os agentes eles vão
+[00:11:37.910 -> 00:11:44.350] formar suas rotas, né, guiados pelo feromônio, pela toda a lógica do problema. Aí no passo 3 vai
+[00:11:44.350 -> 00:11:53.110] ter a avaliação e aí ele pode ir para o caminho bom ou para o caminho ruim e no caminho bom ele
+[00:11:53.110 -> 00:11:58.190] vai receber um reforço de feromônio para atrair mais agentes, enquanto os ruins eles vão
+[00:11:58.190 -> 00:12:03.750] fazer evaporação, ajudando o sistema a esquecer esses caminhos piores. E o sistema ele vai fazer
+[00:12:03.750 -> 00:12:08.750] essa atualização global e vai checar se a condição de parada foi atingida. Se essa condição
+[00:12:08.750 -> 00:12:14.630] de parada for atingida, o algoritmo termina e vai entregar o melhor caminho encontrado. Se ela
+[00:12:14.630 -> 00:12:22.870] não for atingida, o ciclo vai recomeçar para refinar as rotas e começar de novo o ciclo do
+[00:12:22.950 -> 00:12:40.500] TCL. Agora eu vou explicar como a lógica do TCL é representada em um algoritmo e quais os
+[00:12:40.500 -> 00:12:45.820] fatores que influenciam o seu desempenho. Até agora a gente viu o funcionamento do algoritmo
+[00:12:45.820 -> 00:12:51.180] de forma conceitual. Nesse slide a gente tem uma representação em pseudo código, que é uma
+[00:12:51.180 -> 00:12:56.740] descrição simplificada de como ele seria implementado. Primeiro, inicializamos a população
+[00:12:56.740 -> 00:13:01.180] de cupins e o ambiente de busca. Em seguida, enquanto o critério de parada não for atingido,
+[00:13:01.980 -> 00:13:07.980] cada cupim explora o espaço de busca e constrói uma solução. Depois que a solução é construída,
+[00:13:07.980 -> 00:13:13.260] ela é avaliada por meio da função fitness, que mede a qualidade. E com base nessa avaliação,
+[00:13:13.260 -> 00:13:22.020] o ambiente vai atualizando, utilizando a estigmergia. Então, as melhores soluções deixam
+[00:13:22.020 -> 00:13:28.060] mais informações para orientar os próximos agentes. Esse processo se repete por várias
+[00:13:28.220 -> 00:13:33.460] soluções até que o algoritmo encontre uma solução satisfatória ou até atingir um
+[00:13:33.460 -> 00:13:46.020] limite definido. E no final ele retorna a melhor solução encontrada. Embora o funcionamento seja
+[00:13:46.020 -> 00:13:50.420] sempre o mesmo, alguns parâmetros podem alterar bastante o desempenho do algoritmo.
+[00:13:50.420 -> 00:13:56.340] O tamanho da população define quantos cupins artificiais irão explorar o ambiente ao mesmo
+[00:13:57.180 -> 00:14:01.540] tempo. Uma população maior aumenta a diversidade de soluções, mas também
+[00:14:01.540 -> 00:14:08.340] existe mais processamento. O número de iterações determina por quanto tempo o algoritmo continuará
+[00:14:08.340 -> 00:14:13.540] procurando soluções. Poucas iterações, pode fazer convergência de mais, mas muitas
+[00:14:13.540 -> 00:14:19.740] muitas iterações vão aumentar demais o tempo de execução. Esse parâmetro de intensidade
+[00:14:20.740 -> 00:14:27.340] controla quantas ou quantas boas soluções influenciam os demais agentes. Quanto maior
+[00:14:27.340 -> 00:14:31.340] a intensidade, mais rapidamente os cupins passam a seguir os melhores caminhos encontrados.
+[00:14:31.340 -> 00:14:37.780] Essa taxa de evaporação é um dos parâmetros mais importantes. A evaporação faz com que as
+[00:14:37.780 -> 00:14:44.140] informações antigas percam a importância ao longo do tempo e isso evita que o algoritmo
+[00:14:44.140 -> 00:14:49.300] fique preso em soluções que pareciam boas no início, mas que agora elas deixaram de ser
+[00:14:49.300 -> 00:14:54.900] melhores. E, por fim, o critério de parada define quando a execução termina. Isso pode
+[00:14:54.900 -> 00:15:01.500] acontecer pelo número fixo de iterações ou se deixar de apresentar melhorias. Encontrar um
+[00:15:01.500 -> 00:15:04.980] bom equilíbrio entre esses parâmetros é essencial para que o algoritmo tenha boas
+[00:15:04.980 -> 00:15:14.190] soluções, mas com um custo computacional adequado. Como esse algoritmo é uma metaeorística
+[00:15:14.190 -> 00:15:19.790] de otimização, ele pode ser aplicado em diversos tipos de problemas complexos. Ele
+[00:15:19.790 -> 00:15:25.110] pode ser utilizado em problemas NP difíceis, nos quais encontrar a solução ótima por
+[00:15:25.110 -> 00:15:32.750] métodos tradicionais pode ser inviável devido ao alto custo computacional. Na área de redes
+[00:15:32.750 -> 00:15:37.630] de logística pode ser empregado para encontrar rodas mais eficientes para transporte ou comunicação
+[00:15:37.630 -> 00:15:44.750] de dados. Na indústria ele auxilia no escalonamento da produção, distribuição de tarefas e
+[00:15:45.310 -> 00:15:52.630] utilização das máquinas. Também é utilizado em robótica de enxame, permitindo que vários robôs
+[00:15:52.630 -> 00:15:58.950] comparem entre si sem a necessidade de um controlador central. E na ciência de dados pode
+[00:15:58.950 -> 00:16:04.150] ser aplicado em tarefas como seleção de atributos e mineração de dados, contribuindo
+[00:16:04.150 -> 00:16:09.670] para o melhor desempenho de modelos de aprendizagem de máquina. Esses exemplos mostram
+[00:16:10.630 -> 00:16:15.350] que os princípios observados, o comportamento coletivo e os cupins podem ser adaptados para
+[00:16:15.350 -> 00:16:22.070] resolver problemas reais em diferentes áreas da computação e também da engenharia.
+[00:16:22.070 -> 00:16:38.550] Agora eu vou falar um pouco sobre as vantagens do TCO. Então a simplicidade de descentralização.
+[00:16:38.550 -> 00:16:44.630] Então por ele não depender de uma unidade central de processamento e não ter um líder
+[00:16:44.790 -> 00:16:52.070] ou algum coordenador desses agentes, cada cupim ele opera de forma autônoma.
+[00:16:56.070 -> 00:17:02.150] Como ele é um sistema distribuído e baseado nesse superorganismo, que é o conjunto de todos
+[00:17:02.150 -> 00:17:09.670] os organismos, a perca ou a falha de algum desses indivíduos não compromete a solução final.
+[00:17:10.310 -> 00:17:17.590] A busca balanceada, então é o uso da estigmergia combinada evaporação do feromônio,
+[00:17:17.590 -> 00:17:20.790] ele permite que o algoritmo ele esteja sempre explorando novas regiões,
+[00:17:20.790 -> 00:17:29.590] enquanto intensifica o refinamento das regiões mais promissoras. E a alta adaptabilidade,
+[00:17:29.590 -> 00:17:36.230] então o algoritmo ele funciona de maneira muito fluida em ambientes dinâmicos,
+[00:17:36.790 -> 00:17:45.030] se ajustando sempre a caminhos conforme novas informações apareçam no ambiente.
+[00:17:45.030 -> 00:17:54.970] Desvantagens, a sensibilidade dos parâmetros, então o desempenho do algoritmo ele vai depender
+[00:17:54.970 -> 00:18:02.810] diretamente do ajuste desses parâmetros, de uma forma que por exemplo se a taxa de evaporação
+[00:18:02.890 -> 00:18:13.130] ou a taxa de depósito de feromônio não estiver bem balanceada, esses parâmetros
+[00:18:13.130 -> 00:18:18.970] vai ter uma grande vantagem para o algoritmo. Se a evaporação, por exemplo, for muito baixa
+[00:18:18.970 -> 00:18:23.930] ou o reforço de feromônio for muito forte no início, esse algoritmo vai ficar preso
+[00:18:23.930 -> 00:18:32.410] em ótimos locais, ele vai ter uma estagnação e caso contrário, ele deixa a busca muito
+[00:18:32.410 -> 00:18:39.220] baixa. Um outro ponto é que ele tem uma menor literatura, então por ele ser um algoritmo
+[00:18:39.220 -> 00:18:46.180] menos popular do que, por exemplo, o PSO, do que o ACO, ele tem menos bibliotecas e
+[00:18:46.180 -> 00:18:52.580] menos estudos, fazendo com que quem quiser aplicar ele vai ter que desenvolver essas modelagens.
+[00:18:53.540 -> 00:19:01.700] Um outro ponto é a implementação variável, porque esse algoritmo não é pronto para uso,
+[00:19:01.780 -> 00:19:06.740] se você quiser usar ele, você vai ter que adaptar a mecânica do zero, de acordo com a sua situação,
+[00:19:06.740 -> 00:19:16.660] porque ela varia bastante. Eu vou comparar também o TCO com alguns outros algoritmos,
+[00:19:16.660 -> 00:19:27.140] com o PSO e com o ACO. Então, no mecanismo de comunicação, tanto o TCO quanto o ACO,
+[00:19:27.220 -> 00:19:35.860] eles usam da estigmergia, que nada mais é do que essa comunicação usando o ambiente. Então,
+[00:19:35.860 -> 00:19:41.620] a diferença é que o TCO usa uma matriz digital para depositar as marcas no espaço e o ACO
+[00:19:41.620 -> 00:19:48.740] deposita os feromones nas arestas de um grafo. O PSO tem uma comunicação direta,
+[00:19:48.740 -> 00:19:57.060] que os indivíduos vão comunicar suas velocidades, seu espaço e aí a troca vai ser baseada
+[00:19:57.060 -> 00:20:06.260] neles. É a presença de um líder. Então, tanto o TCO quanto o ACO têm um controle
+[00:20:06.260 -> 00:20:11.860] descentralizado, ou seja, eles não têm um líder ou alguma ferramenta para controlar os indivíduos,
+[00:20:11.860 -> 00:20:22.100] mas no PSO a gente tem o GBST, que as partículas vão sendo atraídas pelo GBST,
+[00:20:22.180 -> 00:20:28.180] e é uma melhor solução. Então, ele vai atraindo os indivíduos para aquele local.
+[00:20:29.580 -> 00:20:37.380] Mecanismo de busca. Então, tanto o TCO opera por meio de uma transição probabilística,
+[00:20:37.380 -> 00:20:44.700] que o ACO também usa um caminho probabilístico. A diferença é que o Cupim constrói a solução
+[00:20:44.700 -> 00:20:49.940] passo a passo, combinando uma informação heurística com esse acúmulo de marcas
+[00:20:50.500 -> 00:21:00.580] e o ACO faz o caminho probabilístico baseado numa aresta de gráficos. E o PSO tem uma abordagem
+[00:21:00.580 -> 00:21:06.860] muito diferente, que em vez de construir a solução do zero, as partículas vão se deslocando pelo
+[00:21:06.860 -> 00:21:16.140] espaço e atualizando a sua busca, sua velocidade e seu espaço. A comparação
+[00:21:16.300 -> 00:21:22.780] das aplicações. Então, o TCO é muito versátil para utilizações combinatórias em geral.
+[00:21:22.780 -> 00:21:31.740] Ele também é muito bom para problemas LPDifíceis, enquanto o PSO destaca problemas contínuos,
+[00:21:31.740 -> 00:21:38.860] e o ACO é especialista em problemas de caminhos e grafos, que é no caso do problema do
+[00:21:38.860 -> 00:21:48.600] Caxiro Viajante. Para concluir, a gente tem que o TCO é uma solução muito eficiente,
+[00:21:48.920 -> 00:21:54.680] utilizado em inteligência coletiva, e por ele ter ele utilizado a inteligência coletiva,
+[00:21:54.680 -> 00:22:00.840] ele tem um ponto muito forte, que é usar de agentes simples para resolver problemas mais
+[00:22:00.840 -> 00:22:07.240] complexos. E quando ele aplica a estigmergia do Cupim, o algoritmo usa o próprio ambiente
+[00:22:07.240 -> 00:22:11.880] para construir uma espécie de memória compartilhada, garantindo que a busca
+[00:22:11.880 -> 00:22:17.360] seja descentralizada. Isso faz ela ser muito resistente a falhas, porque os
+[00:22:17.840 -> 00:22:27.120] eles vão ser conduzidos pelo ambiente que eles mesmos construíram. Ele é uma ferramenta
+[00:22:27.120 -> 00:22:31.600] versátil, sendo utilizado para combinação aleatória e problemas LPDifíceis, para
+[00:22:31.600 -> 00:22:36.240] roteamento em redes de comunicação, para sistemas distribuídos, que não podem depender
+[00:22:36.240 -> 00:22:38.960] do ponto central do controle. E é isso, obrigado.

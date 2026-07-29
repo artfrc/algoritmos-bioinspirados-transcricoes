@@ -1,0 +1,332 @@
+Transcrição de: BAT - Breno, Wallace, João Caio e Lucas de Paula.mp4
+============================================================
+
+--- Texto completo ---
+
+E aí pessoal, beleza? Meu nome é Brandon Oliveira, hoje eu aqui com meu grupo composto pelo Alassi, o João Caio e o Lucas de Paula A gente vai falar um pouco sobre o algoritmo de morcegos, que foi desenvolvido em 2010 por um chinês pesquisador que estudava alguns algoritmos de enxame E a gente vai passar um pouco sobre a visão biológica, passar um pouco também sobre como ele transformou isso em uma visão computacional Quais são as regras e tudo mais E também falar de aplicação Então a apresentação está dividida em quatro partes Eu vou começar falando, depois o Alassi vai falar um pouco, depois o João Caio, depois o Lucas de Paula vai finalizar ele para a gente Então vamos falar um pouco da ecolocalização dos micromorcegos Então a gente não está falando exatamente de morcegos de qualquer tipo, a gente está falando mais sobre micromorcegos Porque os morcegos, em geral, nem todos eles têm uma ecolocalização muito boa Alguns maiores eles têm uma visão melhor, em noturno e tudo mais, e acaba que eles não precisam, não se adaptou a ecolocalização tão boa Mas agora falando um pouco sobre eles, basicamente o que eles fazem ali, num cenário totalmente escuro, é usar o sonner Eles fazem emissão de pulsos, eles vão produzir ondas sonoras de alta frequência, ou seja, tipo um grito extremamente alto, muito agudo Entre 25 e 100 kHz E aí esse som a gente nem consegue ouvir, o ser humano nem consegue ouvir E eles analisam o eco e o retorno que tem desse som Então o som vai viajando pelo ar, que como está na imagem, ele emite uma onda, vai passando aqui Quando ele bate no objeto, ele volta em forma de eco, retorno ali Quando ele bate ele num obstáculo, ou se não numa presa, num alimento dele E ele volta pro ouvido do morcego que consegue captar todos esses sons, que é super sensíveis E ele vai fazer esse processamento espacial, é como se ele tivesse o domínio ali, é como se ele tivesse enxergando tudo Então ele calcula o tempo que o som demorou pra voltar e a variação da onda ali pelo efeito Doppler E ele consegue entender a distância da presa, consegue entender se ela está voando ou não, se ela está parada Consegue entender a velocidade e consegue entender algumas coisas ali que é muito útil pra ele Então agora eu vou falar um pouco do mapamento pra otimização matemática Então a pergunta que fica é tipo, como que ele pegou essa caçada do morcego e transformou em computação? O que ele fez foi olhar pra posição do morcego no ar pra virar um vetor de solução Então é um vetor que tem a posição dele, X, Y, basicamente E cada morcego voando, ou seja, cada vetor ali, cada solução, cada morcego vai ser uma solução Vai ser uma resposta candidata do nosso problema E a frequência do som, que está aqui como F, ela é a taxa de oscilação do sinal sonoro emitido No caso é o tamanho do passo, digamos assim Quanto maior a frequência, mais rápido o diferente morcego vai se mover em espaço de busca O volume do som é o nosso critério de aceitação, intensidade sonora do pulso emitido basicamente Então assim, esse parâmetro ele decide se o algoritmo vai aceitar ou jogar fora uma nova solução que a gente encontrou E a gente tem a taxa de pulsos ali, ele é o gatilho da busca local basicamente Então de início o morcego vai fazer uma busca mais ampla, mais global E quando ele está perto de uma solução ótima, ou seja, perto de uma presa, ele vai refinar ali na busca local Então ele vai dar mais taxas de pulsos basicamente Vai controlar quando o morcego vai parar de voar longe, vai começar a procurar mais pertinho e ele vai emitir mais pulsos ali Então basicamente é isso aqui, tem abertura de solução, falta de escala de passo, mais, beleza E quais são as três regras de otimização desse algoritmo? A gente vai falar sobre senso de distância universal Então a gente vai meio que considerar ou fingir que os morcegos eles sabem a diferença entre o que é uma presa e o que é só um obstáculo Ele vai saber isso daí, isso aí não vai ser preocupação pra gente A segunda regra é a velocidade e a frequência ajustáveis aqui do problema Igual que eu falei, o morcego vai voar com velocidade VI e numa posição XI lá do espaço cartesiano, do plano cartesiano Então ele vai soltar a som numa frequência entre o mínimo e o máximo que a gente vai saberecer, como regra de projeto E conforme ele vai chegando perto de uma presa, ele vai ajustar a frequência desse pulso que ele está emitindo Ele vai ajustar a frequência e vai ou soltar mais pulsos por segundo No caso de ele chegar perto ele vai soltar mais pulsos por segundo, se ele estiver mais longe, menos E a terceira regra é o volume caindo Então quando o morcego está longe ele vai gritar mais alto pra conseguir explorar todo o ambiente que ele está Quando ele vai chegando perto de uma presa, a gente vai alterar o parâmetro de volume pra diminuir até o mínimo ali Pra não atordlar a caça, digamos assim, basicamente ele implementou isso no algoritmo também, esse esquema aí Então essa é a sacada do algoritmo mais ou menos ali pra gente começar de uma forma alto nível E agora o Alassi vai aprofundar um pouco mais nessa parte aí Valeu pessoal Boa tarde, boa noite professor, tudo bem? Aqui é o Alassi Beleza, vou continuar aqui agora Então a gente viu com o Brenna aí até onde o morcego real usa a equalização E como o Yang realizou isso em regra de comportamento Agora eu vou mostrar como é que essas ideias viram matemática de verdade As equações que fazem o enxame convergir pra um melhor solucion Na modelagem cada morcego vai representar uma unidade, movimento, coordenado Dentro do espaço de busca, ele tem dois atributos principais O primeiro é o vetor de posição, que é o xxi Que ele é simplesmente um ponto dentro do espaço de dimensões E esse ponto vira uma solução candidata pro nosso problema Ou seja, onde o morcego está representado está, ele representa uma possível resposta Segundo a qualidade dessa solução que a gente chama de aptidão Então cada morcego tem um valor dado pela função objetivo fxxi E quanto melhor esse valor, melhor vai ser a solução encontrada E o objetivo de todo o enxame é encontrar a posição ótima global, que é o x estrela O melhor ponto de todos Então aqui nessa figura aqui, a gente vê o encrate function, escrito aqui embaixo Que é uma função cheia de picos, bem difícil de otimizar E no gráfico tela de contorno, os 40 morcegos acabam todos se concentrando num único ponto O mínimo global Exatamente isso que a gente quer que aconteça Beleza E agora a gente tem uma dúvida aqui Como é que um morcego se move? A velocidade dele tira a magnitude e a direção do movimento a cada interação Ela é influenciada pela posição do líder atual No caso, se não me engano, o melhor morcego Então aqui a gente tem uma equação que tem três partes E cada uma tem seu papel A primeira é inércia, que é o VI anterior Ela vai preservar, a intenção de preservar o movimento que o morcego já vinha fazendo Então isso dá uma concidência O que significa isso? O morcego não vai mudar de direção de forma brusca e descontrolada A segunda é a atração, esse termo aqui, X, XI menos X estrela Basicamente é um vetor de diferença que puxa o morcego I na direção da melhor solução global Até agora encontrado Basicamente é a força que aproxima o morcego da presa E a terceira é a frequência, que é o FDI Ela é o fator escalar que vai determinar a intensidade dessa puxada em direção ao melhor resultado global Ela funciona como de forma dinanca, tamanho do pássaro Então quanto maior a frequência, maior vai ser o salto do morcego Aqui, falando em frequência, ela não vai ser algo fixo dentro aqui A cada passo que ela é gerada literalmente dentro de limites, no caso não sempre definidos Ela vai garantir a diversidade no enxame, porque os morcegos não façam todos o mesmo movimento Aqui a gente tem a equação da frequência Aqui a frequência de cada morcego vai ser sorteada, entre o mínimo e o máximo Usando essa variável beta, que é o número aleatório entre 0 e 1 Os valores típicos que o Young usou no artigo, que é F de minuto, se não me engano, quase é E F de máximo igual a 100 A outra que a gente tem aqui é a equação da posição Aqui no caso, essa daqui, ela vai ser com uma nova posição do morcego Ela é bastante intensiva, tem a posição anterior somada à velocidade que a gente acabou de atualizar Ela estava em um lugar, calculou a velocidade e vai se mover para a nova posição Tem um ponto importante aqui Como a frequência flutua a cada passo, os morcegos de um mesmo enxame dão saltos de tamanhos diferentes Então isso facilita uma exploração rápida do espaço de parâmetros Alguns exploram mais longe e alguns exploram de mais perto Beleza Agora a gente vai falar um pouco do mecanismo de busca local Randall Walk Mas aqui em cima eu esqueci de falar A gente utilizou a modelagem de frequência e passo Eu esqueci de falar aqui no site Beleza Então aqui a gente vai falar um pouquinho do mecanismo de busca local Randall Walk Que até agora nós falamos do movimento global Então um morcego voando em direção ao líder Mas tem um segundo mecanismo que é a busca local, ou como a gente chama aqui Como a gente colocou aqui no site de Randall Walk O que ele nada mais é que quando ele entra em ação Quando o enxame já localizou o x e c E começa a se concentrar, aí o algoritmo faz um refinamento fino ao redor das melhores soluções A gente tem que o gatilho, que é uma condição probabilística Então se um número for maior que a taxa de emissão de pulso, ri O morcego vai fazer essa busca na vizinhança das melhores soluções atuais Então aqui a gente tem essa equação aqui Essa busca dessa equação vai ficando assim em forma A gente pega uma solução boa, o xout E adiciona uma pequena perturbação dentro dela Então as componentes são xout, uma das melhores soluções escolhidas Que vai ser escolhida de forma aleatoriamente Essa variável e, esqueci o nome dela Um número atual entre menos 1 e 1 Que empurra a posição um pouquinho para o lado E o at, que é o volume médio Nossa agora eu esqueci Ah, vou lembrar É o volume médio de todos os morcegos Que vai controlar o tamanho desse ajuste, não me engano Que eu me lembro que eu tinha que dar estudado Ou seja, é como um morcego dar pequenos passos ao redor de um bom ponto Procurando algo ainda melhor ali perto No caso, beleza, vamos para o outro slide Que a gente vai falar um pouco da atenuação de volume Que no caso é o loadness Aqui a gente fecha com o volume, o loadness Na natureza um morcego diminui o volume dos pulsos Conforme se aproxima da presa E nesse algoritmo isso reduz a amplitude dos voos exploratórios Ou seja, os passos vão ficar cada vez menores A gente tem essa questão aqui do decaimento Que é bastante simples Que o volume novo é o volume anterior Multiplicado pelo fator A Que vai ficar entre 0 e 1 Geralmente 0,9 Ou 0,99 Como em São Fator menor que 1 O volume vai caindo a cada geração Até tende a 0 Isso tem duas consequências importantes aqui dentro A primeira é a aceitação elitista O algoritmo dos mostecercos é considerado elitista Uma nova solução só vai ser aceita se ela for melhor que a anterior Ou seja, se o f de x new for menor que o fx e For menor que o f de xing Então a gente tem essa segunda aqui que é o controle de amplitude Que como o volume médio vai multiplicar o passo de uma busca local Conforme ela vai tendendo a 0 A amplitude do passo também vai encolher Vai tende a diminuir Isso vai gerar refinamentos cada vez menores No começo o mostecerco vai dar grandes saltos Estoura E no final ele vai apenas fazer os seus ajustes finos Vai fazer os ajustes finos para travar na melhor resposta Então acho que da minha parte é isso Agora eu passo para o próximo message que é o João Caio Muito obrigado Beleza, então o Alassi mostrou como o volume diminui conforme o morcego se aproxima da presa Agora eu vou mostrar para vocês o movimento oposto mas que acontece ao mesmo tempo Que é a nossa taxa de pulso A ideia aqui é muito intuitiva Então quando o morcego detecta que está chegando perto da presa Ele começa a emitir os pulsos de sonar muito mais rápido Para conseguir as atualizações espaciais de uma forma muito mais frequente e precisa No nosso algoritmo isso é modelado por essa equação de atualização aqui Um detalhe importante nessa fórmula é que o nosso R0 não é o valor inicial da taxa Ele é o nosso teto, é o valor máximo que a taxa pode atingir Aqui quando t é igual a zero o coxete inteiro vai valer zero Então a taxa começa lá de baixo Conforme as nossas iterações aumentam e o t tende ao infinito aquele termo exponencial vai a zero E a taxa sobe assintoticamente até o R0 E a gente tem aqui também o parâmetro gama que geralmente é 0.1 E é ele que controla a velocidade dessa subida O efeito prático disso é que conforme os morcegos eles refinam a busca Em volta das melhores soluções essa taxa de pulso vai aumentando E isso altera diretamente a probabilidade do algoritmo disparar as perturbações locais E é exatamente esse mecanismo que conecta com o nosso próximo slide E é aqui que está a grande sacada do nosso algoritmo Ele gerencia sozinho e de forma orgânica a transição entre explorar e explotar E ele faz isso só pela interação entre volume e a taxa de pulso que a gente acabou de ver Na fase inicial que há de exploração o volume fica alto e a taxa de pulso baixa Os morcegos vão voar de forma bem dispersa pelo local E como o volume está alto o algoritmo aceita novas soluções com muito mais facilidade O que vai incentivar a busca global Já na fase avançada a de explotação é ao contrário O volume está baixo e a taxa de pulso está alta E é aqui onde a busca local só é ativada quando o range é maior do que o ri Então quando esse ri sobe lá para o teto na fase de explotação Fica muito mais difícil dessa condição ser satisfeita Então o nosso random walk é acionado com muito menos frequência A busca local vai acontecer menos e o enxame vai se consolidando e se estabilizando em cima dos ótimos A gente consegue ver isso na nossa figura São 25 morcegos virtuais ao longo de 20 iterações Repare aqui como eles começam espalhados e vão convergindo e se concentrando naquele ponto que é justamente o mínimo da nossa função Agora que a gente entendeu a intuição eu vou mostrar para vocês como isso vira código Primeiro vem a inicialização A gente define a função objetivo que quer minimizar Cria a população de morcegos com posições e velocidades aleatórias Inicializa os três parâmetros que a gente já discutiu As frequências, as taxas de pulso e os volumes Aí a gente avalia a aptidão de todos e guarda quem é o melhor morcego global Depois começa o loop principal que roda enquanto não atingir o número máximo de iterações E dentro dele para cada morcego acontecem três coisas em sequência Primeiro atualiza a frequência de forma aleatória dentro dos limites Depois a gente usa essa frequência para atualizar a velocidade Sempre puxando o morcego na direção do melhor global E por fim a gente gera uma posição temporária que é a posição antiga mais essa nova velocidade Aqui é onde as decisões acontecem Essa é a parte mais importante desse algoritmo Primeiro é aquela condição que a gente viu Se o range for maior que o ri, o algoritmo faz a busca local Então ele vai escolher uma das melhores soluções atuais e gera uma solução refinada bem pertinho dela Depois, independente disso, ele gera uma solução voando aleatoriamente por esse espaço Aí vem o filtro de aceitação que tem duas condições ao mesmo tempo A solução nova só é aceita se o range for menor que o volume ai E ao mesmo tempo se ela for realmente melhor que a anterior Então ela precisa ser melhor e passar no critério probabilístico do volume Se a solução for aceita, é aqui que o ciclo vai se fechar A taxa de pulso ri vai aumentar e o volume ai vai diminuir Então é exatamente aquele movimento de aproximação da presa que eu e o Alassi comentamos No final ela vai ranquear todos os morcegos e utilizar o melhor global e esse loop vai se repetir E pra deixar mais visual, esse fluxograma resume o controle do algoritmo Que equilibra a velocidade de convergência com as decisões probabilísticas de aceitação Então aqui basicamente a gente tem três blocos O primeiro é a inicialização que configura a população, as velocidades e os estados internos O volume e a taxa de pulso O segundo é o movimento global, que modula a velocidade e a posição Usando aquela frequência que flutua a cada iteração E o terceiro é o filtro local e a nossa aceitação Aqui o algoritmo vai avaliar a vizinhança usando a taxa de pulso E é aqui que ele decide se aceita a solução com base no volume e na aptidão Então olhando aqui o diagrama da pra ver o ciclo fechado Inicia o enxame, atualiza frequência e velocidade Testa se o range é maior que ri e se for faz a busca global E aí ele decide se aceita a solução e depois ele volta pro início do loop até convergir Olá, todos, meu nome é Lucas e pra fechar nossa apresentação eu vou falar com vocês dos dois últimos modos A análise crítica e a aplicações práticas Nesse momento, depois de vermos todas essas fórmulas, podemos nos perguntar Por que escolher o algoritmo do morcego em vez dos outros? Por isso a gente vai apresentar três grandes estruturas da arquitetura Primeiro, a convergência acelerada, que ao contrário dos algoritmos genéticos Que dependem de consideramentos complexos como os close overs O algoritmo do morcego atualiza suas posições diretamente em ter a melhor solução global de forma muito mais rápida Segundo, ele consegue uma busca local incorporada Como o João explicou, a própria variação do loop funciona com um refinamento natural Então nós não precisamos incorporar um segundo algoritmo de ingrediente só pra fazer a busca fina O próprio morcego faz isso só pra se margar da presa E por fim, a gente tem que dar sincronização entre diferentes parâmetros O morcego traz uma transição de fase e exploração, que é o voo disperso Para a explotação que é o foco no algoritmo de forma automática, guiada pela física do som É um comportamento muito similar ao simulated analim, mas ocorre de forma orgânica e adaptável Bom, começando aqui, no entanto, o algoritmo de morcegos original tem suas limitações A principal delas é que o ótimo local se atacha de caimento do volume Porque o nosso fator alfa, por muito rápida e por problemas altamente complexos e ultimodais O enxame perde a diversidade cedo demais e fica preso em um vale, que não é a solução ideal Para a corrupção, a comunidade científica desenvolveu variantes de sucesso Temos o algoritmo do morcego caótico, que é a troca de aleatoriedade simples por mapas matemáticos caóticos Garantindo uma barredura muito mais rica no espaço Temos os algoritmos vípros, sendo o mais famoso o BEA-PSO Que une a força da busca global do partial swarm com a agilidade de busca dos locais dos morcegos E também temos o algoritmo binário E essencialmente, para quando não estamos ligando com números contínuos Mas sim para decisões discretas, como o roteamento de redes ou a seleção de variáveis Mas onde toda essa biologia e matemática se aplica no mundo real? A resposta é na solução de problemas NP difíceis e desafios complexos de engenharia Descaçamos três gandeares A primeira delas é a otimização estrutural Ele é usado para desenhar treliças mecânicas e até perfis de asas aeronáuticas Buscando menor peso ou maior resistência Um exemplo aqui são essas imagens aqui Que é o clássico design de antenas e a atimação de redes para garantir a melhor padrão de radiação eletromagnética Na computação, Lebrino já associou-se de hiperparâmbulos Então o algoritmo consegue otimizar pesos com redes neurais profundas de forma muito eficiente Na infraestrutura, ele é aplicado em redes de energia A tecnologia fazendo a alocação de inteligência de determinado Instruição mais econômica e estável de gritos elétricos Chegando ao nosso último modo O que queremos que vocês armem dessa apresentação hoje É que o algoritmo de morcego é um exemplo de poder de engenharia coletiva Nossos principais aprendizados resumem a três pilares A primeira delas é a mecânica integrada Isso significa que é bonito ver como o fenômeno biológico de supervivência A ecolocalização foi abstraída pela matemática A segunda delas é a simplicidade de código Para nossos desenvolvedores é um algoritmo muito fácil de codificar E também é um pouco versátil para tipos de problemas Que exigem pouco ajuste inicial de parâmetros A segunda delas é a referência no foco A alocação elegante entre o som e o volume Garante que o exemplo explore o todo, mas não perca o foco no detalhe Com isso, a gente encerra a nossa exposição sobre o algoritmo de morcego Muito obrigado a todos pela atenção
+
+--- Transcrição com marcação de tempo ---
+
+[00:00:00.140 -> 00:00:07.140] E aí pessoal, beleza? Meu nome é Brandon Oliveira, hoje eu aqui com meu grupo composto pelo Alassi, o João Caio e o Lucas de Paula
+[00:00:07.140 -> 00:00:19.140] A gente vai falar um pouco sobre o algoritmo de morcegos, que foi desenvolvido em 2010 por um chinês pesquisador que estudava alguns algoritmos de enxame
+[00:00:19.140 -> 00:00:26.140] E a gente vai passar um pouco sobre a visão biológica, passar um pouco também sobre como ele transformou isso em uma visão computacional
+[00:00:26.140 -> 00:00:28.140] Quais são as regras e tudo mais
+[00:00:28.140 -> 00:00:30.140] E também falar de aplicação
+[00:00:30.140 -> 00:00:35.680] Então a apresentação está dividida em quatro partes
+[00:00:35.680 -> 00:00:41.680] Eu vou começar falando, depois o Alassi vai falar um pouco, depois o João Caio, depois o Lucas de Paula vai finalizar ele para a gente
+[00:00:41.680 -> 00:00:45.680] Então vamos falar um pouco da ecolocalização dos micromorcegos
+[00:00:45.680 -> 00:00:51.680] Então a gente não está falando exatamente de morcegos de qualquer tipo, a gente está falando mais sobre micromorcegos
+[00:00:52.680 -> 00:00:57.680] Porque os morcegos, em geral, nem todos eles têm uma ecolocalização muito boa
+[00:00:57.680 -> 00:01:08.680] Alguns maiores eles têm uma visão melhor, em noturno e tudo mais, e acaba que eles não precisam, não se adaptou a ecolocalização tão boa
+[00:01:08.680 -> 00:01:18.680] Mas agora falando um pouco sobre eles, basicamente o que eles fazem ali, num cenário totalmente escuro, é usar o sonner
+[00:01:18.680 -> 00:01:31.680] Eles fazem emissão de pulsos, eles vão produzir ondas sonoras de alta frequência, ou seja, tipo um grito extremamente alto, muito agudo
+[00:01:31.680 -> 00:01:35.680] Entre 25 e 100 kHz
+[00:01:35.680 -> 00:01:41.680] E aí esse som a gente nem consegue ouvir, o ser humano nem consegue ouvir
+[00:01:41.680 -> 00:01:45.680] E eles analisam o eco e o retorno que tem desse som
+[00:01:45.680 -> 00:01:51.680] Então o som vai viajando pelo ar, que como está na imagem, ele emite uma onda, vai passando aqui
+[00:01:51.680 -> 00:01:55.680] Quando ele bate no objeto, ele volta em forma de eco, retorno ali
+[00:01:55.680 -> 00:02:01.680] Quando ele bate ele num obstáculo, ou se não numa presa, num alimento dele
+[00:02:01.680 -> 00:02:08.680] E ele volta pro ouvido do morcego que consegue captar todos esses sons, que é super sensíveis
+[00:02:08.680 -> 00:02:16.090] E ele vai fazer esse processamento espacial, é como se ele tivesse o domínio ali, é como se ele tivesse enxergando tudo
+[00:02:16.090 -> 00:02:22.090] Então ele calcula o tempo que o som demorou pra voltar e a variação da onda ali pelo efeito Doppler
+[00:02:22.090 -> 00:02:28.090] E ele consegue entender a distância da presa, consegue entender se ela está voando ou não, se ela está parada
+[00:02:28.090 -> 00:02:32.090] Consegue entender a velocidade e consegue entender algumas coisas ali que é muito útil pra ele
+[00:02:35.090 -> 00:02:38.090] Então agora eu vou falar um pouco do mapamento pra otimização matemática
+[00:02:38.090 -> 00:02:44.090] Então a pergunta que fica é tipo, como que ele pegou essa caçada do morcego e transformou em computação?
+[00:02:44.090 -> 00:02:50.090] O que ele fez foi olhar pra posição do morcego no ar pra virar um vetor de solução
+[00:02:50.090 -> 00:02:54.090] Então é um vetor que tem a posição dele, X, Y, basicamente
+[00:02:54.090 -> 00:03:03.090] E cada morcego voando, ou seja, cada vetor ali, cada solução, cada morcego vai ser uma solução
+[00:03:03.090 -> 00:03:06.090] Vai ser uma resposta candidata do nosso problema
+[00:03:07.090 -> 00:03:15.090] E a frequência do som, que está aqui como F, ela é a taxa de oscilação do sinal sonoro emitido
+[00:03:15.090 -> 00:03:17.090] No caso é o tamanho do passo, digamos assim
+[00:03:17.090 -> 00:03:22.090] Quanto maior a frequência, mais rápido o diferente morcego vai se mover em espaço de busca
+[00:03:22.090 -> 00:03:32.090] O volume do som é o nosso critério de aceitação, intensidade sonora do pulso emitido basicamente
+[00:03:32.090 -> 00:03:38.090] Então assim, esse parâmetro ele decide se o algoritmo vai aceitar ou jogar fora uma nova solução que a gente encontrou
+[00:03:38.090 -> 00:03:44.090] E a gente tem a taxa de pulsos ali, ele é o gatilho da busca local basicamente
+[00:03:44.090 -> 00:03:49.090] Então de início o morcego vai fazer uma busca mais ampla, mais global
+[00:03:49.090 -> 00:03:56.090] E quando ele está perto de uma solução ótima, ou seja, perto de uma presa, ele vai refinar ali na busca local
+[00:03:56.090 -> 00:03:59.090] Então ele vai dar mais taxas de pulsos basicamente
+[00:03:59.090 -> 00:04:08.090] Vai controlar quando o morcego vai parar de voar longe, vai começar a procurar mais pertinho e ele vai emitir mais pulsos ali
+[00:04:10.090 -> 00:04:15.090] Então basicamente é isso aqui, tem abertura de solução, falta de escala de passo, mais, beleza
+[00:04:18.090 -> 00:04:21.090] E quais são as três regras de otimização desse algoritmo?
+[00:04:21.090 -> 00:04:25.090] A gente vai falar sobre senso de distância universal
+[00:04:25.090 -> 00:04:33.090] Então a gente vai meio que considerar ou fingir que os morcegos eles sabem a diferença entre o que é uma presa e o que é só um obstáculo
+[00:04:33.090 -> 00:04:37.090] Ele vai saber isso daí, isso aí não vai ser preocupação pra gente
+[00:04:37.090 -> 00:04:42.090] A segunda regra é a velocidade e a frequência ajustáveis aqui do problema
+[00:04:42.090 -> 00:04:52.090] Igual que eu falei, o morcego vai voar com velocidade VI e numa posição XI lá do espaço cartesiano, do plano cartesiano
+[00:04:52.090 -> 00:05:01.090] Então ele vai soltar a som numa frequência entre o mínimo e o máximo que a gente vai saberecer, como regra de projeto
+[00:05:01.090 -> 00:05:08.090] E conforme ele vai chegando perto de uma presa, ele vai ajustar a frequência desse pulso que ele está emitindo
+[00:05:08.090 -> 00:05:12.090] Ele vai ajustar a frequência e vai ou soltar mais pulsos por segundo
+[00:05:12.090 -> 00:05:17.090] No caso de ele chegar perto ele vai soltar mais pulsos por segundo, se ele estiver mais longe, menos
+[00:05:17.090 -> 00:05:20.090] E a terceira regra é o volume caindo
+[00:05:20.090 -> 00:05:26.090] Então quando o morcego está longe ele vai gritar mais alto pra conseguir explorar todo o ambiente que ele está
+[00:05:26.090 -> 00:05:34.090] Quando ele vai chegando perto de uma presa, a gente vai alterar o parâmetro de volume pra diminuir até o mínimo ali
+[00:05:34.090 -> 00:05:42.090] Pra não atordlar a caça, digamos assim, basicamente ele implementou isso no algoritmo também, esse esquema aí
+[00:05:42.090 -> 00:05:48.090] Então essa é a sacada do algoritmo mais ou menos ali pra gente começar de uma forma alto nível
+[00:05:48.090 -> 00:05:55.090] E agora o Alassi vai aprofundar um pouco mais nessa parte aí
+[00:05:55.090 -> 00:06:03.460] Valeu pessoal
+[00:06:03.460 -> 00:06:06.460] Boa tarde, boa noite professor, tudo bem? Aqui é o Alassi
+[00:06:06.460 -> 00:06:10.460] Beleza, vou continuar aqui agora
+[00:06:10.460 -> 00:06:17.460] Então a gente viu com o Brenna aí até onde o morcego real usa a equalização
+[00:06:17.460 -> 00:06:22.460] E como o Yang realizou isso em regra de comportamento
+[00:06:22.460 -> 00:06:29.460] Agora eu vou mostrar como é que essas ideias viram matemática de verdade
+[00:06:29.460 -> 00:06:35.460] As equações que fazem o enxame convergir pra um melhor solucion
+[00:06:35.460 -> 00:06:44.460] Na modelagem cada morcego vai representar uma unidade, movimento, coordenado
+[00:06:44.460 -> 00:06:49.460] Dentro do espaço de busca, ele tem dois atributos principais
+[00:06:49.460 -> 00:06:55.460] O primeiro é o vetor de posição, que é o xxi
+[00:06:55.460 -> 00:07:00.460] Que ele é simplesmente um ponto dentro do espaço de dimensões
+[00:07:00.460 -> 00:07:04.460] E esse ponto vira uma solução candidata pro nosso problema
+[00:07:04.460 -> 00:07:12.460] Ou seja, onde o morcego está representado está, ele representa uma possível resposta
+[00:07:12.460 -> 00:07:17.460] Segundo a qualidade dessa solução que a gente chama de aptidão
+[00:07:17.460 -> 00:07:23.460] Então cada morcego tem um valor dado pela função objetivo fxxi
+[00:07:23.460 -> 00:07:29.460] E quanto melhor esse valor, melhor vai ser a solução encontrada
+[00:07:29.460 -> 00:07:35.460] E o objetivo de todo o enxame é encontrar a posição ótima global, que é o x estrela
+[00:07:35.460 -> 00:07:37.460] O melhor ponto de todos
+[00:07:38.460 -> 00:07:45.460] Então aqui nessa figura aqui, a gente vê o encrate function, escrito aqui embaixo
+[00:07:45.460 -> 00:07:50.460] Que é uma função cheia de picos, bem difícil de otimizar
+[00:07:50.460 -> 00:07:58.460] E no gráfico tela de contorno, os 40 morcegos acabam todos se concentrando num único ponto
+[00:07:58.460 -> 00:08:02.460] O mínimo global
+[00:08:02.460 -> 00:08:08.460] Exatamente isso que a gente quer que aconteça
+[00:08:08.460 -> 00:08:12.370] Beleza
+[00:08:12.370 -> 00:08:16.370] E agora a gente tem uma dúvida aqui
+[00:08:16.370 -> 00:08:19.370] Como é que um morcego se move?
+[00:08:19.370 -> 00:08:27.370] A velocidade dele tira a magnitude e a direção do movimento a cada interação
+[00:08:27.370 -> 00:08:32.370] Ela é influenciada pela posição do líder atual
+[00:08:32.370 -> 00:08:36.370] No caso, se não me engano, o melhor morcego
+[00:08:36.370 -> 00:08:45.090] Então aqui a gente tem uma equação que tem três partes
+[00:08:45.090 -> 00:08:47.090] E cada uma tem seu papel
+[00:08:47.090 -> 00:08:51.090] A primeira é inércia, que é o VI anterior
+[00:08:51.090 -> 00:08:56.090] Ela vai preservar, a intenção de preservar o movimento que o morcego já vinha fazendo
+[00:08:56.090 -> 00:09:01.090] Então isso dá uma concidência
+[00:09:01.090 -> 00:09:02.090] O que significa isso?
+[00:09:02.090 -> 00:09:07.090] O morcego não vai mudar de direção de forma brusca e descontrolada
+[00:09:07.090 -> 00:09:15.090] A segunda é a atração, esse termo aqui, X, XI menos X estrela
+[00:09:15.090 -> 00:09:23.090] Basicamente é um vetor de diferença que puxa o morcego I na direção da melhor solução global
+[00:09:23.090 -> 00:09:25.090] Até agora encontrado
+[00:09:25.090 -> 00:09:31.090] Basicamente é a força que aproxima o morcego da presa
+[00:09:31.090 -> 00:09:34.090] E a terceira é a frequência, que é o FDI
+[00:09:34.090 -> 00:09:44.090] Ela é o fator escalar que vai determinar a intensidade dessa puxada em direção ao melhor resultado global
+[00:09:44.090 -> 00:09:50.090] Ela funciona como de forma dinanca, tamanho do pássaro
+[00:09:50.090 -> 00:10:01.370] Então quanto maior a frequência, maior vai ser o salto do morcego
+[00:10:01.370 -> 00:10:19.280] Aqui, falando em frequência, ela não vai ser algo fixo dentro aqui
+[00:10:19.280 -> 00:10:25.280] A cada passo que ela é gerada literalmente dentro de limites, no caso não sempre definidos
+[00:10:25.280 -> 00:10:37.280] Ela vai garantir a diversidade no enxame, porque os morcegos não façam todos o mesmo movimento
+[00:10:37.280 -> 00:10:44.280] Aqui a gente tem a equação da frequência
+[00:10:44.280 -> 00:10:49.280] Aqui a frequência de cada morcego vai ser sorteada, entre o mínimo e o máximo
+[00:10:49.280 -> 00:10:56.280] Usando essa variável beta, que é o número aleatório entre 0 e 1
+[00:10:56.280 -> 00:11:08.280] Os valores típicos que o Young usou no artigo, que é F de minuto, se não me engano, quase é
+[00:11:08.280 -> 00:11:11.280] E F de máximo igual a 100
+[00:11:11.280 -> 00:11:17.280] A outra que a gente tem aqui é a equação da posição
+[00:11:17.280 -> 00:11:27.280] Aqui no caso, essa daqui, ela vai ser com uma nova posição do morcego
+[00:11:27.280 -> 00:11:33.280] Ela é bastante intensiva, tem a posição anterior somada à velocidade que a gente acabou de atualizar
+[00:11:33.280 -> 00:11:40.280] Ela estava em um lugar, calculou a velocidade e vai se mover para a nova posição
+[00:11:41.280 -> 00:11:44.280] Tem um ponto importante aqui
+[00:11:44.280 -> 00:11:53.280] Como a frequência flutua a cada passo, os morcegos de um mesmo enxame dão saltos de tamanhos diferentes
+[00:11:53.280 -> 00:11:58.280] Então isso facilita uma exploração rápida do espaço de parâmetros
+[00:11:58.280 -> 00:12:05.280] Alguns exploram mais longe e alguns exploram de mais perto
+[00:12:05.280 -> 00:12:08.280] Beleza
+[00:12:08.280 -> 00:12:16.280] Agora a gente vai falar um pouco do mecanismo de busca local Randall Walk
+[00:12:16.280 -> 00:12:19.280] Mas aqui em cima eu esqueci de falar
+[00:12:19.280 -> 00:12:30.280] A gente utilizou a modelagem de frequência e passo
+[00:12:30.280 -> 00:12:33.280] Eu esqueci de falar aqui no site
+[00:12:33.280 -> 00:12:35.280] Beleza
+[00:12:35.280 -> 00:12:41.280] Então aqui a gente vai falar um pouquinho do mecanismo de busca local Randall Walk
+[00:12:41.280 -> 00:12:45.280] Que até agora nós falamos do movimento global
+[00:12:45.280 -> 00:12:51.280] Então um morcego voando em direção ao líder
+[00:12:51.280 -> 00:12:55.280] Mas tem um segundo mecanismo que é a busca local, ou como a gente chama aqui
+[00:12:55.280 -> 00:12:59.280] Como a gente colocou aqui no site de Randall Walk
+[00:12:59.280 -> 00:13:03.280] O que ele nada mais é que quando ele entra em ação
+[00:13:03.280 -> 00:13:06.280] Quando o enxame já localizou o x e c
+[00:13:06.280 -> 00:13:14.280] E começa a se concentrar, aí o algoritmo faz um refinamento fino ao redor das melhores soluções
+[00:13:14.280 -> 00:13:22.280] A gente tem que o gatilho, que é uma condição probabilística
+[00:13:22.280 -> 00:13:27.280] Então se um número for maior que a taxa de emissão de pulso, ri
+[00:13:27.280 -> 00:13:37.280] O morcego vai fazer essa busca na vizinhança das melhores soluções atuais
+[00:13:37.280 -> 00:13:42.280] Então aqui a gente tem essa equação aqui
+[00:13:42.280 -> 00:13:48.750] Essa busca dessa equação vai ficando assim em forma
+[00:13:48.750 -> 00:13:51.750] A gente pega uma solução boa, o xout
+[00:13:51.750 -> 00:13:55.750] E adiciona uma pequena perturbação dentro dela
+[00:13:55.750 -> 00:13:59.750] Então as componentes são xout, uma das melhores soluções escolhidas
+[00:13:59.750 -> 00:14:02.750] Que vai ser escolhida de forma aleatoriamente
+[00:14:02.750 -> 00:14:05.750] Essa variável e, esqueci o nome dela
+[00:14:05.750 -> 00:14:08.750] Um número atual entre menos 1 e 1
+[00:14:08.750 -> 00:14:11.750] Que empurra a posição um pouquinho para o lado
+[00:14:11.750 -> 00:14:16.750] E o at, que é o volume médio
+[00:14:16.750 -> 00:14:18.750] Nossa agora eu esqueci
+[00:14:18.750 -> 00:14:20.750] Ah, vou lembrar
+[00:14:20.750 -> 00:14:26.750] É o volume médio de todos os morcegos
+[00:14:26.750 -> 00:14:30.750] Que vai controlar o tamanho desse ajuste, não me engano
+[00:14:30.750 -> 00:14:33.750] Que eu me lembro que eu tinha que dar estudado
+[00:14:33.750 -> 00:14:40.750] Ou seja, é como um morcego dar pequenos passos ao redor de um bom ponto
+[00:14:40.750 -> 00:14:45.750] Procurando algo ainda melhor ali perto
+[00:14:45.750 -> 00:14:51.320] No caso, beleza, vamos para o outro slide
+[00:14:51.320 -> 00:14:55.320] Que a gente vai falar um pouco da atenuação de volume
+[00:14:55.320 -> 00:14:57.320] Que no caso é o loadness
+[00:14:57.320 -> 00:15:00.320] Aqui a gente fecha com o volume, o loadness
+[00:15:00.320 -> 00:15:04.320] Na natureza um morcego diminui o volume dos pulsos
+[00:15:04.320 -> 00:15:07.320] Conforme se aproxima da presa
+[00:15:07.320 -> 00:15:14.320] E nesse algoritmo isso reduz a amplitude dos voos exploratórios
+[00:15:14.320 -> 00:15:19.320] Ou seja, os passos vão ficar cada vez menores
+[00:15:19.320 -> 00:15:23.320] A gente tem essa questão aqui do decaimento
+[00:15:23.320 -> 00:15:26.320] Que é bastante simples
+[00:15:26.320 -> 00:15:31.320] Que o volume novo é o volume anterior
+[00:15:31.320 -> 00:15:34.320] Multiplicado pelo fator A
+[00:15:34.320 -> 00:15:37.320] Que vai ficar entre 0 e 1
+[00:15:37.320 -> 00:15:41.320] Geralmente 0,9
+[00:15:41.320 -> 00:15:44.320] Ou 0,99
+[00:15:44.320 -> 00:15:47.320] Como em São Fator menor que 1
+[00:15:47.320 -> 00:15:50.320] O volume vai caindo a cada geração
+[00:15:50.320 -> 00:15:53.320] Até tende a 0
+[00:15:53.320 -> 00:15:58.320] Isso tem duas consequências importantes aqui dentro
+[00:15:58.320 -> 00:16:01.320] A primeira é a aceitação elitista
+[00:16:01.320 -> 00:16:07.320] O algoritmo dos mostecercos é considerado elitista
+[00:16:07.320 -> 00:16:12.320] Uma nova solução só vai ser aceita se ela for melhor que a anterior
+[00:16:12.320 -> 00:16:17.320] Ou seja, se o f de x new for menor que o fx e
+[00:16:17.320 -> 00:16:21.320] For menor que o f de xing
+[00:16:21.320 -> 00:16:29.320] Então a gente tem essa segunda aqui que é o controle de amplitude
+[00:16:29.320 -> 00:16:36.320] Que como o volume médio vai multiplicar o passo de uma busca local
+[00:16:36.320 -> 00:16:39.320] Conforme ela vai tendendo a 0
+[00:16:39.320 -> 00:16:43.320] A amplitude do passo também vai encolher
+[00:16:43.320 -> 00:16:46.320] Vai tende a diminuir
+[00:16:46.320 -> 00:16:50.320] Isso vai gerar refinamentos cada vez menores
+[00:16:50.320 -> 00:16:54.320] No começo o mostecerco vai dar grandes saltos
+[00:16:54.320 -> 00:16:57.320] Estoura
+[00:16:57.320 -> 00:17:02.320] E no final ele vai apenas fazer os seus ajustes finos
+[00:17:02.320 -> 00:17:07.320] Vai fazer os ajustes finos para travar na melhor resposta
+[00:17:07.320 -> 00:17:10.320] Então acho que da minha parte é isso
+[00:17:10.320 -> 00:17:13.320] Agora eu passo para o próximo message que é o João Caio
+[00:17:13.320 -> 00:17:15.320] Muito obrigado
+[00:17:15.320 -> 00:17:24.990] Beleza, então o Alassi mostrou como o volume diminui conforme o morcego se aproxima da presa
+[00:17:24.990 -> 00:17:28.990] Agora eu vou mostrar para vocês o movimento oposto mas que acontece ao mesmo tempo
+[00:17:28.990 -> 00:17:30.990] Que é a nossa taxa de pulso
+[00:17:30.990 -> 00:17:32.990] A ideia aqui é muito intuitiva
+[00:17:32.990 -> 00:17:36.990] Então quando o morcego detecta que está chegando perto da presa
+[00:17:36.990 -> 00:17:39.990] Ele começa a emitir os pulsos de sonar muito mais rápido
+[00:17:39.990 -> 00:17:44.990] Para conseguir as atualizações espaciais de uma forma muito mais frequente e precisa
+[00:17:44.990 -> 00:17:48.990] No nosso algoritmo isso é modelado por essa equação de atualização aqui
+[00:17:48.990 -> 00:17:55.990] Um detalhe importante nessa fórmula é que o nosso R0 não é o valor inicial da taxa
+[00:17:55.990 -> 00:18:00.990] Ele é o nosso teto, é o valor máximo que a taxa pode atingir
+[00:18:00.990 -> 00:18:05.990] Aqui quando t é igual a zero o coxete inteiro vai valer zero
+[00:18:05.990 -> 00:18:08.990] Então a taxa começa lá de baixo
+[00:18:08.990 -> 00:18:16.990] Conforme as nossas iterações aumentam e o t tende ao infinito aquele termo exponencial vai a zero
+[00:18:16.990 -> 00:18:21.990] E a taxa sobe assintoticamente até o R0
+[00:18:21.990 -> 00:18:27.990] E a gente tem aqui também o parâmetro gama que geralmente é 0.1
+[00:18:27.990 -> 00:18:30.990] E é ele que controla a velocidade dessa subida
+[00:18:30.990 -> 00:18:36.990] O efeito prático disso é que conforme os morcegos eles refinam a busca
+[00:18:36.990 -> 00:18:41.990] Em volta das melhores soluções essa taxa de pulso vai aumentando
+[00:18:41.990 -> 00:18:47.990] E isso altera diretamente a probabilidade do algoritmo disparar as perturbações locais
+[00:18:47.990 -> 00:18:52.990] E é exatamente esse mecanismo que conecta com o nosso próximo slide
+[00:18:52.990 -> 00:18:55.990] E é aqui que está a grande sacada do nosso algoritmo
+[00:18:55.990 -> 00:19:00.990] Ele gerencia sozinho e de forma orgânica a transição entre explorar e explotar
+[00:19:00.990 -> 00:19:06.990] E ele faz isso só pela interação entre volume e a taxa de pulso que a gente acabou de ver
+[00:19:06.990 -> 00:19:11.990] Na fase inicial que há de exploração o volume fica alto e a taxa de pulso baixa
+[00:19:11.990 -> 00:19:17.990] Os morcegos vão voar de forma bem dispersa pelo local
+[00:19:17.990 -> 00:19:23.990] E como o volume está alto o algoritmo aceita novas soluções com muito mais facilidade
+[00:19:23.990 -> 00:19:26.990] O que vai incentivar a busca global
+[00:19:26.990 -> 00:19:29.990] Já na fase avançada a de explotação é ao contrário
+[00:19:29.990 -> 00:19:32.990] O volume está baixo e a taxa de pulso está alta
+[00:19:32.990 -> 00:19:39.990] E é aqui onde a busca local só é ativada quando o range é maior do que o ri
+[00:19:39.990 -> 00:19:43.990] Então quando esse ri sobe lá para o teto na fase de explotação
+[00:19:43.990 -> 00:19:46.990] Fica muito mais difícil dessa condição ser satisfeita
+[00:19:46.990 -> 00:19:51.990] Então o nosso random walk é acionado com muito menos frequência
+[00:19:51.990 -> 00:19:58.990] A busca local vai acontecer menos e o enxame vai se consolidando e se estabilizando em cima dos ótimos
+[00:19:58.990 -> 00:20:01.990] A gente consegue ver isso na nossa figura
+[00:20:01.990 -> 00:20:05.990] São 25 morcegos virtuais ao longo de 20 iterações
+[00:20:05.990 -> 00:20:14.990] Repare aqui como eles começam espalhados e vão convergindo e se concentrando naquele ponto que é justamente o mínimo da nossa função
+[00:20:14.990 -> 00:20:19.990] Agora que a gente entendeu a intuição eu vou mostrar para vocês como isso vira código
+[00:20:19.990 -> 00:20:21.990] Primeiro vem a inicialização
+[00:20:21.990 -> 00:20:24.990] A gente define a função objetivo que quer minimizar
+[00:20:24.990 -> 00:20:28.990] Cria a população de morcegos com posições e velocidades aleatórias
+[00:20:28.990 -> 00:20:31.990] Inicializa os três parâmetros que a gente já discutiu
+[00:20:31.990 -> 00:20:34.990] As frequências, as taxas de pulso e os volumes
+[00:20:34.990 -> 00:20:39.990] Aí a gente avalia a aptidão de todos e guarda quem é o melhor morcego global
+[00:20:39.990 -> 00:20:44.990] Depois começa o loop principal que roda enquanto não atingir o número máximo de iterações
+[00:20:44.990 -> 00:20:48.990] E dentro dele para cada morcego acontecem três coisas em sequência
+[00:20:48.990 -> 00:20:52.990] Primeiro atualiza a frequência de forma aleatória dentro dos limites
+[00:20:52.990 -> 00:20:56.990] Depois a gente usa essa frequência para atualizar a velocidade
+[00:20:56.990 -> 00:20:59.990] Sempre puxando o morcego na direção do melhor global
+[00:20:59.990 -> 00:21:07.990] E por fim a gente gera uma posição temporária que é a posição antiga mais essa nova velocidade
+[00:21:07.990 -> 00:21:10.990] Aqui é onde as decisões acontecem
+[00:21:10.990 -> 00:21:12.990] Essa é a parte mais importante desse algoritmo
+[00:21:12.990 -> 00:21:14.990] Primeiro é aquela condição que a gente viu
+[00:21:15.990 -> 00:21:19.990] Se o range for maior que o ri, o algoritmo faz a busca local
+[00:21:19.990 -> 00:21:25.990] Então ele vai escolher uma das melhores soluções atuais e gera uma solução refinada bem pertinho dela
+[00:21:25.990 -> 00:21:31.990] Depois, independente disso, ele gera uma solução voando aleatoriamente por esse espaço
+[00:21:31.990 -> 00:21:35.990] Aí vem o filtro de aceitação que tem duas condições ao mesmo tempo
+[00:21:35.990 -> 00:21:40.990] A solução nova só é aceita se o range for menor que o volume ai
+[00:21:41.990 -> 00:21:45.990] E ao mesmo tempo se ela for realmente melhor que a anterior
+[00:21:45.990 -> 00:21:51.990] Então ela precisa ser melhor e passar no critério probabilístico do volume
+[00:21:51.990 -> 00:21:55.990] Se a solução for aceita, é aqui que o ciclo vai se fechar
+[00:21:55.990 -> 00:22:01.990] A taxa de pulso ri vai aumentar e o volume ai vai diminuir
+[00:22:01.990 -> 00:22:07.990] Então é exatamente aquele movimento de aproximação da presa que eu e o Alassi comentamos
+[00:22:07.990 -> 00:22:13.990] No final ela vai ranquear todos os morcegos e utilizar o melhor global e esse loop vai se repetir
+[00:22:13.990 -> 00:22:18.990] E pra deixar mais visual, esse fluxograma resume o controle do algoritmo
+[00:22:18.990 -> 00:22:23.990] Que equilibra a velocidade de convergência com as decisões probabilísticas de aceitação
+[00:22:23.990 -> 00:22:25.990] Então aqui basicamente a gente tem três blocos
+[00:22:25.990 -> 00:22:31.990] O primeiro é a inicialização que configura a população, as velocidades e os estados internos
+[00:22:31.990 -> 00:22:34.990] O volume e a taxa de pulso
+[00:22:34.990 -> 00:22:39.990] O segundo é o movimento global, que modula a velocidade e a posição
+[00:22:39.990 -> 00:22:42.990] Usando aquela frequência que flutua a cada iteração
+[00:22:42.990 -> 00:22:46.990] E o terceiro é o filtro local e a nossa aceitação
+[00:22:46.990 -> 00:22:50.990] Aqui o algoritmo vai avaliar a vizinhança usando a taxa de pulso
+[00:22:50.990 -> 00:22:56.990] E é aqui que ele decide se aceita a solução com base no volume e na aptidão
+[00:22:56.990 -> 00:23:00.990] Então olhando aqui o diagrama da pra ver o ciclo fechado
+[00:23:00.990 -> 00:23:04.990] Inicia o enxame, atualiza frequência e velocidade
+[00:23:04.990 -> 00:23:10.990] Testa se o range é maior que ri e se for faz a busca global
+[00:23:10.990 -> 00:23:17.990] E aí ele decide se aceita a solução e depois ele volta pro início do loop até convergir
+[00:23:17.990 -> 00:23:24.990] Olá, todos, meu nome é Lucas e pra fechar nossa apresentação eu vou falar com vocês dos dois últimos modos
+[00:23:24.990 -> 00:23:28.990] A análise crítica e a aplicações práticas
+[00:23:28.990 -> 00:23:32.990] Nesse momento, depois de vermos todas essas fórmulas, podemos nos perguntar
+[00:23:32.990 -> 00:23:35.990] Por que escolher o algoritmo do morcego em vez dos outros?
+[00:23:35.990 -> 00:23:39.990] Por isso a gente vai apresentar três grandes estruturas da arquitetura
+[00:23:39.990 -> 00:23:45.990] Primeiro, a convergência acelerada, que ao contrário dos algoritmos genéticos
+[00:23:45.990 -> 00:23:48.990] Que dependem de consideramentos complexos como os close overs
+[00:23:48.990 -> 00:23:55.990] O algoritmo do morcego atualiza suas posições diretamente em ter a melhor solução global de forma muito mais rápida
+[00:23:55.990 -> 00:23:59.990] Segundo, ele consegue uma busca local incorporada
+[00:23:59.990 -> 00:24:05.990] Como o João explicou, a própria variação do loop funciona com um refinamento natural
+[00:24:05.990 -> 00:24:12.990] Então nós não precisamos incorporar um segundo algoritmo de ingrediente só pra fazer a busca fina
+[00:24:12.990 -> 00:24:16.990] O próprio morcego faz isso só pra se margar da presa
+[00:24:16.990 -> 00:24:21.990] E por fim, a gente tem que dar sincronização entre diferentes parâmetros
+[00:24:21.990 -> 00:24:26.990] O morcego traz uma transição de fase e exploração, que é o voo disperso
+[00:24:26.990 -> 00:24:30.990] Para a explotação que é o foco no algoritmo de forma automática, guiada pela física do som
+[00:24:30.990 -> 00:24:37.990] É um comportamento muito similar ao simulated analim, mas ocorre de forma orgânica e adaptável
+[00:24:37.990 -> 00:24:43.990] Bom, começando aqui, no entanto, o algoritmo de morcegos original tem suas limitações
+[00:24:43.990 -> 00:24:48.990] A principal delas é que o ótimo local se atacha de caimento do volume
+[00:24:48.990 -> 00:24:53.990] Porque o nosso fator alfa, por muito rápida e por problemas altamente complexos e ultimodais
+[00:24:53.990 -> 00:24:59.990] O enxame perde a diversidade cedo demais e fica preso em um vale, que não é a solução ideal
+[00:24:59.990 -> 00:25:05.990] Para a corrupção, a comunidade científica desenvolveu variantes de sucesso
+[00:25:05.990 -> 00:25:12.990] Temos o algoritmo do morcego caótico, que é a troca de aleatoriedade simples por mapas matemáticos caóticos
+[00:25:12.990 -> 00:25:16.990] Garantindo uma barredura muito mais rica no espaço
+[00:25:17.990 -> 00:25:22.990] Temos os algoritmos vípros, sendo o mais famoso o BEA-PSO
+[00:25:22.990 -> 00:25:29.990] Que une a força da busca global do partial swarm com a agilidade de busca dos locais dos morcegos
+[00:25:29.990 -> 00:25:32.990] E também temos o algoritmo binário
+[00:25:32.990 -> 00:25:37.990] E essencialmente, para quando não estamos ligando com números contínuos
+[00:25:37.990 -> 00:25:42.990] Mas sim para decisões discretas, como o roteamento de redes ou a seleção de variáveis
+[00:25:42.990 -> 00:25:50.540] Mas onde toda essa biologia e matemática se aplica no mundo real?
+[00:25:50.540 -> 00:25:55.540] A resposta é na solução de problemas NP difíceis e desafios complexos de engenharia
+[00:25:55.540 -> 00:25:58.540] Descaçamos três gandeares
+[00:25:58.540 -> 00:26:01.540] A primeira delas é a otimização estrutural
+[00:26:01.540 -> 00:26:06.540] Ele é usado para desenhar treliças mecânicas e até perfis de asas aeronáuticas
+[00:26:06.540 -> 00:26:09.540] Buscando menor peso ou maior resistência
+[00:26:09.540 -> 00:26:12.540] Um exemplo aqui são essas imagens aqui
+[00:26:12.540 -> 00:26:19.540] Que é o clássico design de antenas e a atimação de redes para garantir a melhor padrão de radiação eletromagnética
+[00:26:19.540 -> 00:26:23.540] Na computação, Lebrino já associou-se de hiperparâmbulos
+[00:26:23.540 -> 00:26:29.540] Então o algoritmo consegue otimizar pesos com redes neurais profundas de forma muito eficiente
+[00:26:29.540 -> 00:26:35.540] Na infraestrutura, ele é aplicado em redes de energia
+[00:26:35.540 -> 00:26:39.540] A tecnologia fazendo a alocação de inteligência de determinado
+[00:26:39.540 -> 00:26:43.540] Instruição mais econômica e estável de gritos elétricos
+[00:26:43.540 -> 00:26:50.660] Chegando ao nosso último modo
+[00:26:50.660 -> 00:26:53.660] O que queremos que vocês armem dessa apresentação hoje
+[00:26:53.660 -> 00:26:57.660] É que o algoritmo de morcego é um exemplo de poder de engenharia coletiva
+[00:26:57.660 -> 00:27:00.660] Nossos principais aprendizados resumem a três pilares
+[00:27:00.660 -> 00:27:03.660] A primeira delas é a mecânica integrada
+[00:27:03.660 -> 00:27:08.660] Isso significa que é bonito ver como o fenômeno biológico de supervivência
+[00:27:08.660 -> 00:27:12.660] A ecolocalização foi abstraída pela matemática
+[00:27:12.660 -> 00:27:16.660] A segunda delas é a simplicidade de código
+[00:27:16.660 -> 00:27:19.660] Para nossos desenvolvedores é um algoritmo muito fácil de codificar
+[00:27:19.660 -> 00:27:23.660] E também é um pouco versátil para tipos de problemas
+[00:27:23.660 -> 00:27:27.660] Que exigem pouco ajuste inicial de parâmetros
+[00:27:27.660 -> 00:27:30.660] A segunda delas é a referência no foco
+[00:27:30.660 -> 00:27:34.660] A alocação elegante entre o som e o volume
+[00:27:34.660 -> 00:27:39.660] Garante que o exemplo explore o todo, mas não perca o foco no detalhe
+[00:27:39.660 -> 00:27:43.660] Com isso, a gente encerra a nossa exposição sobre o algoritmo de morcego
+[00:27:43.660 -> 00:27:46.660] Muito obrigado a todos pela atenção

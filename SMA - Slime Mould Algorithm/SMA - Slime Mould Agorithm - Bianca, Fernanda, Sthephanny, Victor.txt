@@ -1,0 +1,322 @@
+Transcrição de: SMA - Slime Mould Agorithm - Bianca, Fernanda, Sthephanny, Victor.mp4
+============================================================
+
+--- Texto completo ---
+
+Olá, neste trabalho a gente vai falar sobre como os fungos resolvem problemas de sobrevivência e vai transformar essas estratégias naturais em algoritmos que são capazes de resolver problemas computacionais complexos. Nosso grupo é composto por mim, Bianca, também pelo Victor Bertolini, pela Stephanie e pela Fernanda. Bom, o que são os algoritmos inspirados em fungos? Eles são uma classe de algoritmos meteorísticos bio-inspirados. Eles reproduzem computacionalmente as características observadas no comportamento dos fungos para resolver problemas complexos de otimização. Essa ideia segue a mesma lógica de outros algoritmos bio-inspirados que a gente já viu anteriormente, como o ACEOGA, o colônia de formigas. Esses comportamentos são transformados em estratégias computacionais que são capazes de encontrar soluções próximas da ótima para problemas de elevada complexidade. Eles exploram mecanismos naturais que são desenvolvidos por organismos fungicos como o crescimento adaptativo do miscelio, que é algo que a gente vai falar mais adiante. A busca eficiente por nutrientes, a comunicação entre ifas, reorganização dinâmica da rede e a distribuição inteligente de recursos. Bom, a estrutura do fungo. Então antes da gente entrar nos algoritmos, a gente precisa entender de onde vem essa inspiração. E a principal inspiração dos algoritmos inspirados em fungo não é essa parte visível do cogumelo, mas sim o miscelio, que a gente pode interpretar ele também como aquela parte do mofo que vai crescendo, assim quando a gente tem um mamão e aí aquele mofinho assim que vai crescendo, essa parte é o miscelio. O que é o miscelio? Ele é uma rede subterrânea de ifas que é capaz de explorar o ambiente, distribuir recursos, adaptar-se continuamente e encontrar caminhos eficientes de forma descentralizada. Nessa imagem aqui, a gente pode observar as principais partes do fungo. Então aqui na parte superior a gente tem a estrutura reprodutora, que ela é conhecida popularmente como cogumelo, e ela tem como função principal a reprodução, produzir e liberando esporos que vão dar origem a novos fungos. Logo abaixo, aqui nesse caule, a gente tem as estruturas produtoras de esporos. Essas estruturas produzem milhões de esporos microscópicos que vão ser dispersos pelo vento, pela água, pelos animais. Então quando um esporo encontrar condições seguráveis, ele vai germinar e iniciar o crescimento de novas ifas. O que são as ifas? As ifas são responsáveis, elas são os filamentos muito finos que formam o corpo desse fungo. A gente pode imaginar cada ifa como um pequeno fio que vai se estendendo pelos sols, e elas são responsáveis por absorver água e nutrientes, por explorar o ambiente, transportar nutrientes e crescer continuamente em diferentes direções. Na região subterrânea, aqui embaixo, assim debaixo da terra, a gente tem as milhares de ifas dessas ifas que vão formar essa grande rede, que é o misério. E o misério é responsável por explorar o solo, localizar alimento, distribuir nutrientes, adaptar seu crescimento, conectar diferentes regiões da rede, regenerar caminhos quando necessário. E é justamente essa rede que vai servir de inspiração para os algoritmos bioinspirados que a gente vai apresentar, mais especificamente o slimy moud. Então como funciona o misério? Como eu disse, quando a gente pensa em fungos, normalmente a gente imagina só o cogumelo, mas essa é a parte menos importante, a parte mais importante ela está escondida, que é essa parte aqui que a gente mostrou aqui embaixo. E esse misério é formado por milhares de ifas que vão crescendo em todas as direções buscando nutrientes. Então conforme ele encontra o alimento, o misério ele vai fortalecer aqueles caminhos que são mais eficientes e vai abandonar os que são menos úteis. O mais interessante é que tudo isso acontece sem um cérebro ou um controlador central. A inteligência ela é imersa simplesmente da interação entre as milhões de ifas interconectadas. Esse comportamento coletivo permite que o fungo resolva na prática desafios como qual caminho leva mais rapidamente ao alimento, como distribuir nutrientes de forma mais eficiente, como controlar obstáculos, como reconstruir a rede após um dano e como minimizar o gasto de energia. Então a medida que cresce essa rede vai desenvolvendo propriedades muito interessantes do ponto de vista computacional. Então ela se adapta continuamente à estrutura, ela fortalece os caminhos que são mais utilizados, ela vai eliminar conexões que são pouco úteis, ela distribui os recursos de acordo com a necessidade, ela mantém o funcionamento mesmo após falhas e é exatamente aqui que mora a ponte com a computação. Todas essas características elas podem ser modeladas matematicamente e transformadas em algoritmos de otimização. Então algoritmos inspirados em fungos são algoritmos meteorísticos bio-inspirados que utilizam mecanismos naturais observados em organismos fungos, como o crescimento do misério, a busca por nutrientes, a adaptação da rede e a distribuição eficiente de recursos. Para resolver problemas complexos de otimização. Agora o Vitor Bertolini vai falar um pouco mais sobre essa parte mais matemática do algoritmo. Bom, agora a gente vai dar uma olhadinha na modelagem matemática, as continhas por trás do algoritmo dos fungos. Bom, primeiro a gente vai ter que calcular um monte de coisinhas à parte para depois a gente juntar tudo. E agora a gente tem que calcular o P. O que que é o P? O P é a variável que vai controlar qual tipo de atualização aquele indivíduo vai sofrer. A gente vai ver isso um pouquinho mais pra frente como ele funciona. Mas como que ele é calculado? Primeiro a gente vai calcular a distância da qualidade das soluções. A gente vai pegar a solução do indivíduo e vai ver a distância dessa solução, dessa qualidade de solução para a melhor solução que a gente encontrou, que seria esse DF entre todos os indivíduos. E a gente normaliza ele com uma tangente hiperbólica que está até aqui mostrando do ladinho como ela funciona e ela para qualquer entrada ela vai limitar entre menos um e um. Só que como ele está em módulo ela vai se limitar entre zero e um. A gente também tem que calcular o A. Quem que é o A? O A é como se fosse o limite da amplitude do passo que cada indivíduo pode dar naquele meio. Então às vezes vai ser um passo menor, um passo maior. Ele vai limitar isso. E como que ele é calculado? Aqui T é a iteração atual e max T é o máximo de iterações que você pode ter. Por exemplo, se você delimitou para 50 iterações. Então max T será 50 e o T vai ser 1, 2, 3, 4, 5 até os 50 ou até o outro método de parada que você delimitar. Aqui a gente pode perceber que vai ficar entre o valor entre zero e um. Sendo que como tem esse mais um aqui e esse é uma subtração. Quando a gente estiver no comecinho das iterações vai dar um número muito próximo de 1. Então ele vai cair bem próximo aqui no arco tangente hiperbólico. E nessa partezinha aqui ele vai explodir, ou seja, os passos que ele vai dar são muito grandes. E quando ele já estiver próximo do final das iterações ele vai estar aqui próximo de zero. Ou seja, os passos já são pequenininhos. E isso vai ser utilizado para a gente calcular esse VB que vai ser um valor aleatório nesta delimitação do A entre menos A e A. Aqui a gente também calcula o W. O que é o W? O W é o peso adaptativo de cada indivíduo. O quanto esse indivíduo está influenciando o todo na população. E a gente utiliza essas duas expressões colocando condições nelas. Quais condições? Essa aqui de cima ela vai gerar um peso maior e eu quero um peso maior para quem? Na condição de que? Vou pegar todos os indivíduos e vou pegar os 50% melhores e vou colocar aqui com um peso adaptativo maior para que ele tenha mais influência naquela população. E aqui os outros 50%, que já não são tão bons, eu vou tirar um pouquinho desse peso adaptativo dele para que ele tenha menos influência na população. Aqui é justamente a fórmula que engloba todo mundo. Aqui em cima ele vai soltar um valor aleatório e se ele estiver menor que Z, e Z é um valor que você coloca, por exemplo, normalmente eles colocam 3%, você vai sortar um valor de 0 a 1 e se der menos de 0.03, ele entra aqui e ele direciona aquele indivíduo para algum lugar completamente aleatório dentro do meio, ou seja, muda a posição dele para outro completamente aleatório. E essas duas aqui, ela já utiliza aquele P que a gente viu lá no comecinho. E R seria um valor completamente aleatório também entre 0 e 1. Se ele cair, esse valor aleatório cair menor que o P, ele vai utilizar essa expressão aqui, em que parte dessa expressão é a melhor, a posição do melhor indivíduo que tem a melhor fitness e aqui o VB a gente tinha calculado antes, o W a gente também tinha calculado antes, e XA e XB são dois indivíduos da população completamente aleatórios, ou seja, tem uma parte que é a seguir o líder, o quanto que o líder influencia na nova posição do indivíduo e o quanto a população também altera, influencia na nova posição. E esse último aqui, se o R, o valor aleatório que eu tirar, for maior ou igual ao P, eu vou utilizar aqui, eu vou pegar a posição do indivíduo e eu vou colocar Esse VC é um valor também que pode ser aleatório ou ele pode ser calculado utilizando só essa partezinha interna, aqui que a gente também utilizou para calcular o A, tirando o arco tangente hiperbólico, só essa partezinha interna, mas não tem uma convenção de como ele pode ser calculado, você pode escolher, ele só precisa estar entre 0 e 1, ele vai ser a taxa que ele vai contrair o fungo para gerar uma nova posição para ele, ou seja, aqui altera completamente a posição dele no meio, esse aqui é da influência, tanto do líder quanto da população em geral, e esse daqui é a taxa para contrair o fungo. E basicamente essa é a modelagem de como funciona esse algoritmo. Olá, meu nome é Stephanie e agora vamos demonstrar como o Slime Mount Algorithm, que eu vou chamar de SMA, funciona na prática. Vamos ver um exemplo completo, desde os dados de entrada até o resultado final. O SMA trabalha exclusivamente com dados numéricos, isso significa que qualquer problema, antes de ser resolvido pelo algoritmo, precisa ser convertido em variáveis, cada solução candidata é representada como um vetor, para isso é necessário definir quatro coisas, a primeira que é uma função objetivo que vai avaliar a qualidade de cada solução, segundo os limites mínimo e máximo de busca, terceiro o número de agentes que vão procurar a solução, e quarto que é o número máximo de iterações que o algoritmo vai executar. Neste exemplo utilizamos a função RESTRING, que recebe dois valores, x e y. Ela é interessante porque possui vários mínimos locais, ou seja, várias regiões onde o algoritmo mal ajustado poderia ficar preso, achando que encontrou a melhor resposta sem realmente ter encontrado. Como input definimos as variáveis x e y, com intervalo de busca entre menos 5.12 e 5.12 positivo. Nosso objetivo é minimizar essa função, usamos 30 agentes buscando a solução com o máximo de 100 iterações. Vamos ver agora como o algoritmo processa esses dados, passo a passo em pseudo código. Primeiro definimos os parâmetros, 30 agentes com no máximo 100 iterações e os limites de busca entre 5.12 e 5.12, em seguida o algoritmo gera 30 soluções aleatórias dentro desse intervalo, cada agente recebe uma posição inicial de x e y e a cada iteração o algoritmo primeiro calcula o valor da função para cada agente, que é o que chamamos de fitness, e depois ordena todos os agentes da melhor para a pior solução. Como queremos minimizar o menor valor é o melhor, por fim atribui pesos dando mais influência às melhores soluções encontradas até aquele momento. Com os pesos definidos o algoritmo atualiza a posição de cada agente combinando três forças, a primeira que a aproximação da melhor solução já encontrada, a exploração de novas regiões e uma variável aleatória que evita que o algoritmo fique preso em um mínimo local. Se algum agente ultrapassar os limites definidos sua posição é corrigida de volta para dentro do intervalo permitido. Ao final de cada iteração o algoritmo verifica se encontrou uma solução melhor do que armazenado até então e aí se enguarda essa melhor solução. Todo esse processo se repete durante 100 iterações. Ao final o algoritmo retorna a melhor posição encontrada e o valor correspondente da função objetivo. Resumindo o que acabamos de ver o algoritmo gera 30 soluções aleatórias, calcula a função objetivo para cada agente, ordena os agentes pela qualidade da solução e por fim atribui pesos com mais influência às melhores. Em seguida ele atualiza a posição de cada agente equilibrando três coisas que a aproximação da melhor solução, a exploração de novas regiões e a variação aleatória para evitar mínimos locais. Depois ele corrige as posições que ultrapassem os limites, guarda a melhor solução da iteração, repete esse ciclo até atingir o número máximo de iterações. Então o pseudo código que a gente vê agora está resumido aqui em uma sentença, em um parágrafo. Então para arrematar essa parte a saída do algoritmo apresenta a melhor posição encontrada e o valor correspondente na função objetivo. Nesse exemplo os valores de x e y ficaram muito próximos de zero e o valor da função também ficou muito próximo de zero na iteração 87. Sabemos que o resultado ótimo da função RESTREET ocorre exatamente quando x e y são iguais a zero, gerando o valor zero. Então quanto mais próximo de zero estiver o resultado apresentado, melhor foi a solução encontrada. Podemos representar isso com uma curva de convergência decrescente que se estabiliza quando os agentes convergem para uma região promissora. É importante destacar que o SMA é um algoritmo estocástico, ou seja, ele é baseado em aleatoriedade. Isso significa que o resultado pode variar levemente a cada execução, mas o algoritmo tende a encontrar consistentemente soluções de alta qualidade, próximas do ótimo local. Esse exemplo simplificado mostra como o comportamento adaptativo do organismo pode ser transformado em um procedimento computacional. A mesma lógica pode ser aplicada a problemas reais muito maiores, que serão apresentados agora pela Fernanda. E nessa sessão a gente então pode ver quais as aplicações práticas que essa tecnologia de fungo acabam inspirando. A começar pela ideia de uma equipe de pesquisadores japoneses liderada pelo biólogo e matemático da Universidade de Hokkaido ali nos anos 2000. E a ideia deles consistia basicamente na tentativa de mapear a malha ferroviária de Tóquio usando um fungo da espécie Fizarum polycefalo, para encontrar esse caminho mais curto entre duas cidades distintas. E a inspiração do funcionamento desse sistema seria na forma como esses fungos se alimentam, porque quando ele busca por bactérias ou esporos ali no ambiente, ele começa a crescer para fazer a digestão usando o próprio corpo. E para continuar crescendo e estourando ele transforma a estrutura corporal dele, que são de filamentos mais finos assim, uma rede simples e eficiente que acaba transportando um volume maior de nutrientes e se expandindo ao longo do tempo. Mas eles também tinham alguns desafios para descobrir como que esse fungo ou como esse slime mount se comportaria em um problema de rede ferroviária, porque o próprio planejamento da rede ferroviária já é muito difícil pelas compensações de conectar todas essas cidades usando o menor caminho, que isso muitas vezes poderia obrigar que essas pessoas seguissem rotas que fossem muito indiretas entre duas cidades. E isso pode, essa essa projeção poderia fazer com que uma única falha de sistema isolasse grande parte dessa rede. Então, como eles ainda não conseguiam determinar matematicamente uma solução que fosse perfeita para o problema, eles tentaram se aproveitar dessa lógica de busca por alimentos desse fungo e pegaram flocos de aveia em placas assim e posicionaram de forma que formasse um padrão de trilha muito parecido com a localização das cidades que ficam ao redor de Tóquio. E eles impregnaram essas placas com a espécie do polycefalum no ponto que apresentava a cidade de Tóquio. E aí depois de observar por algumas horas, esse fungo cresceu criando mais filamentos que interligavam essas fontes de alimento representando as cidades e simulou quase de forma perfeita esse sistema ferroviário. E aí eles concluíram que talvez fosse possível criar um orítimo modelo computacional e eventualmente até contribuir na engenharia de outras redes de transporte que fossem melhores. Outra aplicação foi na Amália Vodoviaria Canadense inspirada pela mesma Tecnologia dos Fungos, onde dois cientistas da computação eles perceberam que esse comportamento da inteligência coletiva era muito. Eficaz mesmo para mapear esses problemas, mas para resolver esses problemas de mapeamento e outros problemas mais complexos. Então eles aplicaram esse experimento feito em Tóquio usando agora o mapa rodoviário do Canadá, que foi um sistema de transporte também projetado para que eles conseguissem conectar todas as províncias do país por meio dessas rodovias. E aí nessas figuras eles ilustraram a configuração do experimento, a figura onde ela mostra onde as áreas urbanas e os vértices de transporte eles foram representados pelos flocos de abeia que os fungos iam ter que perseguir. E a figura B mostra essa rede de transporte já desenvolvida pela espécie do policefum em cima de um mapa rodoviário do Canadá. Então eles modelaram isso com grafos planares, com a estrutura de grafos planares, onde cada grafo seria uma tupla, seria o conjunto de áreas urbanas e o E seria o conjunto de arestas e o conjunto W com cada peso ou probabilidade para cada uma dessas arestas associadas. E aí como é baseado nisso, para cada duas dessas regiões assim, a e b desse conjunto das áreas urbanas, eles teriam uma aresta conectando essas cidades caso uma conexão ou um erro desse fungo fosse registrado em pelo menos um desses experimentos feitos. E se essa aresta em questão tivesse uma probabilidade de ter algum peso associado a ela, esse peso, no caso, a gente faz encontrando ali a razão entre o número de experimentos onde aconteceu essa ligação entre essas duas cidades, entre esses dois pontos que eles passaram e divide pelo número total de experimentos. Então, por exemplo, se eles observassem que um tubo gerado pelo fungo que conectasse duas regiões a e b em cinco experimentos, aí o peso dessa aresta seria os cinco experimentos dividido pelo total de experimentos que eles fizeram. E aí nessa figura, ele faz a comparação entre a rede A, que é a rede de rodovias real do Canadá, e a B, que é a representação em grafo dessas estruturas, da maneira que eles modelaram esse problema. E aí um professor lá da Universidade de Oxford, ele é co-autor também em alguns estudos envolvendo essa tecnologia de design bonds. Ele conclui também que esse comportamento dos fungos otimizava bastante esses problemas mais complaintos e que isso era totalmente para ser muito útil tanto para esses experimentos já feitos, quanto para a criação de outras centros que precisassem de se adaptar ao longo do tempo de forma mais dinâmica. E aí, como por exemplo, os sistemas sem fios de curtautância com alguns sensores, eles poderiam fornecer a letra de incêndio e de inundação de forma que se espalam. E aí essas redes descentralizadas também poderiam ser muito importantes para os soldados em campos de batalha ou até mesmo para a gente é muito bom explorando ambientes perigosos. E assim, a compusão de todas essas terras e desses experimentos é que essa tecnologia desses fungos pode sim servir muito como uma abordagem ótima, chegar pelo menos perto de uma solução ótima para ajudar esses engenheiros e esses pesquisadores na projeção de redes de transportes melhores e além de ver brecha também para novos famosos da pesquisa científica.
+
+--- Transcrição com marcação de tempo ---
+
+[00:00:00.000 -> 00:00:04.800] Olá, neste trabalho a gente vai falar sobre como os fungos resolvem problemas de sobrevivência
+[00:00:04.800 -> 00:00:08.780] e vai transformar essas estratégias naturais em algoritmos que são capazes de resolver
+[00:00:08.780 -> 00:00:10.920] problemas computacionais complexos.
+[00:00:10.920 -> 00:00:14.440] Nosso grupo é composto por mim, Bianca, também pelo Victor Bertolini, pela Stephanie
+[00:00:14.440 -> 00:00:15.440] e pela Fernanda.
+[00:00:15.440 -> 00:00:20.620] Bom, o que são os algoritmos inspirados em fungos?
+[00:00:20.620 -> 00:00:24.640] Eles são uma classe de algoritmos meteorísticos bio-inspirados.
+[00:00:24.640 -> 00:00:29.320] Eles reproduzem computacionalmente as características observadas no comportamento dos fungos
+[00:00:29.320 -> 00:00:32.800] para resolver problemas complexos de otimização.
+[00:00:32.800 -> 00:00:36.940] Essa ideia segue a mesma lógica de outros algoritmos bio-inspirados que a gente já
+[00:00:36.940 -> 00:00:41.840] viu anteriormente, como o ACEOGA, o colônia de formigas.
+[00:00:41.840 -> 00:00:46.360] Esses comportamentos são transformados em estratégias computacionais que são capazes
+[00:00:46.360 -> 00:00:52.120] de encontrar soluções próximas da ótima para problemas de elevada complexidade.
+[00:00:52.120 -> 00:00:56.640] Eles exploram mecanismos naturais que são desenvolvidos por organismos fungicos
+[00:00:56.640 -> 00:01:00.320] como o crescimento adaptativo do miscelio, que é algo que a gente vai falar mais adiante.
+[00:01:00.320 -> 00:01:06.120] A busca eficiente por nutrientes, a comunicação entre ifas, reorganização dinâmica da rede
+[00:01:06.120 -> 00:01:08.080] e a distribuição inteligente de recursos.
+[00:01:08.080 -> 00:01:11.280] Bom, a estrutura do fungo.
+[00:01:11.280 -> 00:01:15.200] Então antes da gente entrar nos algoritmos, a gente precisa entender de onde vem essa
+[00:01:15.200 -> 00:01:16.200] inspiração.
+[00:01:16.200 -> 00:01:19.880] E a principal inspiração dos algoritmos inspirados em fungo não é essa parte
+[00:01:19.880 -> 00:01:23.840] visível do cogumelo, mas sim o miscelio, que a gente pode interpretar ele também
+[00:01:24.040 -> 00:01:28.280] como aquela parte do mofo que vai crescendo, assim quando a gente tem um mamão e aí
+[00:01:28.280 -> 00:01:32.520] aquele mofinho assim que vai crescendo, essa parte é o miscelio.
+[00:01:32.520 -> 00:01:33.520] O que é o miscelio?
+[00:01:33.520 -> 00:01:38.000] Ele é uma rede subterrânea de ifas que é capaz de explorar o ambiente, distribuir
+[00:01:38.000 -> 00:01:43.440] recursos, adaptar-se continuamente e encontrar caminhos eficientes de forma descentralizada.
+[00:01:43.440 -> 00:01:48.280] Nessa imagem aqui, a gente pode observar as principais partes do fungo.
+[00:01:48.280 -> 00:01:52.040] Então aqui na parte superior a gente tem a estrutura reprodutora, que ela é conhecida
+[00:01:52.040 -> 00:01:57.120] popularmente como cogumelo, e ela tem como função principal a reprodução, produzir
+[00:01:57.120 -> 00:02:00.920] e liberando esporos que vão dar origem a novos fungos.
+[00:02:00.920 -> 00:02:05.720] Logo abaixo, aqui nesse caule, a gente tem as estruturas produtoras de esporos.
+[00:02:05.720 -> 00:02:09.920] Essas estruturas produzem milhões de esporos microscópicos que vão ser dispersos pelo
+[00:02:09.920 -> 00:02:12.360] vento, pela água, pelos animais.
+[00:02:12.360 -> 00:02:17.680] Então quando um esporo encontrar condições seguráveis, ele vai germinar e iniciar
+[00:02:17.680 -> 00:02:19.640] o crescimento de novas ifas.
+[00:02:20.600 -> 00:02:23.320] O que são as ifas?
+[00:02:23.320 -> 00:02:28.600] As ifas são responsáveis, elas são os filamentos muito finos que formam o corpo
+[00:02:28.600 -> 00:02:29.600] desse fungo.
+[00:02:29.600 -> 00:02:34.280] A gente pode imaginar cada ifa como um pequeno fio que vai se estendendo pelos sols,
+[00:02:34.280 -> 00:02:39.680] e elas são responsáveis por absorver água e nutrientes, por explorar o ambiente, transportar
+[00:02:39.680 -> 00:02:43.960] nutrientes e crescer continuamente em diferentes direções.
+[00:02:43.960 -> 00:02:52.320] Na região subterrânea, aqui embaixo, assim debaixo da terra, a gente tem as milhares
+[00:02:52.320 -> 00:02:57.080] de ifas dessas ifas que vão formar essa grande rede, que é o misério.
+[00:02:57.080 -> 00:03:01.840] E o misério é responsável por explorar o solo, localizar alimento, distribuir nutrientes,
+[00:03:01.840 -> 00:03:05.960] adaptar seu crescimento, conectar diferentes regiões da rede, regenerar caminhos quando
+[00:03:05.960 -> 00:03:06.960] necessário.
+[00:03:06.960 -> 00:03:12.080] E é justamente essa rede que vai servir de inspiração para os algoritmos bioinspirados
+[00:03:12.080 -> 00:03:18.080] que a gente vai apresentar, mais especificamente o slimy moud.
+[00:03:18.080 -> 00:03:21.080] Então como funciona o misério?
+[00:03:21.080 -> 00:03:24.800] Como eu disse, quando a gente pensa em fungos, normalmente a gente imagina só o cogumelo,
+[00:03:24.800 -> 00:03:30.200] mas essa é a parte menos importante, a parte mais importante ela está escondida,
+[00:03:30.200 -> 00:03:33.920] que é essa parte aqui que a gente mostrou aqui embaixo.
+[00:03:33.920 -> 00:03:40.160] E esse misério é formado por milhares de ifas que vão crescendo em todas as
+[00:03:40.160 -> 00:03:42.240] direções buscando nutrientes.
+[00:03:42.240 -> 00:03:47.280] Então conforme ele encontra o alimento, o misério ele vai fortalecer aqueles caminhos
+[00:03:47.280 -> 00:03:50.600] que são mais eficientes e vai abandonar os que são menos úteis.
+[00:03:50.600 -> 00:03:55.920] O mais interessante é que tudo isso acontece sem um cérebro ou um controlador central.
+[00:03:55.920 -> 00:04:00.680] A inteligência ela é imersa simplesmente da interação entre as milhões de ifas
+[00:04:00.680 -> 00:04:02.240] interconectadas.
+[00:04:02.240 -> 00:04:06.440] Esse comportamento coletivo permite que o fungo resolva na prática desafios como
+[00:04:06.440 -> 00:04:10.560] qual caminho leva mais rapidamente ao alimento, como distribuir nutrientes de
+[00:04:10.600 -> 00:04:15.160] forma mais eficiente, como controlar obstáculos, como reconstruir a rede após um
+[00:04:15.160 -> 00:04:18.920] dano e como minimizar o gasto de energia.
+[00:04:21.240 -> 00:04:24.960] Então a medida que cresce essa rede vai desenvolvendo propriedades muito
+[00:04:24.960 -> 00:04:27.880] interessantes do ponto de vista computacional.
+[00:04:27.880 -> 00:04:32.560] Então ela se adapta continuamente à estrutura, ela fortalece os caminhos
+[00:04:32.560 -> 00:04:36.480] que são mais utilizados, ela vai eliminar conexões que são pouco úteis,
+[00:04:36.480 -> 00:04:40.040] ela distribui os recursos de acordo com a necessidade, ela mantém o
+[00:04:40.040 -> 00:04:45.000] funcionamento mesmo após falhas e é exatamente aqui que mora a ponte com a
+[00:04:45.000 -> 00:04:46.120] computação.
+[00:04:46.120 -> 00:04:50.520] Todas essas características elas podem ser modeladas matematicamente e
+[00:04:50.520 -> 00:04:53.920] transformadas em algoritmos de otimização.
+[00:04:53.920 -> 00:04:57.840] Então algoritmos inspirados em fungos são algoritmos meteorísticos
+[00:04:57.840 -> 00:05:01.440] bio-inspirados que utilizam mecanismos naturais observados em
+[00:05:01.440 -> 00:05:05.200] organismos fungos, como o crescimento do misério, a busca por nutrientes,
+[00:05:05.200 -> 00:05:08.960] a adaptação da rede e a distribuição eficiente de recursos.
+[00:05:09.000 -> 00:05:11.720] Para resolver problemas complexos de otimização.
+[00:05:11.720 -> 00:05:14.640] Agora o Vitor Bertolini vai falar um pouco mais sobre essa parte mais
+[00:05:14.640 -> 00:05:18.890] matemática do algoritmo.
+[00:05:18.890 -> 00:05:21.490] Bom, agora a gente vai dar uma olhadinha na modelagem matemática, as
+[00:05:21.490 -> 00:05:25.090] continhas por trás do algoritmo dos fungos.
+[00:05:25.090 -> 00:05:27.410] Bom, primeiro a gente vai ter que calcular um monte de coisinhas à
+[00:05:27.410 -> 00:05:29.570] parte para depois a gente juntar tudo.
+[00:05:29.570 -> 00:05:32.570] E agora a gente tem que calcular o P. O que que é o P?
+[00:05:32.570 -> 00:05:36.410] O P é a variável que vai controlar qual tipo de atualização aquele
+[00:05:36.410 -> 00:05:37.970] indivíduo vai sofrer.
+[00:05:38.010 -> 00:05:40.410] A gente vai ver isso um pouquinho mais pra frente como ele funciona.
+[00:05:40.410 -> 00:05:41.610] Mas como que ele é calculado?
+[00:05:41.610 -> 00:05:46.010] Primeiro a gente vai calcular a distância da qualidade das soluções.
+[00:05:46.010 -> 00:05:49.210] A gente vai pegar a solução do indivíduo e vai ver a distância
+[00:05:49.210 -> 00:05:52.570] dessa solução, dessa qualidade de solução para a melhor solução
+[00:05:52.570 -> 00:05:59.090] que a gente encontrou, que seria esse DF entre todos os indivíduos.
+[00:05:59.090 -> 00:06:02.130] E a gente normaliza ele com uma tangente hiperbólica que está até
+[00:06:02.130 -> 00:06:05.770] aqui mostrando do ladinho como ela funciona e ela para qualquer
+[00:06:05.810 -> 00:06:09.290] entrada ela vai limitar entre menos um e um.
+[00:06:09.290 -> 00:06:14.410] Só que como ele está em módulo ela vai se limitar entre zero e um.
+[00:06:14.410 -> 00:06:16.450] A gente também tem que calcular o A.
+[00:06:16.450 -> 00:06:17.450] Quem que é o A?
+[00:06:17.450 -> 00:06:22.530] O A é como se fosse o limite da amplitude do passo que cada
+[00:06:22.530 -> 00:06:25.690] indivíduo pode dar naquele meio.
+[00:06:25.690 -> 00:06:27.850] Então às vezes vai ser um passo menor, um passo maior.
+[00:06:27.850 -> 00:06:29.530] Ele vai limitar isso.
+[00:06:29.530 -> 00:06:30.810] E como que ele é calculado?
+[00:06:30.850 -> 00:06:36.930] Aqui T é a iteração atual e max T é o máximo de iterações que você pode ter.
+[00:06:36.930 -> 00:06:39.730] Por exemplo, se você delimitou para 50 iterações.
+[00:06:39.730 -> 00:06:45.690] Então max T será 50 e o T vai ser 1, 2, 3, 4, 5 até os 50 ou até
+[00:06:45.690 -> 00:06:48.570] o outro método de parada que você delimitar.
+[00:06:48.570 -> 00:06:52.890] Aqui a gente pode perceber que vai ficar entre o valor entre zero e um.
+[00:06:52.890 -> 00:06:56.970] Sendo que como tem esse mais um aqui e esse é uma subtração.
+[00:06:57.170 -> 00:07:03.410] Quando a gente estiver no comecinho das iterações vai dar um número muito próximo de 1.
+[00:07:03.410 -> 00:07:08.650] Então ele vai cair bem próximo aqui no arco tangente hiperbólico.
+[00:07:08.650 -> 00:07:12.610] E nessa partezinha aqui ele vai explodir, ou seja, os passos que ele vai dar são
+[00:07:12.610 -> 00:07:13.610] muito grandes.
+[00:07:13.610 -> 00:07:17.450] E quando ele já estiver próximo do final das iterações ele vai estar aqui próximo
+[00:07:17.450 -> 00:07:18.450] de zero.
+[00:07:18.450 -> 00:07:21.130] Ou seja, os passos já são pequenininhos.
+[00:07:21.130 -> 00:07:25.050] E isso vai ser utilizado para a gente calcular esse VB que vai ser um valor aleatório
+[00:07:25.050 -> 00:07:30.730] nesta delimitação do A entre menos A e A.
+[00:07:30.730 -> 00:07:32.010] Aqui a gente também calcula o W.
+[00:07:32.010 -> 00:07:33.010] O que é o W?
+[00:07:33.010 -> 00:07:35.330] O W é o peso adaptativo de cada indivíduo.
+[00:07:35.330 -> 00:07:40.210] O quanto esse indivíduo está influenciando o todo na população.
+[00:07:40.210 -> 00:07:44.410] E a gente utiliza essas duas expressões colocando condições nelas.
+[00:07:44.410 -> 00:07:45.810] Quais condições?
+[00:07:45.810 -> 00:07:50.330] Essa aqui de cima ela vai gerar um peso maior e eu quero um peso maior para quem?
+[00:07:50.330 -> 00:07:51.650] Na condição de que?
+[00:07:51.650 -> 00:07:57.810] Vou pegar todos os indivíduos e vou pegar os 50% melhores e vou colocar aqui com um
+[00:07:57.810 -> 00:08:02.730] peso adaptativo maior para que ele tenha mais influência naquela população.
+[00:08:02.730 -> 00:08:08.970] E aqui os outros 50%, que já não são tão bons, eu vou tirar um pouquinho desse
+[00:08:08.970 -> 00:08:14.690] peso adaptativo dele para que ele tenha menos influência na população.
+[00:08:14.690 -> 00:08:17.410] Aqui é justamente a fórmula que engloba todo mundo.
+[00:08:17.530 -> 00:08:22.370] Aqui em cima ele vai soltar um valor aleatório e se ele estiver menor que Z, e Z é um valor
+[00:08:22.370 -> 00:08:26.990] que você coloca, por exemplo, normalmente eles colocam 3%, você vai sortar um valor
+[00:08:26.990 -> 00:08:34.650] de 0 a 1 e se der menos de 0.03, ele entra aqui e ele direciona aquele indivíduo
+[00:08:34.650 -> 00:08:38.730] para algum lugar completamente aleatório dentro do meio, ou seja, muda a posição
+[00:08:38.730 -> 00:08:41.490] dele para outro completamente aleatório.
+[00:08:41.490 -> 00:08:45.330] E essas duas aqui, ela já utiliza aquele P que a gente viu lá no comecinho.
+[00:08:46.330 -> 00:08:52.250] E R seria um valor completamente aleatório também entre 0 e 1.
+[00:08:52.250 -> 00:08:57.010] Se ele cair, esse valor aleatório cair menor que o P, ele vai utilizar essa expressão
+[00:08:57.010 -> 00:09:03.330] aqui, em que parte dessa expressão é a melhor, a posição do melhor indivíduo
+[00:09:03.330 -> 00:09:09.970] que tem a melhor fitness e aqui o VB a gente tinha calculado antes, o W a gente
+[00:09:09.970 -> 00:09:14.250] também tinha calculado antes, e XA e XB são dois indivíduos da população
+[00:09:14.250 -> 00:09:19.290] completamente aleatórios, ou seja, tem uma parte que é a seguir o líder, o quanto
+[00:09:19.290 -> 00:09:23.610] que o líder influencia na nova posição do indivíduo e o quanto a população
+[00:09:23.610 -> 00:09:28.210] também altera, influencia na nova posição.
+[00:09:28.210 -> 00:09:35.090] E esse último aqui, se o R, o valor aleatório que eu tirar, for maior ou igual ao P,
+[00:09:35.090 -> 00:09:40.210] eu vou utilizar aqui, eu vou pegar a posição do indivíduo e eu vou colocar
+[00:09:40.850 -> 00:09:45.370] Esse VC é um valor também que pode ser aleatório ou ele pode ser calculado utilizando só essa
+[00:09:45.370 -> 00:09:48.250] partezinha interna, aqui que a gente também utilizou para calcular o A,
+[00:09:48.250 -> 00:09:52.250] tirando o arco tangente hiperbólico, só essa partezinha interna, mas não tem
+[00:09:52.250 -> 00:09:55.930] uma convenção de como ele pode ser calculado, você pode escolher, ele só
+[00:09:55.930 -> 00:10:02.450] precisa estar entre 0 e 1, ele vai ser a taxa que ele vai contrair o fungo
+[00:10:02.450 -> 00:10:07.330] para gerar uma nova posição para ele, ou seja, aqui altera
+[00:10:07.330 -> 00:10:11.890] completamente a posição dele no meio, esse aqui é da influência, tanto do
+[00:10:11.890 -> 00:10:18.850] líder quanto da população em geral, e esse daqui é a taxa para contrair o fungo.
+[00:10:18.850 -> 00:10:23.290] E basicamente essa é a modelagem de como funciona esse algoritmo.
+[00:10:23.290 -> 00:10:28.330] Olá, meu nome é Stephanie e agora vamos demonstrar como o Slime Mount
+[00:10:28.330 -> 00:10:32.410] Algorithm, que eu vou chamar de SMA, funciona na prática. Vamos ver um exemplo
+[00:10:32.410 -> 00:10:36.890] completo, desde os dados de entrada até o resultado final. O SMA trabalha
+[00:10:36.930 -> 00:10:41.490] exclusivamente com dados numéricos, isso significa que qualquer problema, antes
+[00:10:41.490 -> 00:10:45.890] de ser resolvido pelo algoritmo, precisa ser convertido em variáveis, cada
+[00:10:45.890 -> 00:10:49.970] solução candidata é representada como um vetor, para isso é necessário
+[00:10:49.970 -> 00:10:54.290] definir quatro coisas, a primeira que é uma função objetivo que vai avaliar
+[00:10:54.290 -> 00:10:58.370] a qualidade de cada solução, segundo os limites mínimo e máximo de busca,
+[00:10:58.370 -> 00:11:03.050] terceiro o número de agentes que vão procurar a solução, e quarto que é
+[00:11:03.050 -> 00:11:08.510] o número máximo de iterações que o algoritmo vai executar.
+[00:11:08.510 -> 00:11:13.790] Neste exemplo utilizamos a função RESTRING, que recebe dois valores, x e y.
+[00:11:13.790 -> 00:11:18.190] Ela é interessante porque possui vários mínimos locais, ou seja, várias
+[00:11:18.190 -> 00:11:21.870] regiões onde o algoritmo mal ajustado poderia ficar preso, achando que
+[00:11:21.870 -> 00:11:25.910] encontrou a melhor resposta sem realmente ter encontrado. Como input
+[00:11:25.910 -> 00:11:31.590] definimos as variáveis x e y, com intervalo de busca entre menos 5.12 e
+[00:11:31.590 -> 00:11:37.190] 5.12 positivo. Nosso objetivo é minimizar essa função, usamos 30
+[00:11:37.190 -> 00:11:41.870] agentes buscando a solução com o máximo de 100 iterações.
+[00:11:41.870 -> 00:11:45.670] Vamos ver agora como o algoritmo processa esses dados, passo a passo em
+[00:11:45.670 -> 00:11:49.910] pseudo código. Primeiro definimos os parâmetros, 30 agentes com no máximo
+[00:11:49.910 -> 00:11:55.590] 100 iterações e os limites de busca entre 5.12 e 5.12, em seguida o algoritmo
+[00:11:55.590 -> 00:11:59.750] gera 30 soluções aleatórias dentro desse intervalo, cada agente recebe uma
+[00:11:59.750 -> 00:12:04.550] posição inicial de x e y e a cada iteração o algoritmo primeiro calcula o valor
+[00:12:04.550 -> 00:12:09.230] da função para cada agente, que é o que chamamos de fitness, e depois ordena
+[00:12:09.230 -> 00:12:14.030] todos os agentes da melhor para a pior solução. Como queremos minimizar o
+[00:12:14.030 -> 00:12:17.950] menor valor é o melhor, por fim atribui pesos dando mais
+[00:12:17.950 -> 00:12:22.950] influência às melhores soluções encontradas até aquele momento.
+[00:12:22.950 -> 00:12:26.510] Com os pesos definidos o algoritmo atualiza a posição de cada agente
+[00:12:26.510 -> 00:12:30.390] combinando três forças, a primeira que a aproximação da melhor solução já
+[00:12:30.390 -> 00:12:35.990] encontrada, a exploração de novas regiões e uma variável aleatória que
+[00:12:35.990 -> 00:12:39.590] evita que o algoritmo fique preso em um mínimo local. Se algum agente
+[00:12:39.590 -> 00:12:43.750] ultrapassar os limites definidos sua posição é corrigida de volta para
+[00:12:43.750 -> 00:12:47.310] dentro do intervalo permitido. Ao final de cada iteração o algoritmo
+[00:12:47.310 -> 00:12:51.390] verifica se encontrou uma solução melhor do que armazenado até então e
+[00:12:51.390 -> 00:12:55.070] aí se enguarda essa melhor solução. Todo esse processo se repete durante
+[00:12:55.070 -> 00:12:59.830] 100 iterações. Ao final o algoritmo retorna a melhor posição encontrada e o
+[00:12:59.830 -> 00:13:05.950] valor correspondente da função objetivo. Resumindo o que acabamos de ver o
+[00:13:05.950 -> 00:13:09.310] algoritmo gera 30 soluções aleatórias, calcula a função objetivo para cada
+[00:13:09.310 -> 00:13:13.990] agente, ordena os agentes pela qualidade da solução e por fim atribui pesos
+[00:13:13.990 -> 00:13:18.110] com mais influência às melhores. Em seguida ele atualiza a posição de
+[00:13:18.110 -> 00:13:22.230] cada agente equilibrando três coisas que a aproximação da melhor solução, a
+[00:13:22.230 -> 00:13:25.950] exploração de novas regiões e a variação aleatória para evitar mínimos locais.
+[00:13:25.950 -> 00:13:30.750] Depois ele corrige as posições que ultrapassem os limites, guarda a melhor
+[00:13:30.750 -> 00:13:33.990] solução da iteração, repete esse ciclo até atingir o número máximo de
+[00:13:33.990 -> 00:13:38.430] iterações. Então o pseudo código que a gente vê agora está resumido aqui em uma
+[00:13:38.430 -> 00:13:43.830] sentença, em um parágrafo. Então para arrematar essa parte a
+[00:13:43.830 -> 00:13:47.870] saída do algoritmo apresenta a melhor posição encontrada e o valor
+[00:13:47.870 -> 00:13:51.630] correspondente na função objetivo. Nesse exemplo os valores de x e y
+[00:13:51.630 -> 00:13:55.510] ficaram muito próximos de zero e o valor da função também ficou muito
+[00:13:55.510 -> 00:14:00.110] próximo de zero na iteração 87. Sabemos que o resultado ótimo da função
+[00:14:00.110 -> 00:14:04.990] RESTREET ocorre exatamente quando x e y são iguais a zero, gerando o valor
+[00:14:04.990 -> 00:14:09.030] zero. Então quanto mais próximo de zero estiver o resultado apresentado,
+[00:14:09.030 -> 00:14:13.990] melhor foi a solução encontrada. Podemos representar isso com uma curva
+[00:14:13.990 -> 00:14:17.710] de convergência decrescente que se estabiliza quando os agentes convergem
+[00:14:17.710 -> 00:14:21.670] para uma região promissora. É importante destacar que o SMA é um algoritmo
+[00:14:21.670 -> 00:14:26.630] estocástico, ou seja, ele é baseado em aleatoriedade. Isso significa que o
+[00:14:26.630 -> 00:14:31.150] resultado pode variar levemente a cada execução, mas o algoritmo tende a
+[00:14:31.150 -> 00:14:36.030] encontrar consistentemente soluções de alta qualidade, próximas do ótimo
+[00:14:36.030 -> 00:14:39.510] local. Esse exemplo simplificado mostra como o
+[00:14:39.510 -> 00:14:43.750] comportamento adaptativo do organismo pode ser transformado em um
+[00:14:43.750 -> 00:14:47.030] procedimento computacional. A mesma lógica pode ser aplicada a
+[00:14:47.030 -> 00:14:51.710] problemas reais muito maiores, que serão apresentados agora pela Fernanda.
+[00:14:53.710 -> 00:14:56.870] E nessa sessão a gente então pode ver quais as aplicações práticas que essa
+[00:14:56.870 -> 00:15:00.630] tecnologia de fungo acabam inspirando. A começar pela ideia de uma equipe de
+[00:15:00.630 -> 00:15:04.070] pesquisadores japoneses liderada pelo biólogo e matemático da
+[00:15:04.070 -> 00:15:07.630] Universidade de Hokkaido ali nos anos 2000. E a ideia deles consistia
+[00:15:07.630 -> 00:15:12.350] basicamente na tentativa de mapear a malha ferroviária de Tóquio usando
+[00:15:12.350 -> 00:15:16.590] um fungo da espécie Fizarum polycefalo, para encontrar esse caminho mais
+[00:15:16.630 -> 00:15:20.150] curto entre duas cidades distintas. E a inspiração do funcionamento desse
+[00:15:20.150 -> 00:15:23.310] sistema seria na forma como esses fungos se alimentam, porque quando ele
+[00:15:23.310 -> 00:15:29.110] busca por bactérias ou esporos ali no ambiente, ele começa a crescer para
+[00:15:29.110 -> 00:15:32.510] fazer a digestão usando o próprio corpo. E para continuar crescendo e
+[00:15:32.510 -> 00:15:37.390] estourando ele transforma a estrutura corporal dele, que são de
+[00:15:37.390 -> 00:15:41.710] filamentos mais finos assim, uma rede simples e eficiente que acaba
+[00:15:41.870 -> 00:15:46.150] transportando um volume maior de nutrientes e se expandindo ao longo do
+[00:15:46.150 -> 00:15:49.550] tempo. Mas eles também tinham alguns desafios para descobrir como que esse
+[00:15:49.550 -> 00:15:53.350] fungo ou como esse slime mount se comportaria em um problema de rede
+[00:15:53.350 -> 00:15:56.430] ferroviária, porque o próprio planejamento da rede ferroviária já é muito
+[00:15:56.430 -> 00:16:00.470] difícil pelas compensações de conectar todas essas cidades usando o menor
+[00:16:00.470 -> 00:16:03.830] caminho, que isso muitas vezes poderia obrigar que essas pessoas
+[00:16:03.830 -> 00:16:06.950] seguissem rotas que fossem muito indiretas entre duas cidades.
+[00:16:06.990 -> 00:16:11.790] E isso pode, essa essa projeção poderia fazer com que uma única
+[00:16:11.790 -> 00:16:15.750] falha de sistema isolasse grande parte dessa rede. Então, como
+[00:16:15.790 -> 00:16:19.070] eles ainda não conseguiam determinar matematicamente uma solução que fosse
+[00:16:19.070 -> 00:16:22.670] perfeita para o problema, eles tentaram se aproveitar dessa lógica de
+[00:16:22.670 -> 00:16:27.230] busca por alimentos desse fungo e pegaram flocos de aveia em placas
+[00:16:27.230 -> 00:16:31.230] assim e posicionaram de forma que formasse um padrão de trilha
+[00:16:31.230 -> 00:16:34.630] muito parecido com a localização das cidades que ficam ao redor de
+[00:16:34.630 -> 00:16:38.030] Tóquio. E eles impregnaram essas placas com a espécie do polycefalum
+[00:16:38.350 -> 00:16:41.110] no ponto que apresentava a cidade de Tóquio. E aí depois de observar
+[00:16:41.110 -> 00:16:44.150] por algumas horas, esse fungo cresceu criando mais filamentos
+[00:16:44.350 -> 00:16:49.150] que interligavam essas fontes de alimento representando as cidades
+[00:16:49.910 -> 00:16:53.470] e simulou quase de forma perfeita esse sistema ferroviário.
+[00:16:53.790 -> 00:16:56.590] E aí eles concluíram que talvez fosse possível criar um orítimo
+[00:16:56.590 -> 00:17:00.990] modelo computacional e eventualmente até contribuir na engenharia
+[00:17:00.990 -> 00:17:03.750] de outras redes de transporte que fossem melhores.
+[00:17:05.390 -> 00:17:08.390] Outra aplicação foi na Amália Vodoviaria Canadense inspirada
+[00:17:08.390 -> 00:17:11.910] pela mesma Tecnologia dos Fungos, onde dois cientistas da computação
+[00:17:11.950 -> 00:17:14.310] eles perceberam que esse comportamento da inteligência
+[00:17:14.310 -> 00:17:16.950] coletiva era muito.
+[00:17:16.950 -> 00:17:19.790] Eficaz mesmo para mapear esses problemas, mas para resolver
+[00:17:19.790 -> 00:17:22.390] esses problemas de mapeamento e outros problemas mais complexos.
+[00:17:22.830 -> 00:17:25.230] Então eles aplicaram esse experimento feito em Tóquio usando agora
+[00:17:25.230 -> 00:17:27.230] o mapa rodoviário do Canadá,
+[00:17:28.710 -> 00:17:32.390] que foi um sistema de transporte também projetado para que eles
+[00:17:32.390 -> 00:17:35.270] conseguissem conectar todas as províncias do país por meio dessas rodovias.
+[00:17:36.230 -> 00:17:39.470] E aí nessas figuras eles ilustraram a configuração do experimento,
+[00:17:39.470 -> 00:17:44.190] a figura onde ela mostra onde as áreas urbanas e os vértices de transporte
+[00:17:44.510 -> 00:17:48.790] eles foram representados pelos flocos de abeia que os fungos iam ter que perseguir.
+[00:17:49.110 -> 00:17:52.270] E a figura B mostra essa rede de transporte já desenvolvida
+[00:17:52.270 -> 00:17:56.830] pela espécie do policefum em cima de um mapa rodoviário do Canadá.
+[00:17:58.310 -> 00:18:02.710] Então eles modelaram isso com grafos planares,
+[00:18:02.870 -> 00:18:07.070] com a estrutura de grafos planares, onde cada grafo seria uma tupla,
+[00:18:07.710 -> 00:18:11.950] seria o conjunto de áreas urbanas e o E seria o conjunto de arestas
+[00:18:12.430 -> 00:18:15.430] e o conjunto W com cada peso ou probabilidade
+[00:18:15.430 -> 00:18:18.110] para cada uma dessas arestas associadas.
+[00:18:18.110 -> 00:18:21.790] E aí como é baseado nisso, para cada duas dessas regiões assim,
+[00:18:22.110 -> 00:18:25.310] a e b desse conjunto das áreas urbanas, eles teriam uma aresta
+[00:18:25.310 -> 00:18:28.030] conectando essas cidades
+[00:18:28.390 -> 00:18:31.430] caso uma conexão ou um erro desse fungo fosse registrado
+[00:18:31.430 -> 00:18:33.910] em pelo menos um desses experimentos feitos.
+[00:18:33.910 -> 00:18:36.430] E se essa aresta em questão tivesse uma probabilidade
+[00:18:36.430 -> 00:18:40.350] de ter algum peso associado a ela, esse peso, no caso, a gente faz
+[00:18:40.870 -> 00:18:43.790] encontrando ali a razão entre o número de experimentos
+[00:18:43.830 -> 00:18:46.190] onde aconteceu essa ligação entre essas duas cidades,
+[00:18:46.470 -> 00:18:49.470] entre esses dois pontos que eles passaram e divide
+[00:18:49.710 -> 00:18:52.110] pelo número total de experimentos.
+[00:18:52.110 -> 00:18:55.710] Então, por exemplo, se eles observassem que um tubo gerado pelo fungo
+[00:18:56.110 -> 00:18:58.390] que conectasse duas regiões a e b em cinco experimentos,
+[00:18:58.590 -> 00:19:01.750] aí o peso dessa aresta seria os cinco experimentos dividido
+[00:19:01.750 -> 00:19:03.830] pelo total de experimentos que eles fizeram.
+[00:19:04.510 -> 00:19:07.630] E aí nessa figura, ele faz a comparação entre a rede A,
+[00:19:07.790 -> 00:19:10.190] que é a rede de rodovias real do Canadá,
+[00:19:10.870 -> 00:19:13.670] e a B, que é a representação em grafo dessas estruturas,
+[00:19:14.030 -> 00:19:16.790] da maneira que eles modelaram esse problema.
+[00:19:20.940 -> 00:19:23.220] E aí um professor lá da Universidade de Oxford,
+[00:19:23.220 -> 00:19:26.540] ele é co-autor também em alguns estudos envolvendo essa tecnologia de design bonds.
+[00:19:26.980 -> 00:19:29.140] Ele conclui também que esse comportamento dos fungos
+[00:19:29.140 -> 00:19:31.300] otimizava bastante esses problemas mais complaintos
+[00:19:31.700 -> 00:19:33.100] e que isso era totalmente para ser muito útil
+[00:19:33.900 -> 00:19:35.300] tanto para esses experimentos já feitos,
+[00:19:35.300 -> 00:19:37.860] quanto para a criação de outras centros que precisassem
+[00:19:37.860 -> 00:19:40.740] de se adaptar ao longo do tempo de forma mais dinâmica.
+[00:19:41.220 -> 00:19:44.300] E aí, como por exemplo, os sistemas sem fios de curtautância
+[00:19:44.300 -> 00:19:47.020] com alguns sensores, eles poderiam fornecer a letra de incêndio
+[00:19:47.020 -> 00:19:49.300] e de inundação de forma que se espalam.
+[00:19:49.300 -> 00:19:52.700] E aí essas redes descentralizadas também poderiam ser muito importantes
+[00:19:52.700 -> 00:19:54.340] para os soldados em campos de batalha
+[00:19:54.340 -> 00:19:57.460] ou até mesmo para a gente é muito bom explorando ambientes perigosos.
+[00:19:58.380 -> 00:20:01.980] E assim, a compusão de todas essas terras e desses experimentos
+[00:20:02.260 -> 00:20:04.820] é que essa tecnologia desses fungos pode sim servir muito
+[00:20:04.820 -> 00:20:06.740] como uma abordagem ótima,
+[00:20:06.740 -> 00:20:08.620] chegar pelo menos perto de uma solução ótima
+[00:20:08.620 -> 00:20:11.260] para ajudar esses engenheiros e esses pesquisadores
+[00:20:11.260 -> 00:20:13.900] na projeção de redes de transportes melhores
+[00:20:13.900 -> 00:20:16.140] e além de ver brecha também para novos famosos
+[00:20:16.140 -> 00:20:17.300] da pesquisa científica.

@@ -1,0 +1,499 @@
+Transcrição de: SSO - FelipeBonetti_VictorHugo_JoãoPedro_LazaroJoabe.mp4
+============================================================
+
+--- Texto completo ---
+
+specificamente aplicada a ajustes de parâmetros. Os integrantes do grupo são Filipe, que sou eu, Vitor Hugo Borges, João Pedro de Oliveira Marques, Lázaro Joab e Nuno Soares. Bom, aqui a gente tem o roteiro da nossa apresentação. A gente começa com a introdução, mostrando o contexto, a motivação e a inspiração biológica nas aranhas sociais. Depois a gente vai pro funcionamento do algoritmo, falar sobre a população, a divisão entre machos e fêmeas, cálculo de fitness, peso e vibrações na teia. Depois a estrutura do algoritmo, fluxo do algoritmo, reprodução, critério de parada e aplicações. E por fim, a implementação do SSO, usando ele para ajustes de parâmetros em um algoritmo genético. Depois os resultados e a conclusão disso. Bom, aqui na introdução, acho que antes de entender o algoritmo, como ele funciona, acho que vale a pena responder uma pergunta. O porquê que a gente estuda o SSO? Hoje existem diversos problemas em que encontrar a melhor solução é extremamente difícil. Planejar rotas ou ajustar modelos de A, selecionar os melhores parâmetros para um sistema de algoritmo genético que seja. Tudo isso envolve milhares ou milhares de possibilidades. Os métodos tradicionais, muitas vezes eles não conseguem resolver esses problemas em tempo viável. E por isso os pesquisadores passaram a buscar inspirações na natureza, dando origem aos algoritmos bem inspirados. E dessa maneira que o SSO surge justamente nesse contexto. E propondo uma abordagem diferente baseado no comportamento cooperativo das aranhas. As aranhas sociais, no caso. Bom, quando a gente pensa em aranha, pelo menos eu achava assim, eu não imaginava que existia aranhas que viviam em sociedade. Mas existem, na verdade, algumas espécies desse jeito que vivem em grandes colônias e elas compartilham da mesma teia. Essas aranhas, elas trabalham juntas para capturar a presa, proteger a colônia e manter a teia. Além disso, elas se comunicam usando de vibrações. Elas propagam as vibrações pelas teias e se comunicam dessa maneira. Outro aspecto interessante também, que é abordado no algoritmo, é que machos e fêmeas possuem comportamentos diferentes dentro da colônia. Essa divisão de funções entre machos e fêmeas contribui para o sucesso do grupo. Foi justamente nessa organização social que chamou a atenção dos pesquisadores. Bom, a grande ideia do SSO foi transformar esse comportamento natural em uma estratégia computacional. No algoritmo, cada aranha representa uma solução candidata para o problema. A teia passa a representar o espaço de busca, enquanto as vibrações representam o compartilhamento de informações entre as soluções. Quanto melhor uma solução, maior a vibração que ela produz e maior a sua influência sobre as demais soluções possíveis. Além disso, o algoritmo também reproduz a diferença entre machos e fêmeas, utilizando estratégias distintas de movimentação e reprodução para manter a diversidade da população. O SSO é um algoritmo baseado em população, como eu falei até agora. Ou seja, ele trabalha simultaneamente diversas soluções possíveis, soluções candidatas. Ele pertence à categoria dos algoritmos de inteligência de enxame, pois não existe um controlador central, a solução é a emergência da interação entre os indivíduos. Entre suas características estão a comunicação por vibrações, a divisão da população entre machos e fêmeas e o uso de reprodução para gerar novas soluções e o mecanismo de busca equilibrado entre explorar novas regiões e o refinamento das soluções encontradas até o momento. O principal objetivo do SSO é encontrar a solução de alta qualidade para problemas de otimização. Para isso, o algoritmo procura explorar diferentes regiões do espaço, do espaço de busca, sem perder o foco nas melhores soluções encontradas até então. Esse equilíbrio reduz a chance de convergência prematura para últimos locais e aumenta a probabilidade de encontrar solução mais próxima a um ótimo global. Bom, por essas características que o SSO vem sendo aplicado em diversas áreas, como inteligência artificial, engenharia, processamento de imagens, logística e otimização de sistemas. Bom, agora que vimos de onde surgiu a inspiração do SSO, vamos entender como ele realmente funciona. O primeiro conceito importante é entender o que representa uma aranha dentro do algoritmo. No SSO, cada aranha vai corresponder a uma possível solução do problema que queremos resolver. A solução vai ser formada por N aranhas e cada um ocupa uma posição dentro do espaço de busca. Essa posição nada mais é do que um conjunto de valores que representam a solução candidata. Depois que cada solução é criada, ela é avaliada através de uma função chamada fitness. O fitness vai medir o quão boa aquela solução é e a partir do fitness vai ser calculado o peso que representa a influência que aquela aranha vai ter sobre as outras. Então, a gente pode pensar da seguinte forma, e quanto melhor for a solução encontrada pela aranha, maior vai ser o seu peso e maior vai ser sua influência sobre o restante da população. E em cada interação do algoritmo, as aranhas vão atualizar suas posições, tentando encontrar soluções ainda melhores. E um diferencial do SSO em relação a outras meteorísticas é que ele divide a população em machos e fêmeas. E cada grupo vai possuir regras próprias de movimentação. As fêmeas ali vai representar a maior parte da população, elas podem ser atraídas quanto repelidas por outras aranhas e essa decisão vai depender das vibrações percebidas na teia e também de alguns fatores aleatórios. Isso ajuda a evitar que todas as soluções caminhem exatamente para o mesmo lugar. Agora, os machos vão ser divididos em dois grupos. Os machos dominantes, que procuram se aproximar das fêmeas e podem participar da reprodução do algoritmo, e os machos não dominantes, que possuem outro comportamento. Em vez dele competir diretamente, eles tendem a se mover em direção ao centro, ponderado dos demais machos. E essa diferença de comportamento aumenta a diversidade da população e faz também com que diferentes regiões do espaço de busca sejam exploradas. Depois que cada aranha representa uma solução, a gente precisa saber qual delas vai ser a melhor. E para isso a gente vai utilizar o fitness. O fitness é uma medida que vai mostrar a qualidade da solução. Dependendo do problema, esse valor representa o erro, o lucro, a distância, o custo, ou qualquer outra medida que a gente quiser utilizar. Em seguida, esse fitness vai ser convertido em um peso, e o peso serve para indicar o quanto que aquela aranha vai influenciar as outras durante o processo de busca. Essa fórmula mostrada aqui no slide faz uma normalização dos valores. Ela vai pegar o fitness da aranha, comparar com o melhor e o pior fitness encontrados na população. Dessa forma, o peso vai sempre ficar dentro de uma faixa padronizada. Assim, soluções melhores recebem pesos maiores e soluções piores recebem pesos menores. Esse peso será muito importante no próximo passo, que vai ser o cálculo das vibrações na teia. Na natureza, as aranhas conseguem perceber o que acontece na teia através das vibrações. E o algoritmo utiliza exatamente essa ideia, que as vibrações funcionam como uma forma de comunicação entre as soluções, e a intensidade da vibração depende de dois fatores. O primeiro é o peso da aranha, que está emitindo a vibração, quanto melhor for a solução, maior vai ser o peso e mais forte vai ser a sua influência também. E o segundo é a distância entre as duas aranhas, porque quanto mais próximas elas estiverem, mais intensa vai ser a vibração percebida, e se elas estiverem muito distantes, essa influência diminui rapidamente. Então a gente pode resumir dessa forma, que uma aranha boa e próxima exerce bastante influência sobre a outra, já uma aranha distante ou com a solução ruim praticamente não vai influenciar no movimento das demais. E esse mecanismo permite que as informações mais relevantes se espalhem pela população, sem que todas as aranhas sigam exatamente o mesmo caminho. Depois de calcular as vibrações, chega o momento principal do algoritmo, que é a atualização das posições. Cada interação, todas as aranhas analisam as vibrações recebidas e decidem para onde elas vão se movimentar. E as fêmeas alternam os movimentos de atração e repulsão. Isso ajuda a manter a diversidade da população e evita a convergência prematura. Os machos vão seguir regras diferentes, porque dependendo de seres dominantes ou não dominantes. Além disso, existe sempre um componente aleatório durante o movimento. Essa aleatoriedade vai impedir que todas as aranhas façam exatamente os mesmos movimentos. E mesmo quando existe uma solução muito boa, o algoritmo continua explorando novas regiões do espaço de busca. E no final, as melhores soluções vão acabar influenciando o restante da população, sem eliminar completamente a exploração das novas possibilidades. E esse equilíbrio entre exploração e intensificação é justamente o que torna o Social Spider Optimization eficiente em diversos problemas de otimização. Agora que entendemos como as aranhas representam soluções, como elas se comunicam através das vibrações e como ocorre a movimentação da população, agora o próximo passo vai ser a gente entender a estrutura completa do algoritmo. Bom, agora que o Vitor explicou a população, os pesos das vibrações e a diferença entre mágicas e fêmeas, eu vou mostrar como esses elementos são organizados dentro da estrutura completa do SSO. Basicamente, a ideia aqui é entender a ordem em que cada operação acontece até o algoritmo encontrar uma boa solução, tá bom? Então, o SSO funciona com um ciclo com seis etapas principais. O primeiro acontece a inicialização, onde o algoritmo cria as aranhas, posiciona cada uma dentro do espaço de busca e separa a população entre mágicos e fêmeas. Depois, cada aranha é avaliada, a posição dela representa uma solução candidata e o fitness é o que indica a qualidade dessa solução. A partilha de valor é calculado o peso da aranha e na terceira etapa é quando o algoritmo calcula as vibrações da teia e essas vibrações permitem que as aranhas percebam a qualidade e a posição uma das outras, beleza? E aí é quando, na próxima etapa, já na quarta etapa, a gente tem um movimento. As fêmeas dos machos dominantes e os machos não dominantes possuem regras diferentes de atualização, beleza? Na frente a gente vai detalhar um pouco mais sobre isso. Em seguida, pode ocorrer a reprodução entre o macho dominante e as fêmeas próximas. Por fim, o algoritmo verifica o critério de parada e, se ele ainda não tiver sido atingido, todo esse ciclo começa novamente. Esse fluxo também pode ser representado de uma forma mais próxima da implementação, por meio do pseudocode, que é o que a gente vai ter aqui no próximo slide. Aqui a gente tem uma versão resumida. Então, primeiro, são definidas os limites das variáveis, o tamanho da população e o número de iterações. Depois, o algoritmo cria posições aleatórias para as aranhas e separa a população entre machos e fêmeas. Cada posição aqui é avaliada, recebe um fitness e, a partir dele, um peso. A partir daí começa um laço principal. Dentro desse laço, o algoritmo calcula as vibrações, movimenta as fêmeas, movimenta os machos dominantes e não dominantes e verifica se as novas posições continuam dentro dos limites permitidos. Depois, pode acontecer a reprodução e a substituição de uma solução ruim por um descendente melhor. Quando o critério de parada é atingido, o SSO retorna a melhor solução encontrada e, assim, o mais importante é perceber que o algoritmo não encontra a resposta de uma vez. Ele é cíclico, então ele vai melhorar nas soluções e quando ele encontrar o critério de parada é quando ele vai resolver. E não necessariamente é uma solução muito boa, vai depender muito do critério de parada e de quantos ciclos ele fez para chegar nesse ponto. Aqui a gente vai falar agora sobre a inicialização e avaliação. Cada aranha recebe uma posição representada por um vetor. Um vetor é basicamente um conjunto de valores e cada valor representa uma variável em que o algoritmo precisa otimizar. No nosso estudo de caso aqui, por exemplo, esses valores representam parâmetros do algoritmo genético. Então, lembrando aí da parte anterior da matéria, da disciplina, como o tamanho da população, o número de gerações e a taxa de mutação e o tamanho do torneio podem ser parametrizáveis aqui, cada aranha corresponde a uma configuração diferente do AG. Então a ideia do nosso estudo de caso aqui é melhorar esses parâmetros do AG. Esses valores, eles precisam respeitar os limites mínimos e máximos definidos pelo grupo. Depois que essas posições elas são criadas, cada aranha é avaliada pela função objetivo e essa função é o que calcula o fitness e mostra se aquela configuração é boa ou ruim. O fitness é transformado em um peso normalizado e quanto melhor a solução, maior é a tendência de sua influência sobre as outras aranhas. Aqui o algoritmo também registra a melhor solução encontrada até aquele momento. Então no final do ciclo esse valor que é guardado ele entrega pra gente como a solução final. A melhor solução encontrada até o momento. Depois da avaliação é onde começa a principal operação de busca do SSO, que é o movimento das aranhas. As operações de movimento, as fêmeas utilizam principalmente duas referências pra se movimentar. Uma aranha próxima, que seja melhor do que elas e a melhor aranha de toda a população. Dependendo das vibrações e também de fatores aleatórios, a fêmea pode se aproximar ou se afastar dessas referências. A atração ajuda a explorar regiões que já apresentam boas soluções e a repulsão ajuda a manter diversidade e evita que todas as aranhas se concentrem cedo demais. Já os machos são divididos em dominantes e não dominantes com base no peso mediano da população masculina. Os machos dominantes se movimentam em direção às fêmeas próximas e podem participar da reprodução. Já os não dominantes se aproximam do centro ponderado dos machos. Além disso, os movimentos possuem fatores aleatórios. Por isso, duas execuções do mesmo algoritmo podem seguir caminhos diferentes, tá bom? Então, depois do movimento, o algoritmo também verifica se há alguma posição dos limites permitidos e, caso isso aconteça, ele precisa ser corrigido. A reprodução aqui acontece entre machos dominantes e as fêmeas que estão dentro de um determinado raio de acasalamento. Esse raio é calculado considerando a amplitude das variáveis do problema e o número de dimensões. Na prática, ele serve para definir quais fêmeas estão próximas do suficiente macho dominante e, quando existem fêmeas dentro desse raio, o algoritmo pode gerar um descendente. Esse descendente combina valores dos indivíduos participantes. A escolha é feita por uma espécie de roleta na qual as aranhas, o maior peço possui mais chance de transmitir suas características. E, por exemplo, um parâmetro de descendente pode vir de um macho, outro pode vir de uma fêmea e outro de uma segunda fêmea. Daí, depois disso, o descendente também é avaliado e, se ele for melhor do que a pior aranha da população, ele entra no lugar dela. Caso contrário, a população continua como ela estava. Então, resumindo, a reprodução cria novas combinações mas a substituição só acontece quando existe uma melhora. E, depois do movimento e da reprodução, o algoritmo precisa decidir se continua ou se encerra a execução. E é aqui que a gente chega nos critérios de parada e aplicações. O critério de parada mais simples é o número máximo de interações e, aqui, nesse caso, o algoritmo executa uma quantidade definida de ciclos e retorna à melhor solução encontrada. Também é possível encerrar por destaginação, que é quando a solução deixa de melhorar por várias interações e outro critério seria atingir uma qualidade satisfatória ou um limite de tempo máximo para evitar que fique rodando infinitamente. Em relação às aplicações, o SSO foi, inicialmente, utilizado em problemas de otimização numérica. Depois, ele também passou a ser estudado em áreas como seleção de atributos, ajustes de hiperparâmetros, que dá muito trabalho de fazer na mão, sistemas de energia e problemas de engenharia. De maneira geral, ele pode ser aplicado quando uma solução pode ser apresentada por um conjunto de avaliáveis e avaliada por uma função objetivo. Então, essa é a estrutura geral do SSO. Agora, o Lázaro vai mostrar para a gente como esse funcionamento foi utilizado na nossa implementação e ajustar os parâmetros do algoritmo genético. Olá, pessoal, eu sou o Lázaro. A gente vai apresentar agora a implementação e os resultados do Social Spider Optimization. Bom, a gente usou esse algoritmo como uma ferramenta para auxiliar a gente num problema do algoritmo genético, que era a regulação de parâmetros. A gente, com base na observação dos resultados, teria que ajustar ali a taxa de mutação, o tamanho da população e assim por diante. Então, a gente pensou em utilizar o SSO como regulador automático. Então, ele vai executar o algoritmo genético e vai ajustar ali os parâmetros com base no que ele observa. Então, esse é o nosso problema principal. Ele vai testar as combinações, vai achar a solução e vai fazer a avaliação. Bom, cada posição do SSO vai significar um conjunto de parâmetros do algoritmo genético. Então, parâmetros como população, a quantidade de geração, a taxa de mutação, torneio, elitismo, tudo isso está codificado no SSO. Então, ele vai executar o algoritmo genético e fazer esses ajustes conforme o que ele observa. Bom, a função fitness que a gente vai usar por SSO vai ser basicamente olhar para o algoritmo genético e ver qual que é o melhor indivíduo. Ou seja, ele vai usar a mesma função fitness do AG. O objetivo aqui é minimizar a fitness do AG, porque como é um problema de criptografia, é o mesmo problema do trabalho anterior. Quanto menor for a diferença dos dois operandos, quanto maior é a função fitness. Ou seja, a gente vai pegar o inverso da função fitness. Então, quanto menor, a fitness maior, ou seja, melhor aquele indivíduo. Mas assim, o SSO não resolve diretamente o problema, mas ele vai indicando e vai buscando parâmetros que produzam as melhores soluções. Então, basicamente é composto por... A gente vai gerar as configurações iniciais, as combinações possíveis, vai avaliar cada um e vai atualizando conforme ele vai acompanhando a diferença, a variação. Depois de a gente executar isso, o link do repositório para quem quiser, quem tiver curiosidade de ver o projeto, está no final do slide. Já a gente passa por lá. Mas assim, teve um desempenho muito significativo quando a gente testa com aqueles cinco problemas passados no trabalho anterior. A gente, aqui no nosso grupo, a gente tentou deixar o algoritmo genético suficiente com base na nossa observação e a gente teve uma convergência média de 33% devido à diferença das palavras. Então, tinha palavras com mais caracteres únicos, menos caracteres únicos, repetição e tudo isso influenciou muito deixando o nosso algoritmo genético com um desempenho um pouco questionável. A gente ajustou ele com o SSO e o ganho foi muito considerável. A convergência saiu de 33% para 92%, porque a gente aplicou justamente o SSO para ele ir corrigindo os parâmetros conforme o que ele observava. Ainda assim, o problema do Crossroads igual a Danger foi o mais desafiador, mas a convergência foi 66%, que foi muito significativo do que o que a gente tinha feito olhando, vamos dizer assim, manualmente. Então, o ganho de desempenho foi feito basicamente às custas do Crossroads, porque ele puxou o desempenho para baixo. Os outros quatro problemas teve uma convergência muito alta, muito próximo de 100%. E os parâmetros que a gente passou para o SSO para ele poder fazer essa configuração do AG foram esses, a gente colocou 15 aranhas, colocou 5 iterações, o número de iterações, aqui a razão de FEMUS foi 0,6%, o coeficiente de cooperação foi de 0,8%, o de atração 0,9%, o tamanho do passo foi 0,2%, a gente manteve o elitismo do AG em 10%. Então, o algoritmo de SSO tem muitas vantagens, mas ele também, como todo algoritmo, tem limitações. As vantagens são, ele reduz a dependência de ajuste manual, então você consegue definir ele como um regulador automático de parâmetros sem ficar analisando as iterações e tentando bolar algum tipo de ideia para poder ajustar e explorar mais o espaço de busca, o SSO faz isso, ele explora várias regiões do seu espaço de busca, ele combina muito bem diversidade e iteração social, que é justamente o equilíbrio que o AG pede. Então, ele pode melhorar muito ao longo do tempo. Porém, as limitações dele é que ele vai, invariavelmente, executar mais vezes o AG, já que cada aranha é uma solução possível e para cada aranha ele vai ter que executar o AG. Então, ainda mais no nosso caso, que a gente executou mil vezes, se aumenta a capacidade, a número de execuções do seu algoritmo. E os parâmetros do SSO também precisam ser definidos. Você define o parâmetro do SSO e ele vai definir os parâmetros do AG. Então, dependendo da sua definição nos parâmetros do SSO, você pode definir o seu resultado ou não, puxando ele para cima ou para baixo. E ele não garante o ótimo global em todas as execuções. Bom, a conclusão geral que a gente tem desse algoritmo é que, como a gente diz, as aranhas representam as soluções, ele funciona muito bem como um regulador de parâmetros, mas tem limitações. Então, ele pode atuar como um optimizador de parâmetros e macho e fêmea, usar a regra diferente faz muita diferença da forma como os colegas apresentaram. É o ponto chave do algoritmo. Então, no fundo, os bons resultados ainda assim vão depender da função de avaliação e do equilíbrio entre desempenho e custo. Qualquer extremidade que pende para um lado vai acabar puxando o desempenho para baixo. Essa aqui foi as nossas referências. E, por último, o link do código está aqui nesse reposistório. Quem quiser dar uma olhada lá vai estar o SSO e o AG. Nesse caso aqui, o projeto já contempla os dois juntos. A gente já desenvolveu o SSO como um regulador de parâmetros automático para o AG. Quem quiser dar uma olhada, tiver curiosidade, esse aqui é o link. Muito obrigado pela atenção de todos. Bons estudos.
+
+--- Transcrição com marcação de tempo ---
+
+[00:00:00.000 -> 00:00:04.000] specificamente aplicada a ajustes de parâmetros.
+[00:00:04.000 -> 00:00:08.000] Os integrantes do grupo são Filipe, que sou eu,
+[00:00:08.000 -> 00:00:13.000] Vitor Hugo Borges, João Pedro de Oliveira Marques, Lázaro Joab e Nuno Soares.
+[00:00:13.000 -> 00:00:16.000] Bom, aqui a gente tem o roteiro da nossa apresentação.
+[00:00:16.000 -> 00:00:20.000] A gente começa com a introdução, mostrando o contexto, a motivação
+[00:00:20.000 -> 00:00:24.000] e a inspiração biológica nas aranhas sociais.
+[00:00:24.000 -> 00:00:27.000] Depois a gente vai pro funcionamento do algoritmo,
+[00:00:27.000 -> 00:00:30.000] falar sobre a população, a divisão entre machos e fêmeas,
+[00:00:30.000 -> 00:00:34.000] cálculo de fitness, peso e vibrações na teia.
+[00:00:35.000 -> 00:00:39.000] Depois a estrutura do algoritmo, fluxo do algoritmo, reprodução,
+[00:00:39.000 -> 00:00:42.000] critério de parada e aplicações.
+[00:00:43.000 -> 00:00:47.000] E por fim, a implementação do SSO,
+[00:00:47.000 -> 00:00:52.000] usando ele para ajustes de parâmetros em um algoritmo genético.
+[00:00:52.000 -> 00:00:55.000] Depois os resultados e a conclusão disso.
+[00:00:55.000 -> 00:01:01.180] Bom, aqui na introdução, acho que antes de entender o algoritmo,
+[00:01:01.180 -> 00:01:04.180] como ele funciona, acho que vale a pena responder uma pergunta.
+[00:01:04.180 -> 00:01:07.180] O porquê que a gente estuda o SSO?
+[00:01:07.180 -> 00:01:11.180] Hoje existem diversos problemas em que encontrar a melhor solução
+[00:01:11.180 -> 00:01:13.180] é extremamente difícil.
+[00:01:13.180 -> 00:01:16.180] Planejar rotas ou ajustar modelos de A,
+[00:01:16.180 -> 00:01:20.180] selecionar os melhores parâmetros para um sistema de
+[00:01:20.180 -> 00:01:23.180] algoritmo genético que seja.
+[00:01:23.180 -> 00:01:28.180] Tudo isso envolve milhares ou milhares de possibilidades.
+[00:01:29.180 -> 00:01:32.180] Os métodos tradicionais, muitas vezes eles não conseguem
+[00:01:32.180 -> 00:01:35.180] resolver esses problemas em tempo viável.
+[00:01:35.180 -> 00:01:38.180] E por isso os pesquisadores passaram a buscar
+[00:01:38.180 -> 00:01:43.180] inspirações na natureza, dando origem aos algoritmos bem inspirados.
+[00:01:44.180 -> 00:01:49.180] E dessa maneira que o SSO surge justamente nesse contexto.
+[00:01:49.180 -> 00:01:53.180] E propondo uma abordagem diferente baseado no comportamento
+[00:01:53.180 -> 00:01:56.180] cooperativo das aranhas.
+[00:01:56.180 -> 00:01:59.180] As aranhas sociais, no caso.
+[00:01:59.180 -> 00:02:03.180] Bom, quando a gente pensa em aranha, pelo menos
+[00:02:03.180 -> 00:02:07.180] eu achava assim, eu não imaginava que existia
+[00:02:07.180 -> 00:02:10.180] aranhas que viviam em sociedade.
+[00:02:10.180 -> 00:02:13.180] Mas existem, na verdade, algumas espécies desse jeito
+[00:02:13.180 -> 00:02:17.180] que vivem em grandes colônias e elas compartilham da mesma teia.
+[00:02:17.180 -> 00:02:20.180] Essas aranhas, elas trabalham juntas para capturar a presa,
+[00:02:20.180 -> 00:02:23.180] proteger a colônia e manter a teia.
+[00:02:23.180 -> 00:02:27.180] Além disso, elas se comunicam usando de vibrações.
+[00:02:27.180 -> 00:02:30.180] Elas propagam as vibrações pelas teias e se comunicam
+[00:02:30.180 -> 00:02:33.180] dessa maneira. Outro aspecto interessante também, que é
+[00:02:33.180 -> 00:02:37.180] abordado no algoritmo, é que machos e fêmeas
+[00:02:37.180 -> 00:02:41.180] possuem comportamentos diferentes dentro da colônia.
+[00:02:42.180 -> 00:02:48.180] Essa divisão de funções entre machos e fêmeas
+[00:02:48.180 -> 00:02:51.180] contribui para o sucesso do grupo.
+[00:02:51.180 -> 00:02:59.020] Foi justamente nessa organização social que chamou a atenção dos pesquisadores.
+[00:02:59.020 -> 00:03:03.020] Bom, a grande ideia do SSO foi transformar esse comportamento natural
+[00:03:03.020 -> 00:03:06.020] em uma estratégia computacional.
+[00:03:06.020 -> 00:03:09.020] No algoritmo, cada aranha representa uma solução candidata
+[00:03:09.020 -> 00:03:12.020] para o problema. A teia passa a representar o espaço de busca,
+[00:03:12.020 -> 00:03:15.020] enquanto as vibrações representam o compartilhamento
+[00:03:15.020 -> 00:03:18.020] de informações entre as soluções.
+[00:03:18.020 -> 00:03:22.020] Quanto melhor uma solução, maior a vibração que ela produz
+[00:03:22.020 -> 00:03:27.020] e maior a sua influência sobre as demais soluções possíveis.
+[00:03:27.020 -> 00:03:31.020] Além disso, o algoritmo também reproduz a diferença entre machos e fêmeas,
+[00:03:31.020 -> 00:03:35.020] utilizando estratégias distintas de movimentação e reprodução
+[00:03:35.020 -> 00:03:38.020] para manter a diversidade da população.
+[00:03:38.020 -> 00:03:42.850] O SSO é um algoritmo baseado em população,
+[00:03:42.850 -> 00:03:45.850] como eu falei até agora.
+[00:03:45.850 -> 00:03:51.850] Ou seja, ele trabalha simultaneamente diversas soluções possíveis,
+[00:03:51.850 -> 00:03:53.850] soluções candidatas.
+[00:03:53.850 -> 00:03:57.850] Ele pertence à categoria dos algoritmos de inteligência de enxame,
+[00:03:57.850 -> 00:04:00.850] pois não existe um controlador central,
+[00:04:00.850 -> 00:04:06.850] a solução é a emergência da interação entre os indivíduos.
+[00:04:06.850 -> 00:04:11.850] Entre suas características estão a comunicação por vibrações,
+[00:04:11.850 -> 00:04:14.850] a divisão da população entre machos e fêmeas
+[00:04:14.850 -> 00:04:17.850] e o uso de reprodução para gerar novas soluções
+[00:04:17.850 -> 00:04:22.850] e o mecanismo de busca equilibrado entre explorar novas regiões
+[00:04:22.850 -> 00:04:29.510] e o refinamento das soluções encontradas até o momento.
+[00:04:29.510 -> 00:04:35.510] O principal objetivo do SSO é encontrar a solução de alta qualidade
+[00:04:35.510 -> 00:04:37.510] para problemas de otimização.
+[00:04:37.510 -> 00:04:41.510] Para isso, o algoritmo procura explorar diferentes regiões do espaço,
+[00:04:41.510 -> 00:04:44.510] do espaço de busca, sem perder o foco nas melhores soluções
+[00:04:44.510 -> 00:04:46.510] encontradas até então.
+[00:04:46.510 -> 00:04:50.510] Esse equilíbrio reduz a chance de convergência prematura
+[00:04:50.510 -> 00:04:54.510] para últimos locais e aumenta a probabilidade de encontrar
+[00:04:54.510 -> 00:04:58.510] solução mais próxima a um ótimo global.
+[00:04:58.510 -> 00:05:02.510] Bom, por essas características que o SSO vem sendo aplicado
+[00:05:02.510 -> 00:05:04.510] em diversas áreas, como inteligência artificial,
+[00:05:04.510 -> 00:05:06.510] engenharia, processamento de imagens,
+[00:05:06.510 -> 00:05:14.610] logística e otimização de sistemas.
+[00:05:14.610 -> 00:05:17.610] Bom, agora que vimos de onde surgiu a inspiração
+[00:05:17.610 -> 00:05:24.780] do SSO, vamos entender como ele realmente funciona.
+[00:05:24.780 -> 00:05:26.780] O primeiro conceito importante é entender
+[00:05:26.780 -> 00:05:29.780] o que representa uma aranha dentro do algoritmo.
+[00:05:29.780 -> 00:05:34.780] No SSO, cada aranha vai corresponder a uma possível solução
+[00:05:34.780 -> 00:05:36.780] do problema que queremos resolver.
+[00:05:36.780 -> 00:05:38.780] A solução vai ser formada por N aranhas
+[00:05:38.780 -> 00:05:42.780] e cada um ocupa uma posição dentro do espaço de busca.
+[00:05:42.780 -> 00:05:45.780] Essa posição nada mais é do que um conjunto de valores
+[00:05:45.780 -> 00:05:47.780] que representam a solução candidata.
+[00:05:47.780 -> 00:05:52.780] Depois que cada solução é criada, ela é avaliada
+[00:05:52.780 -> 00:05:54.780] através de uma função chamada fitness.
+[00:05:54.780 -> 00:05:57.780] O fitness vai medir o quão boa aquela solução é
+[00:05:57.780 -> 00:06:02.780] e a partir do fitness vai ser calculado o peso
+[00:06:02.780 -> 00:06:05.780] que representa a influência que aquela aranha vai ter
+[00:06:05.780 -> 00:06:07.780] sobre as outras.
+[00:06:07.780 -> 00:06:10.780] Então, a gente pode pensar da seguinte forma,
+[00:06:10.780 -> 00:06:13.780] e quanto melhor for a solução encontrada pela aranha,
+[00:06:13.780 -> 00:06:17.780] maior vai ser o seu peso e maior vai ser sua influência
+[00:06:17.780 -> 00:06:19.780] sobre o restante da população.
+[00:06:19.780 -> 00:06:24.780] E em cada interação do algoritmo, as aranhas
+[00:06:24.780 -> 00:06:27.780] vão atualizar suas posições, tentando encontrar
+[00:06:27.780 -> 00:06:29.780] soluções ainda melhores.
+[00:06:29.780 -> 00:06:39.180] E um diferencial do SSO em relação a outras meteorísticas
+[00:06:39.180 -> 00:06:43.180] é que ele divide a população em machos e fêmeas.
+[00:06:43.180 -> 00:06:48.180] E cada grupo vai possuir regras próprias de movimentação.
+[00:06:48.180 -> 00:06:53.180] As fêmeas ali vai representar a maior parte da população,
+[00:06:53.180 -> 00:06:57.180] elas podem ser atraídas quanto repelidas por outras aranhas
+[00:06:57.180 -> 00:07:01.180] e essa decisão vai depender das vibrações percebidas
+[00:07:01.180 -> 00:07:05.180] na teia e também de alguns fatores aleatórios.
+[00:07:06.180 -> 00:07:09.180] Isso ajuda a evitar que todas as soluções caminhem
+[00:07:09.180 -> 00:07:11.180] exatamente para o mesmo lugar.
+[00:07:11.180 -> 00:07:14.180] Agora, os machos vão ser divididos em dois grupos.
+[00:07:14.180 -> 00:07:19.180] Os machos dominantes, que procuram se aproximar das fêmeas
+[00:07:19.180 -> 00:07:24.180] e podem participar da reprodução do algoritmo,
+[00:07:24.180 -> 00:07:29.180] e os machos não dominantes, que possuem outro comportamento.
+[00:07:29.180 -> 00:07:32.180] Em vez dele competir diretamente, eles tendem
+[00:07:32.180 -> 00:07:34.180] a se mover em direção ao centro,
+[00:07:34.180 -> 00:07:37.180] ponderado dos demais machos.
+[00:07:38.180 -> 00:07:42.180] E essa diferença de comportamento aumenta a diversidade da população
+[00:07:42.180 -> 00:07:45.180] e faz também com que diferentes regiões do espaço de busca
+[00:07:45.180 -> 00:07:49.740] sejam exploradas.
+[00:07:49.740 -> 00:07:56.740] Depois que cada aranha representa uma solução,
+[00:07:56.740 -> 00:07:59.740] a gente precisa saber qual delas vai ser a melhor.
+[00:07:59.740 -> 00:08:02.740] E para isso a gente vai utilizar o fitness.
+[00:08:02.740 -> 00:08:08.740] O fitness é uma medida que vai mostrar a qualidade da solução.
+[00:08:08.740 -> 00:08:11.740] Dependendo do problema, esse valor representa o erro,
+[00:08:11.740 -> 00:08:13.740] o lucro, a distância, o custo,
+[00:08:13.740 -> 00:08:16.740] ou qualquer outra medida que a gente quiser utilizar.
+[00:08:17.740 -> 00:08:20.740] Em seguida, esse fitness vai ser convertido em um peso,
+[00:08:20.740 -> 00:08:23.740] e o peso serve para indicar o quanto que aquela aranha
+[00:08:23.740 -> 00:08:26.740] vai influenciar as outras durante o processo de busca.
+[00:08:28.740 -> 00:08:30.740] Essa fórmula mostrada aqui no slide
+[00:08:30.740 -> 00:08:33.740] faz uma normalização dos valores.
+[00:08:34.740 -> 00:08:36.740] Ela vai pegar o fitness da aranha,
+[00:08:36.740 -> 00:08:40.740] comparar com o melhor e o pior fitness encontrados na população.
+[00:08:40.740 -> 00:08:46.740] Dessa forma, o peso vai sempre ficar dentro de uma faixa padronizada.
+[00:08:47.740 -> 00:08:51.740] Assim, soluções melhores recebem pesos maiores
+[00:08:51.740 -> 00:08:54.740] e soluções piores recebem pesos menores.
+[00:08:54.740 -> 00:08:58.740] Esse peso será muito importante no próximo passo,
+[00:08:58.740 -> 00:09:02.740] que vai ser o cálculo das vibrações na teia.
+[00:09:03.740 -> 00:09:09.400] Na natureza, as aranhas conseguem perceber
+[00:09:09.400 -> 00:09:13.400] o que acontece na teia através das vibrações.
+[00:09:14.400 -> 00:09:17.400] E o algoritmo utiliza exatamente essa ideia,
+[00:09:17.400 -> 00:09:20.400] que as vibrações funcionam como uma forma de comunicação
+[00:09:20.400 -> 00:09:22.400] entre as soluções,
+[00:09:22.400 -> 00:09:25.400] e a intensidade da vibração depende de dois fatores.
+[00:09:26.400 -> 00:09:30.400] O primeiro é o peso da aranha, que está emitindo a vibração,
+[00:09:30.400 -> 00:09:33.400] quanto melhor for a solução, maior vai ser o peso
+[00:09:33.400 -> 00:09:37.400] e mais forte vai ser a sua influência também.
+[00:09:37.400 -> 00:09:40.400] E o segundo é a distância entre as duas aranhas,
+[00:09:40.400 -> 00:09:43.400] porque quanto mais próximas elas estiverem,
+[00:09:43.400 -> 00:09:46.400] mais intensa vai ser a vibração percebida,
+[00:09:46.400 -> 00:09:48.400] e se elas estiverem muito distantes,
+[00:09:48.400 -> 00:09:51.400] essa influência diminui rapidamente.
+[00:09:52.400 -> 00:09:54.400] Então a gente pode resumir dessa forma,
+[00:09:54.400 -> 00:09:57.400] que uma aranha boa e próxima
+[00:09:57.400 -> 00:10:00.400] exerce bastante influência sobre a outra,
+[00:10:00.400 -> 00:10:03.400] já uma aranha distante ou com a solução ruim
+[00:10:03.400 -> 00:10:07.400] praticamente não vai influenciar no movimento das demais.
+[00:10:08.400 -> 00:10:11.400] E esse mecanismo permite que as informações mais relevantes
+[00:10:11.400 -> 00:10:13.400] se espalhem pela população,
+[00:10:13.400 -> 00:10:16.400] sem que todas as aranhas sigam exatamente o mesmo caminho.
+[00:10:20.220 -> 00:10:22.220] Depois de calcular as vibrações,
+[00:10:22.220 -> 00:10:24.220] chega o momento principal do algoritmo,
+[00:10:24.220 -> 00:10:26.220] que é a atualização das posições.
+[00:10:26.220 -> 00:10:30.220] Cada interação, todas as aranhas analisam as vibrações recebidas
+[00:10:30.220 -> 00:10:33.220] e decidem para onde elas vão se movimentar.
+[00:10:35.220 -> 00:10:39.220] E as fêmeas alternam os movimentos de atração e repulsão.
+[00:10:39.220 -> 00:10:43.220] Isso ajuda a manter a diversidade da população
+[00:10:43.220 -> 00:10:46.220] e evita a convergência prematura.
+[00:10:47.220 -> 00:10:49.220] Os machos vão seguir regras diferentes,
+[00:10:49.220 -> 00:10:53.220] porque dependendo de seres dominantes ou não dominantes.
+[00:10:54.220 -> 00:10:59.220] Além disso, existe sempre um componente aleatório durante o movimento.
+[00:11:00.220 -> 00:11:02.220] Essa aleatoriedade vai impedir que todas as aranhas
+[00:11:02.220 -> 00:11:05.220] façam exatamente os mesmos movimentos.
+[00:11:06.220 -> 00:11:09.220] E mesmo quando existe uma solução muito boa,
+[00:11:09.220 -> 00:11:13.220] o algoritmo continua explorando novas regiões do espaço de busca.
+[00:11:14.220 -> 00:11:17.220] E no final, as melhores soluções vão acabar influenciando
+[00:11:17.220 -> 00:11:19.220] o restante da população,
+[00:11:19.220 -> 00:11:23.220] sem eliminar completamente a exploração das novas possibilidades.
+[00:11:24.220 -> 00:11:27.220] E esse equilíbrio entre exploração e intensificação
+[00:11:27.220 -> 00:11:31.220] é justamente o que torna o Social Spider Optimization
+[00:11:31.220 -> 00:11:34.220] eficiente em diversos problemas de otimização.
+[00:11:35.220 -> 00:11:39.220] Agora que entendemos como as aranhas representam soluções,
+[00:11:39.220 -> 00:11:42.220] como elas se comunicam através das vibrações
+[00:11:42.220 -> 00:11:46.220] e como ocorre a movimentação da população,
+[00:11:46.220 -> 00:11:48.220] agora o próximo passo vai ser a gente entender
+[00:11:48.220 -> 00:11:50.220] a estrutura completa do algoritmo.
+[00:11:54.190 -> 00:11:56.190] Bom, agora que o Vitor explicou a população,
+[00:11:56.190 -> 00:11:59.190] os pesos das vibrações e a diferença entre mágicas e fêmeas,
+[00:11:59.190 -> 00:12:01.190] eu vou mostrar como esses elementos são organizados
+[00:12:01.190 -> 00:12:04.190] dentro da estrutura completa do SSO.
+[00:12:04.190 -> 00:12:08.190] Basicamente, a ideia aqui é entender a ordem em que cada operação acontece
+[00:12:08.190 -> 00:12:11.190] até o algoritmo encontrar uma boa solução, tá bom?
+[00:12:11.190 -> 00:12:15.190] Então, o SSO funciona com um ciclo com seis etapas principais.
+[00:12:15.190 -> 00:12:17.190] O primeiro acontece a inicialização,
+[00:12:17.190 -> 00:12:19.190] onde o algoritmo cria as aranhas,
+[00:12:19.190 -> 00:12:22.190] posiciona cada uma dentro do espaço de busca
+[00:12:22.190 -> 00:12:25.190] e separa a população entre mágicos e fêmeas.
+[00:12:25.190 -> 00:12:27.190] Depois, cada aranha é avaliada,
+[00:12:27.190 -> 00:12:29.190] a posição dela representa uma solução candidata
+[00:12:29.190 -> 00:12:33.190] e o fitness é o que indica a qualidade dessa solução.
+[00:12:33.190 -> 00:12:35.190] A partilha de valor é calculado o peso da aranha
+[00:12:35.190 -> 00:12:40.190] e na terceira etapa é quando o algoritmo calcula as vibrações da teia
+[00:12:40.190 -> 00:12:45.190] e essas vibrações permitem que as aranhas percebam a qualidade
+[00:12:45.190 -> 00:12:48.190] e a posição uma das outras, beleza?
+[00:12:48.190 -> 00:12:52.190] E aí é quando, na próxima etapa, já na quarta etapa,
+[00:12:52.190 -> 00:12:54.190] a gente tem um movimento.
+[00:12:54.190 -> 00:12:58.190] As fêmeas dos machos dominantes e os machos não dominantes
+[00:12:58.190 -> 00:13:01.190] possuem regras diferentes de atualização, beleza?
+[00:13:01.190 -> 00:13:03.190] Na frente a gente vai detalhar um pouco mais sobre isso.
+[00:13:03.190 -> 00:13:07.190] Em seguida, pode ocorrer a reprodução
+[00:13:07.190 -> 00:13:10.190] entre o macho dominante e as fêmeas próximas.
+[00:13:10.190 -> 00:13:13.190] Por fim, o algoritmo verifica o critério de parada
+[00:13:13.190 -> 00:13:16.190] e, se ele ainda não tiver sido atingido,
+[00:13:16.190 -> 00:13:19.190] todo esse ciclo começa novamente.
+[00:13:19.190 -> 00:13:21.190] Esse fluxo também pode ser representado
+[00:13:21.190 -> 00:13:24.190] de uma forma mais próxima da implementação,
+[00:13:24.190 -> 00:13:26.190] por meio do pseudocode,
+[00:13:26.190 -> 00:13:30.190] que é o que a gente vai ter aqui no próximo slide.
+[00:13:30.190 -> 00:13:33.190] Aqui a gente tem uma versão resumida.
+[00:13:33.190 -> 00:13:39.190] Então, primeiro, são definidas os limites das variáveis,
+[00:13:39.190 -> 00:13:43.190] o tamanho da população e o número de iterações.
+[00:13:43.190 -> 00:13:47.190] Depois, o algoritmo cria posições aleatórias para as aranhas
+[00:13:47.190 -> 00:13:49.190] e separa a população entre machos e fêmeas.
+[00:13:49.190 -> 00:13:52.190] Cada posição aqui é avaliada,
+[00:13:52.190 -> 00:13:56.190] recebe um fitness e, a partir dele, um peso.
+[00:13:56.190 -> 00:13:59.190] A partir daí começa um laço principal.
+[00:13:59.190 -> 00:14:02.190] Dentro desse laço, o algoritmo calcula as vibrações,
+[00:14:02.190 -> 00:14:03.190] movimenta as fêmeas,
+[00:14:03.190 -> 00:14:06.190] movimenta os machos dominantes e não dominantes
+[00:14:06.190 -> 00:14:09.190] e verifica se as novas posições
+[00:14:09.190 -> 00:14:12.190] continuam dentro dos limites permitidos.
+[00:14:12.190 -> 00:14:14.190] Depois, pode acontecer a reprodução
+[00:14:14.190 -> 00:14:16.190] e a substituição de uma solução ruim
+[00:14:16.190 -> 00:14:17.190] por um descendente melhor.
+[00:14:17.190 -> 00:14:19.190] Quando o critério de parada é atingido,
+[00:14:19.190 -> 00:14:22.190] o SSO retorna a melhor solução encontrada
+[00:14:22.190 -> 00:14:26.190] e, assim, o mais importante é perceber que o algoritmo
+[00:14:26.190 -> 00:14:28.190] não encontra a resposta de uma vez.
+[00:14:28.190 -> 00:14:31.190] Ele é cíclico, então ele vai melhorar nas soluções
+[00:14:31.190 -> 00:14:34.190] e quando ele encontrar o critério de parada
+[00:14:34.190 -> 00:14:36.190] é quando ele vai resolver.
+[00:14:36.190 -> 00:14:39.190] E não necessariamente é uma solução muito boa,
+[00:14:39.190 -> 00:14:41.190] vai depender muito do critério de parada
+[00:14:41.190 -> 00:14:44.190] e de quantos ciclos ele fez para chegar nesse ponto.
+[00:14:44.190 -> 00:14:46.190] Aqui a gente vai falar agora
+[00:14:46.190 -> 00:14:50.190] sobre a inicialização e avaliação.
+[00:14:50.190 -> 00:14:54.190] Cada aranha recebe uma posição representada por um vetor.
+[00:14:54.190 -> 00:14:56.190] Um vetor é basicamente um conjunto de valores
+[00:14:56.190 -> 00:14:58.190] e cada valor representa uma variável
+[00:14:58.190 -> 00:15:01.190] em que o algoritmo precisa otimizar.
+[00:15:01.190 -> 00:15:03.190] No nosso estudo de caso aqui, por exemplo,
+[00:15:03.190 -> 00:15:05.190] esses valores representam parâmetros
+[00:15:05.190 -> 00:15:07.190] do algoritmo genético.
+[00:15:07.190 -> 00:15:11.190] Então, lembrando aí da parte anterior da matéria,
+[00:15:11.190 -> 00:15:14.190] da disciplina, como o tamanho da população,
+[00:15:14.190 -> 00:15:16.190] o número de gerações e a taxa de mutação
+[00:15:16.190 -> 00:15:20.190] e o tamanho do torneio podem ser parametrizáveis aqui,
+[00:15:20.190 -> 00:15:23.190] cada aranha corresponde a uma configuração diferente do AG.
+[00:15:23.190 -> 00:15:26.190] Então a ideia do nosso estudo de caso aqui
+[00:15:26.190 -> 00:15:28.190] é melhorar esses parâmetros do AG.
+[00:15:28.190 -> 00:15:31.190] Esses valores, eles precisam respeitar
+[00:15:31.190 -> 00:15:35.190] os limites mínimos e máximos definidos pelo grupo.
+[00:15:35.190 -> 00:15:37.190] Depois que essas posições elas são criadas,
+[00:15:37.190 -> 00:15:40.190] cada aranha é avaliada pela função objetivo
+[00:15:40.190 -> 00:15:43.190] e essa função é o que calcula o fitness
+[00:15:43.190 -> 00:15:45.190] e mostra se aquela configuração é boa ou ruim.
+[00:15:45.190 -> 00:15:48.190] O fitness é transformado em um peso normalizado
+[00:15:48.190 -> 00:15:52.190] e quanto melhor a solução, maior é a tendência
+[00:15:52.190 -> 00:15:58.190] de sua influência sobre as outras aranhas.
+[00:15:58.190 -> 00:16:01.190] Aqui o algoritmo também registra
+[00:16:01.190 -> 00:16:03.190] a melhor solução encontrada até aquele momento.
+[00:16:03.190 -> 00:16:07.190] Então no final do ciclo esse valor que é guardado
+[00:16:07.190 -> 00:16:10.190] ele entrega pra gente como a solução final.
+[00:16:10.190 -> 00:16:13.190] A melhor solução encontrada até o momento.
+[00:16:13.190 -> 00:16:16.190] Depois da avaliação é onde começa
+[00:16:16.190 -> 00:16:19.190] a principal operação de busca do SSO,
+[00:16:19.190 -> 00:16:21.190] que é o movimento das aranhas.
+[00:16:21.190 -> 00:16:27.190] As operações de movimento, as fêmeas utilizam
+[00:16:27.190 -> 00:16:30.190] principalmente duas referências pra se movimentar.
+[00:16:30.190 -> 00:16:33.190] Uma aranha próxima, que seja melhor do que elas
+[00:16:33.190 -> 00:16:36.190] e a melhor aranha de toda a população.
+[00:16:36.190 -> 00:16:40.190] Dependendo das vibrações e também de fatores aleatórios,
+[00:16:40.190 -> 00:16:45.190] a fêmea pode se aproximar ou se afastar dessas referências.
+[00:16:45.190 -> 00:16:48.190] A atração ajuda a explorar regiões
+[00:16:48.190 -> 00:16:50.190] que já apresentam boas soluções
+[00:16:50.190 -> 00:16:52.190] e a repulsão ajuda a manter diversidade
+[00:16:52.190 -> 00:16:57.190] e evita que todas as aranhas se concentrem cedo demais.
+[00:16:57.190 -> 00:17:02.190] Já os machos são divididos em dominantes e não dominantes
+[00:17:02.190 -> 00:17:06.190] com base no peso mediano da população masculina.
+[00:17:06.190 -> 00:17:10.190] Os machos dominantes se movimentam em direção às fêmeas próximas
+[00:17:10.190 -> 00:17:12.190] e podem participar da reprodução.
+[00:17:12.190 -> 00:17:17.190] Já os não dominantes se aproximam do centro ponderado dos machos.
+[00:17:17.190 -> 00:17:20.190] Além disso, os movimentos possuem fatores aleatórios.
+[00:17:20.190 -> 00:17:23.190] Por isso, duas execuções do mesmo algoritmo
+[00:17:23.190 -> 00:17:27.190] podem seguir caminhos diferentes, tá bom?
+[00:17:27.190 -> 00:17:30.190] Então, depois do movimento, o algoritmo também verifica
+[00:17:30.190 -> 00:17:32.190] se há alguma posição dos limites permitidos
+[00:17:32.190 -> 00:17:36.470] e, caso isso aconteça, ele precisa ser corrigido.
+[00:17:36.470 -> 00:17:40.470] A reprodução aqui acontece entre machos dominantes
+[00:17:40.470 -> 00:17:45.470] e as fêmeas que estão dentro de um determinado raio de acasalamento.
+[00:17:46.470 -> 00:17:50.470] Esse raio é calculado considerando a amplitude das variáveis do problema
+[00:17:50.470 -> 00:17:53.470] e o número de dimensões.
+[00:17:53.470 -> 00:17:58.470] Na prática, ele serve para definir quais fêmeas estão próximas
+[00:17:58.470 -> 00:18:00.470] do suficiente macho dominante
+[00:18:00.470 -> 00:18:02.470] e, quando existem fêmeas dentro desse raio,
+[00:18:02.470 -> 00:18:04.470] o algoritmo pode gerar um descendente.
+[00:18:04.470 -> 00:18:08.470] Esse descendente combina valores dos indivíduos participantes.
+[00:18:08.470 -> 00:18:11.470] A escolha é feita por uma espécie de roleta
+[00:18:11.470 -> 00:18:14.470] na qual as aranhas, o maior peço possui mais chance
+[00:18:14.470 -> 00:18:16.470] de transmitir suas características.
+[00:18:16.470 -> 00:18:18.470] E, por exemplo, um parâmetro de descendente
+[00:18:18.470 -> 00:18:21.470] pode vir de um macho, outro pode vir de uma fêmea
+[00:18:21.470 -> 00:18:23.470] e outro de uma segunda fêmea.
+[00:18:23.470 -> 00:18:27.470] Daí, depois disso, o descendente também é avaliado
+[00:18:27.470 -> 00:18:30.470] e, se ele for melhor do que a pior aranha da população,
+[00:18:30.470 -> 00:18:32.470] ele entra no lugar dela.
+[00:18:32.470 -> 00:18:36.470] Caso contrário, a população continua como ela estava.
+[00:18:36.470 -> 00:18:40.470] Então, resumindo, a reprodução cria novas combinações
+[00:18:40.470 -> 00:18:44.470] mas a substituição só acontece quando existe uma melhora.
+[00:18:44.470 -> 00:18:47.470] E, depois do movimento e da reprodução,
+[00:18:47.470 -> 00:18:52.470] o algoritmo precisa decidir se continua ou se encerra a execução.
+[00:18:52.470 -> 00:18:58.470] E é aqui que a gente chega nos critérios de parada e aplicações.
+[00:18:58.470 -> 00:19:04.140] O critério de parada mais simples é o número máximo de interações
+[00:19:04.140 -> 00:19:08.140] e, aqui, nesse caso, o algoritmo executa uma quantidade definida de ciclos
+[00:19:08.140 -> 00:19:11.140] e retorna à melhor solução encontrada.
+[00:19:11.140 -> 00:19:13.140] Também é possível encerrar por destaginação,
+[00:19:13.140 -> 00:19:17.140] que é quando a solução deixa de melhorar por várias interações
+[00:19:17.140 -> 00:19:20.140] e outro critério seria atingir uma qualidade satisfatória
+[00:19:20.140 -> 00:19:25.140] ou um limite de tempo máximo para evitar que fique rodando infinitamente.
+[00:19:25.140 -> 00:19:29.140] Em relação às aplicações, o SSO foi, inicialmente,
+[00:19:29.140 -> 00:19:32.140] utilizado em problemas de otimização numérica.
+[00:19:32.140 -> 00:19:36.140] Depois, ele também passou a ser estudado em áreas como seleção de atributos,
+[00:19:36.140 -> 00:19:39.140] ajustes de hiperparâmetros,
+[00:19:39.140 -> 00:19:42.140] que dá muito trabalho de fazer na mão,
+[00:19:42.140 -> 00:19:45.140] sistemas de energia e problemas de engenharia.
+[00:19:45.140 -> 00:19:49.140] De maneira geral, ele pode ser aplicado quando uma solução
+[00:19:49.140 -> 00:19:52.140] pode ser apresentada por um conjunto de avaliáveis
+[00:19:52.140 -> 00:19:55.140] e avaliada por uma função objetivo.
+[00:19:55.140 -> 00:19:58.140] Então, essa é a estrutura geral do SSO.
+[00:19:58.140 -> 00:20:02.140] Agora, o Lázaro vai mostrar para a gente
+[00:20:02.140 -> 00:20:06.140] como esse funcionamento foi utilizado na nossa implementação
+[00:20:06.140 -> 00:20:11.150] e ajustar os parâmetros do algoritmo genético.
+[00:20:11.150 -> 00:20:13.150] Olá, pessoal, eu sou o Lázaro.
+[00:20:13.150 -> 00:20:16.150] A gente vai apresentar agora a implementação e os resultados
+[00:20:16.150 -> 00:20:18.150] do Social Spider Optimization.
+[00:20:18.150 -> 00:20:21.150] Bom, a gente usou esse algoritmo como uma ferramenta
+[00:20:21.150 -> 00:20:25.150] para auxiliar a gente num problema do algoritmo genético,
+[00:20:25.150 -> 00:20:27.150] que era a regulação de parâmetros.
+[00:20:27.150 -> 00:20:29.150] A gente, com base na observação dos resultados,
+[00:20:29.150 -> 00:20:31.150] teria que ajustar ali a taxa de mutação,
+[00:20:31.150 -> 00:20:33.150] o tamanho da população e assim por diante.
+[00:20:33.150 -> 00:20:37.150] Então, a gente pensou em utilizar o SSO como regulador automático.
+[00:20:37.150 -> 00:20:40.150] Então, ele vai executar o algoritmo genético
+[00:20:40.150 -> 00:20:43.150] e vai ajustar ali os parâmetros com base no que ele observa.
+[00:20:43.150 -> 00:20:45.150] Então, esse é o nosso problema principal.
+[00:20:45.150 -> 00:20:48.150] Ele vai testar as combinações, vai achar a solução
+[00:20:48.150 -> 00:20:50.150] e vai fazer a avaliação.
+[00:20:50.150 -> 00:20:53.150] Bom, cada posição do SSO vai significar
+[00:20:53.150 -> 00:20:55.150] um conjunto de parâmetros do algoritmo genético.
+[00:20:55.150 -> 00:20:58.150] Então, parâmetros como população,
+[00:20:58.150 -> 00:21:01.150] a quantidade de geração, a taxa de mutação,
+[00:21:01.150 -> 00:21:05.150] torneio, elitismo, tudo isso está codificado no SSO.
+[00:21:05.150 -> 00:21:07.150] Então, ele vai executar o algoritmo genético
+[00:21:07.150 -> 00:21:11.150] e fazer esses ajustes conforme o que ele observa.
+[00:21:11.150 -> 00:21:15.150] Bom, a função fitness que a gente vai usar por SSO
+[00:21:15.150 -> 00:21:18.150] vai ser basicamente olhar para o algoritmo genético
+[00:21:18.150 -> 00:21:20.150] e ver qual que é o melhor indivíduo.
+[00:21:20.150 -> 00:21:23.150] Ou seja, ele vai usar a mesma função fitness do AG.
+[00:21:23.150 -> 00:21:26.150] O objetivo aqui é minimizar a fitness do AG,
+[00:21:26.150 -> 00:21:28.150] porque como é um problema de criptografia,
+[00:21:28.150 -> 00:21:30.150] é o mesmo problema do trabalho anterior.
+[00:21:30.150 -> 00:21:34.150] Quanto menor for a diferença dos dois operandos,
+[00:21:34.150 -> 00:21:35.150] quanto maior é a função fitness.
+[00:21:35.150 -> 00:21:38.150] Ou seja, a gente vai pegar o inverso da função fitness.
+[00:21:38.150 -> 00:21:41.150] Então, quanto menor, a fitness maior,
+[00:21:41.150 -> 00:21:43.150] ou seja, melhor aquele indivíduo.
+[00:21:43.150 -> 00:21:46.150] Mas assim, o SSO não resolve diretamente o problema,
+[00:21:46.150 -> 00:21:49.150] mas ele vai indicando e vai buscando parâmetros
+[00:21:49.150 -> 00:21:52.150] que produzam as melhores soluções.
+[00:21:52.150 -> 00:21:55.150] Então, basicamente é composto por...
+[00:21:55.150 -> 00:21:57.150] A gente vai gerar as configurações iniciais,
+[00:21:57.150 -> 00:21:59.150] as combinações possíveis,
+[00:21:59.150 -> 00:22:01.150] vai avaliar cada um e vai atualizando
+[00:22:01.150 -> 00:22:05.150] conforme ele vai acompanhando a diferença, a variação.
+[00:22:05.150 -> 00:22:07.150] Depois de a gente executar isso,
+[00:22:07.150 -> 00:22:09.150] o link do repositório para quem quiser,
+[00:22:09.150 -> 00:22:11.150] quem tiver curiosidade de ver o projeto,
+[00:22:11.150 -> 00:22:12.150] está no final do slide.
+[00:22:12.150 -> 00:22:13.150] Já a gente passa por lá.
+[00:22:13.150 -> 00:22:16.150] Mas assim, teve um desempenho muito significativo
+[00:22:16.150 -> 00:22:18.150] quando a gente testa com aqueles cinco problemas
+[00:22:18.150 -> 00:22:20.150] passados no trabalho anterior.
+[00:22:20.150 -> 00:22:23.150] A gente, aqui no nosso grupo,
+[00:22:23.150 -> 00:22:27.150] a gente tentou deixar o algoritmo genético suficiente
+[00:22:27.150 -> 00:22:29.150] com base na nossa observação
+[00:22:29.150 -> 00:22:32.150] e a gente teve uma convergência média de 33%
+[00:22:32.150 -> 00:22:36.150] devido à diferença das palavras.
+[00:22:36.150 -> 00:22:39.150] Então, tinha palavras com mais caracteres únicos,
+[00:22:39.150 -> 00:22:41.150] menos caracteres únicos, repetição e tudo isso
+[00:22:41.150 -> 00:22:44.150] influenciou muito deixando o nosso algoritmo genético
+[00:22:44.150 -> 00:22:46.150] com um desempenho um pouco questionável.
+[00:22:46.150 -> 00:22:48.150] A gente ajustou ele com o SSO
+[00:22:48.150 -> 00:22:50.150] e o ganho foi muito considerável.
+[00:22:50.150 -> 00:22:53.150] A convergência saiu de 33% para 92%,
+[00:22:53.150 -> 00:22:55.150] porque a gente aplicou justamente o SSO
+[00:22:55.150 -> 00:22:58.150] para ele ir corrigindo os parâmetros
+[00:22:58.150 -> 00:23:00.150] conforme o que ele observava.
+[00:23:00.150 -> 00:23:03.150] Ainda assim, o problema do Crossroads igual a Danger
+[00:23:03.150 -> 00:23:06.150] foi o mais desafiador, mas a convergência foi 66%,
+[00:23:06.150 -> 00:23:08.150] que foi muito significativo
+[00:23:08.150 -> 00:23:11.150] do que o que a gente tinha feito olhando,
+[00:23:11.150 -> 00:23:13.150] vamos dizer assim, manualmente.
+[00:23:13.150 -> 00:23:15.150] Então, o ganho de desempenho foi feito
+[00:23:15.150 -> 00:23:17.150] basicamente às custas do Crossroads,
+[00:23:17.150 -> 00:23:19.150] porque ele puxou o desempenho para baixo.
+[00:23:19.150 -> 00:23:20.150] Os outros quatro problemas
+[00:23:20.150 -> 00:23:22.150] teve uma convergência muito alta,
+[00:23:22.150 -> 00:23:24.150] muito próximo de 100%.
+[00:23:24.150 -> 00:23:26.150] E os parâmetros que a gente passou para o SSO
+[00:23:26.150 -> 00:23:28.150] para ele poder fazer essa configuração do AG
+[00:23:28.150 -> 00:23:30.150] foram esses, a gente colocou 15 aranhas,
+[00:23:30.150 -> 00:23:34.150] colocou 5 iterações, o número de iterações,
+[00:23:34.150 -> 00:23:36.150] aqui a razão de FEMUS foi 0,6%,
+[00:23:36.150 -> 00:23:39.150] o coeficiente de cooperação foi de 0,8%,
+[00:23:39.150 -> 00:23:40.150] o de atração 0,9%,
+[00:23:40.150 -> 00:23:42.150] o tamanho do passo foi 0,2%,
+[00:23:42.150 -> 00:23:46.430] a gente manteve o elitismo do AG em 10%.
+[00:23:46.430 -> 00:23:49.430] Então, o algoritmo de SSO tem muitas vantagens,
+[00:23:49.430 -> 00:23:51.430] mas ele também, como todo algoritmo, tem limitações.
+[00:23:51.430 -> 00:23:55.430] As vantagens são, ele reduz a dependência de ajuste manual,
+[00:23:55.430 -> 00:23:57.430] então você consegue definir ele
+[00:23:57.430 -> 00:23:59.430] como um regulador automático de parâmetros
+[00:23:59.430 -> 00:24:02.430] sem ficar analisando as iterações
+[00:24:02.430 -> 00:24:04.430] e tentando bolar algum tipo de ideia
+[00:24:04.430 -> 00:24:07.430] para poder ajustar e explorar mais o espaço de busca,
+[00:24:07.430 -> 00:24:08.430] o SSO faz isso,
+[00:24:08.430 -> 00:24:11.430] ele explora várias regiões do seu espaço de busca,
+[00:24:11.430 -> 00:24:15.430] ele combina muito bem diversidade e iteração social,
+[00:24:15.430 -> 00:24:17.430] que é justamente o equilíbrio que o AG pede.
+[00:24:17.430 -> 00:24:20.430] Então, ele pode melhorar muito ao longo do tempo.
+[00:24:20.430 -> 00:24:22.430] Porém, as limitações dele
+[00:24:22.430 -> 00:24:25.430] é que ele vai, invariavelmente, executar mais vezes o AG,
+[00:24:25.430 -> 00:24:27.430] já que cada aranha é uma solução possível
+[00:24:27.430 -> 00:24:31.430] e para cada aranha ele vai ter que executar o AG.
+[00:24:31.430 -> 00:24:32.430] Então, ainda mais no nosso caso,
+[00:24:32.430 -> 00:24:34.430] que a gente executou mil vezes,
+[00:24:34.430 -> 00:24:36.430] se aumenta a capacidade,
+[00:24:36.430 -> 00:24:39.430] a número de execuções do seu algoritmo.
+[00:24:39.430 -> 00:24:42.430] E os parâmetros do SSO também precisam ser definidos.
+[00:24:42.430 -> 00:24:43.430] Você define o parâmetro do SSO
+[00:24:43.430 -> 00:24:45.430] e ele vai definir os parâmetros do AG.
+[00:24:45.430 -> 00:24:48.430] Então, dependendo da sua definição
+[00:24:48.430 -> 00:24:49.430] nos parâmetros do SSO,
+[00:24:49.430 -> 00:24:51.430] você pode definir o seu resultado ou não,
+[00:24:51.430 -> 00:24:53.430] puxando ele para cima ou para baixo.
+[00:24:53.430 -> 00:24:57.430] E ele não garante o ótimo global em todas as execuções.
+[00:24:58.430 -> 00:25:02.430] Bom, a conclusão geral que a gente tem desse algoritmo é que,
+[00:25:02.430 -> 00:25:03.430] como a gente diz,
+[00:25:03.430 -> 00:25:04.430] as aranhas representam as soluções,
+[00:25:04.430 -> 00:25:07.430] ele funciona muito bem como um regulador de parâmetros,
+[00:25:07.430 -> 00:25:09.430] mas tem limitações.
+[00:25:09.430 -> 00:25:13.430] Então, ele pode atuar como um optimizador de parâmetros
+[00:25:13.430 -> 00:25:14.430] e macho e fêmea,
+[00:25:14.430 -> 00:25:17.430] usar a regra diferente faz muita diferença
+[00:25:17.430 -> 00:25:19.430] da forma como os colegas apresentaram.
+[00:25:19.430 -> 00:25:21.430] É o ponto chave do algoritmo.
+[00:25:21.430 -> 00:25:23.430] Então, no fundo,
+[00:25:23.430 -> 00:25:25.430] os bons resultados ainda assim vão depender
+[00:25:25.430 -> 00:25:27.430] da função de avaliação e do equilíbrio
+[00:25:27.430 -> 00:25:29.430] entre desempenho e custo.
+[00:25:29.430 -> 00:25:32.430] Qualquer extremidade que pende para um lado
+[00:25:32.430 -> 00:25:35.430] vai acabar puxando o desempenho para baixo.
+[00:25:35.430 -> 00:25:37.430] Essa aqui foi as nossas referências.
+[00:25:37.430 -> 00:25:39.430] E, por último,
+[00:25:39.430 -> 00:25:43.430] o link do código está aqui nesse reposistório.
+[00:25:43.430 -> 00:25:44.430] Quem quiser dar uma olhada lá
+[00:25:44.430 -> 00:25:46.430] vai estar o SSO e o AG.
+[00:25:46.430 -> 00:25:47.430] Nesse caso aqui,
+[00:25:47.430 -> 00:25:48.430] o projeto já contempla os dois juntos.
+[00:25:48.430 -> 00:25:50.430] A gente já desenvolveu o SSO
+[00:25:50.430 -> 00:25:52.430] como um regulador de parâmetros automático para o AG.
+[00:25:52.430 -> 00:25:54.430] Quem quiser dar uma olhada,
+[00:25:54.430 -> 00:25:55.430] tiver curiosidade,
+[00:25:55.430 -> 00:25:56.430] esse aqui é o link.
+[00:25:56.430 -> 00:25:58.430] Muito obrigado pela atenção de todos.
+[00:25:58.430 -> 00:25:59.430] Bons estudos.

@@ -1,0 +1,391 @@
+Transcrição de: DA_Anderson_Eugenio_Maria.mp4
+============================================================
+
+--- Texto completo ---
+
+Bom, seguindo a trilha da pesquisa de inteligência coletiva, a gente trouxe eu, a Maria e o Eugênio, o algoritmo das libelulas, o conhecido Dragonfly Algorithm, certo? O que é, primeiramente, o Dragonfly Algorithm? Ele é o algoritmo da libelula, ele foi desenvolvido pelo Milger Lille em 2015 para 2016. Isso, no ponto de vista computacional, é muito recente, a gente praticamente há 10 anos atrás, então é muito recente. Aí, passando rapidinho, o Milger Lille é um cientista da computação, que ele é muito reconhecido nessa área de inteligência artificial e de otimização, certo? Ele é sendo reconhecido até pela Universidade de Stanford. E o que ele trouxe para a gente? Ele trouxe o Dragonfly, que é uma técnica moderna de otimização meteorística. Aí, o que é uma meteorística? Rapidão também. Meteorística é a que são aqueles problemas complexos que a gente não consegue trazer a melhor solução, porque é muito... envolve muito custo, mas a gente consegue, através de técnicas, desenvolver uma solução, certo? E aí, como todo algoritmo mil inspirado, que a gente observa a natureza para trazer a resolução, ele é inspirado no comportamento de caça e migração das libelas na natureza. Aí, a gente veio trazer também esse bloco de curiosidades, porque de nada custa a gente falar dos animais, sem entender o que que fez os pesquisadores, os cientistas, investigarem o inseto ou o animal, certo? Então, eu trouxe algumas curiosidades aqui para a gente. A primeira é que existe cerca de 5 mil espécies de libelas conhecidas, certo? Lá no Japão, ele é um sinônimo de força, coragem e felicidade, certo? Então, lá no Japão, eles vêm até mais como um inseto, até mais que um inseto. Biologicamente, o ex-esqueleto da libella é muito interessante, porque ela possui 4 asas, como vocês podem ver nessa libella azul, que são independentes uma da outra. E com isso, ela consegue projetar a libella para diversas direções. Então, ela consegue, inclusive, planar no ar, ficar parado, certo? Na segunda imagem aqui, eu trouxe uma imagem mais próxima da libella. Vocês podem ver que nesses dois grandes olhos dela aqui, possuem cerca de 50 mil lentes, 56 mil lentes em cada córner. Então, isso dá uma visão muito aguçada para o animal, para o inseto, porque ele consegue ter uma visão 360 do ambiente. E junto com esses dois fatores que eu acabei de falar, a taxa de sucesso dele é de 95%, porque ele consegue projetar muito bem o ataque. E eles se alimentam de animais menores, de insetos menores, que comem de cerca de 30 a 100 desses insetos, certo? Só que, embora tudo isso que a gente fala de curiosidade, a principal curiosidade é que eles vivem muito pouco, eles vivem cerca de 6 meses apenas, sabe? Então, vamos trazer o ciclo de vida da libella. Então, vai, vamos começar. A libella pai, ela envolve uma nova fase chamada mating aqui, que é praticamente a reprodução, certo? Depois da reprodução, nós temos os ovos, né? Esses ovos são colocados em água e grande parte deles não seguem o ciclo da vida, já são interrompidos ali. Mas os que nascem, nascem como larva, certo? Ou nympho, em português, né? E aí, passado um tempo, ele tem a fase de fusão, certo? Que é quando ele deixa de ser a larva pra ser a libella. E assim o ciclo vai se passando, vai passando, vai passando, certo? Agora, trazendo de volta pra parte da computação, né? Do SWARM, da inteligência coletiva, vamos falar dos dois grandes pilares, né? A gente sempre está observando isso nesse tópico. Que é a busca de exploração e a busca de explotação. Aqui, no caso, a exploração, a gente chama de enxame estático. Por quê? Porque nós temos o universo de população das libelas, certo? Nesse universo, a gente separa em pequenos grupos as libelas, certo? E aí esses pequenos grupos, eles são sobrecarregados, eles são encarregados de buscar alimentos e voar sob diferentes áreas pra mapear e descobrir as regiões em espaço de busca. Então, no caso aqui, observando biologicamente, eles vão atrás de alimento, onde tem mais alimento, eles vão em busca de descobrir quais são os lugares ruins de eles se frequentarem, que às vezes tem predadores, certo? Então, é uma exploração local, que é uma exploração local pra observar o que tem ali de promissor ou de não promissor, certo? E aí a gente tem a explotação, que é o enxame dinâmico. Aqui, aquela população que anteriormente se separou, ela se reúne novamente em um grande enxame e aí eles, nesse conceito, eles já sabem qual é a melhor solução, então eles fazem um fluxo migratório, eles vão todos pra mesma direção, fazendo a migração pra convergir pra melhor solução encontrada, certo? Vamos aqui pro próximo. Então, nós temos os cinco grandes princípios do comportamento do inseto e que regem todo esse estudo de inteligência coletiva, certo? Os três principais estão aqui, que é a separação, alinhamento e coesão. Os outros dois é otimização, que eu já vou falar. Primeiro grande conceito é a separação. A separação o que que é? É a gente evitar as coalizões estáticas com os vizinhos, porque, como eu falei pra vocês, na fase de estática a gente separa em pequenos grupos, pega uma população e faz ela virar uma amostragem, uma busca local. Então a gente tem que ter um certo cuidado, e na biologia eles têm, de não se chocar um pequeno grupo com o outro, certo? Então eles fazem essa etapa de separação. Aí olhando estaticamente dentro do nosso pequeno grupo, nós temos a questão do alinhamento, ou seja, naquele pequeno grupo eles têm que conversar, eles têm que se alinhar pra entender a velocidade e a direção que eles vão, porque eles não podem ir com velocidade diferente, porque senão eles ficam desalinhados, certo? Pelo uso da própria palavra diz. Então eles têm esse consciência de todos andarem na mesma velocidade e na mesma direção, certo? E aí a gente também tem o conceito de coesão. O que que é o coesão? A coesão é assim, você tem, seja no local ou no global, você tá andando em grupo. Se você tá andando em grupo, você precisa estar alinhados pra andarem juntos, porque o que acontece? Conforme o tempo pode passar, eles podem estar se separando, certo? Então a coesão é uma forma de eu, indivíduo, pegar e me alinhar, me entrar no centro da massa, que nem tá falando aqui no slide, no centro da massa pra todo mundo seguir junto, certo? Então, elas podem estar até alinhadas seguindo a mesma direção e velocidade, só que elas precisam estar próximas, porque senão essa distância, essa solução pode ir afastando, certo? Vocês podem estar percebendo que a gente tá falando isso biologicamente, mas computacionalmente também a gente tá dando pra entender onde que a gente tá chegando, certo? Então, como eu havia dito, os três aqui de cima aqui são os pilares que a gente chama da inteligência do Swarm, certo? E aí aqui embaixo nós temos os dois que complementam, certo? Que são pra otimizar o nosso algoritmo, e no caso aqui da biologia é uma forma de melhoria. Que é o quê? É a atração pela comida, ou seja, seja o grupo local, seja o grupo global, seja estático, seja dinâmico, a gente tá em busca de um objetivo, que aqui biologicamente falando é encontrar o alimento, encontrar os pequenos insetos que eu falei. Então, a atração por comida é o movimento que a gente faz pra melhor solução global, que é achar comida, certo? E aí a fuga do inimigo, que pra mim é o mais fascinante desse estudo, é praticamente ignorar todos os quatro conceitos e fugir. Que aqui no caso é o quê? É o movimento de afastamento da pior solução, que biologicamente é o predador. Então, se a gente está em grupo, seja um grupo local, seja um grupo global, de libelas e o predador vai chegar, a gente não pode estar alinhado, porque senão fica muito fácil pro predador. Então, eles se separam, aí eles fazem totalmente inverso, eles se separam, eles não se alinham, eles mudam de movimento pra quê? Pra dificultar isso, certo? Isso na biologia, na computação, observando o algoritmo, é a gente afastar da pior solução. Então, aquela solução é ruim, vamos sair dela. Isso é muito bem explorado e é muito bem observado também nos outros algoritmos, como, por exemplo, o algoritmo da formiga. Lembra da formiga? A formiga tinha lá a sequência de formiga. Qual que era o melhor caminho? O melhor caminho era aquele que tinha mais presença de feromônio, certo? E aí, qual que era o pior caminho? O pior caminho era aquele que tinha pouco ou nenhum feromônio. Então, essa era a pior solução. E a melhor era aquela lá de cima, certo? Então, a gente consegue ver bastante analogia quando a gente mexe com inteligência de isham, de rebanho. Já falei que a parte que eu tinha falado, que o comportamento de Swarm, ele segue três grandes conceitos. E com esses conceitos frescos, esses cinco conceitos que eu acabei de falar, a gente consegue entender melhor como é o funcionamento do algoritmo pra o algoritmo da libella, certo? Então, é a partir daqui que a gente consegue passar ao entendimento do algoritmo, como o algoritmo funciona. Bom, agora a gente vai falar um pouco aqui de como que o algoritmo funciona. Como que esses pesos também, que o Anderson falou, vai entrar aqui no nosso algoritmo. Então, primeiro a gente vai startar o nosso algoritmo e a gente vai fazer a inicialização. A gente vai fazer a inicialização randômica das nossas libelas e dos nossos vetores step também. Depois que a gente faz a inicialização, a gente vai predefinir um número máximo de iterações dentro do nosso algoritmo. Então, vamos supor que eu predefino um número 200 de iterações. O T aqui vai significar exatamente isso. É a nossa iteração dentro do algoritmo. Então, enquanto esse T é menor que o número que eu predefini, a gente vai começar a executar o nosso algoritmo. Quando ele for maior ou igual, a gente vai parar a execução do nosso algoritmo. Então, seguindo aqui o nosso fluxo, a gente faz essa comparação. Nosso T é menor que o máximo de iterações que a gente definiu ali dentro? Sim. Então, vamos executar o algoritmo. Quando a gente vai executar o algoritmo depois disso, a gente vai calcular as funções fitness para cada libella. Então, cada libella ali dentro vai ser calculada a função de fitness e a gente vai começar a fazer o update desses pesos. E a gente vai fazer o cálculo para... A gente vai calcular com essas fórmulas que estão aqui para a gente poder fazer a atualização do nosso raio de vizinhança das libelas. A gente tem duas situações específicas relacionadas à vizinhança, porque quando a gente tem nenhum vizinho, aqui a gente faz a condição. Esse if neighbor dragonfly aqui, a gente está fazendo a comparação de quantos vizinhos essa libella tem ao lado dela. Se essa libella não tem vizinhos, a gente vai calcular de uma fórmula, que é usando Levi, que a gente vai explicar ali na frente. Caso a libella tenha vizinhos do lado, a gente vai fazer o update e calcular. Nos próximos slides também a gente vai mostrar como a gente faz isso, mas basicamente a gente tem essas duas opções. Ela tem vizinhos ou ela não tem? E essa parte aqui do cálculo dos pesos, o Eugênio vai falar um pouco sobre como funciona o cálculo com as equações. Boa noite. Eu vou fazer uma síntese bem rápida em relação a essas fórmulas, até porque o Anderson chegou a dar uma explicada também em relação a essas mesmas fórmulas anteriormente. Só para sintetizar, o S vai vir da separação, no caso ele vai inventar as colisões locais, o alinhamento do A vai fazer a sincronização da velocidade com os vizinhos, a coesão vai fazer a tração do centro de massa da vizinhança, o alimento vai atrair a melhor solução global e o inimigo F vai repelir a pior solução global. É importante a gente prestar atenção em relação a essas fórmulas como a nomenclatura, com a motivação das variáveis dentro delas. Sendo o X a posição atual, o XJ a posição do vizinho J, o VJ a posição do vizinho J também e o N vai ser o número de vizinhos no raio local. Prosseguindo para a parte do vetor de passos, delta X, para a gente conseguir fazer a representação de uma libélula artificial dentro desse espaço de busca, o algoritmo vai utilizar dois vetores, o vetor de passo e o vetor de posição. O vetor de passo vai ser representado por delta X e o vetor de posição vai ser representado por X. O vetor de passo vai ser análogo ao vetor de velocidade que a gente usa lá no início da matéria de PSO, que ele vai representar a direção e a intensidade do deslocamento que a libélula vai fazer, que ela deve fazer, e dentro disso a gente tem a letra T que vai indicar a interação atual do algoritmo. Aqui embaixo a gente tem uma equação. Essa equação vai mostrar um novo vetor de passo, o delta X no instante T mais 1. Ela vai ser formada pela soma ponderada dos cinco comportamentos. Eu vou tentar sintetizar a verdade sobre essa forma. Dentro dessa forma a gente tem o SSI que vai ser a separação, o AAI que vai ser o alinhamento, o CCI que vai ser a coesão, o FFI que vai ser a atração ao alimento e o EEI que vai ser o afastamento do inimigo. Cada um desses comportamentos vai ser multiplicado pelo seu peso. O algoritmo vai conseguir fazer um controle dos comportamentos que vão ter a menor influência sobre a libélula naquela interação. Depois da soma a gente tem o W delta XT. O W vai ser o peso da inércia, o delta XT vai ser o passo da interação anterior e esse termo vai fazer com que a libélula consiga preservar a parte da direção com que ela estava seguindo. Em resumo, essa equação vai fazer duas combinações de duas informações. O que a libélula deve fazer agora, considerando obviamente os seus vizinhos, o alimento e o inimigo. E também vai considerar a questão do movimento anterior melhor que deve ser mantido. Essa combinação vai produzir um novo vetor de passo para ajudar a equilibrar a exploração de questão com a aproximação de algumas soluções mais promissoras. Dentro do vetor de posição X, depois que a gente calcula o novo vetor de passo, o algoritmo vai utilizar o resultado para atualizar a posição da libélula. O vetor X vai representar a posição atual da libélula no espaço de busca. Em um problema de otimização, por exemplo, essa posição vai ser representada como uma das soluções candidatas. Cada uma das dimensões do vetor podem ser representadas como uma variável do problema. Na equação que está nesse slide, o Xt vai ser a posição atual, o delta Xt mais 1 vai ser o novo deslocamento que vai ser calculado naquela equação anterior. A soma dessas duas informações vai resultar no Xt mais 1. O Xt mais 1 vai indicar somente o próximo instante ou então a próxima interação. É basicamente isso, essa parte do vetor de posição X. Isso. Essa parte que o Eugênio está explicando aqui é essa parte relacionada a quando a gente tem vizinhos das libélulas. Mas o que acontece se essa libélula não tiver vizinhos próximos? Então a gente está entrando nessa outra condição aqui, caso ela não tenha vizinhos próximos. Quando ela não tem vizinhos próximos, a gente vai usar um mecanismo de resgate, que é esse leve flight, e o raio da vizinhança é igual a zero, ou seja, ela não tem vizinhos ali, e ela vai ignorar as equações de comportamento do enxame. Ela vai realizar voos aleatórios a longo alcance e ela vai explorar áreas completamente novas para evitar que o algoritmo fique preso em soluções ruins. Então essa parte aqui é para quando a gente está tentando alcançar novas soluções e mais aleatoriedade, quando a gente tem um raio de vizinhança igual a zero. Então a gente vai usar esse mecanismo de resgate aqui, que é o leve flight. Basicamente, o que vai mudar na questão do update da posição no plano cartesiano XY é que na nossa equação da próxima iteração, o nosso XT mais 1, a gente vai adicionar essa função aqui do leve D, nesse leve flight. Então, basicamente, a gente vai adicionar ela à nossa equação. Aqui a gente trouxe as fórmulas de como funciona o cálculo dela. É muito parecido com a outra, mas com a diferença que a gente está adicionando na fórmula essa função do leve D. E aí agora a gente vai falar das vantagens e desvantagens, mas só para terminar de finalizar aqui. Depois disso, quando a gente faz esse cálculo, a gente vai fazer o checkup das novas posições aqui e vamos para o T mais 1, que agora a gente vai para a próxima iteração e a gente termina o algoritmo. E na próxima iteração, a gente volta ali na nossa checagem. Chegou no máximo? Não. Não. Continua de novo o algoritmo fazendo os mesmos passos que a gente já fez. Sim, acaba. Entre as vantagens do algoritmo do Dragonfly, a gente consegue destacar a simplicidade, uma certa facilidade de implementação, uma boa velocidade de convergência e flexibilidade para vários tipos de aplicação. A gente tem uma outra versão, que é o Moda, que ele vai utilizar um arquivo de solução. É um arquivo de solução não dominada que vai dividir essas soluções em perisferas. E como desvantagem, o Dragonfly não possui uma memória individual bem robusta, como o PBST do PSO. Isso pode ocasionar em alguns riscos de convergência prematura para próximos locais, principalmente alguns problemas maiores ou com muitas soluções locais. Isso. Justamente por causa dessas desvantagens que a gente tem, surge algumas variantes do algoritmo da Dragonfly. E aí a gente trouxe aqui três variantes que a gente conseguiu ler e ver nos artigos do Dragonfly que a gente leu. A gente tem aqui a primeira variante, que é o Dragonfly Algorithm for Binary Problems. Basicamente, esse algoritmo vai ser adaptado para decisões binárias, então a gente vai usar isso para quando a gente tem problemas que só pode ter zero ou um como resposta. Para resolver essa variante aqui, ela vai aplicar essa função de transferência no vetor de velocidade do algoritmo. E aí essa função de transferência basicamente vai gerar uma probabilidade de mudança de estado. E a partir dessa probabilidade que a gente vai ter o resultado final. Só que para fazer essa função de transferência, é usado essa função vShaped e a sShaped. Só que a vShaped é uma função mais comum. Ela costuma ter melhor desempenho, preservar melhor a adversidade da busca. E geralmente a gente vai achar mais a vShaped aplicada nesse contexto aqui das decisões binárias. Porém, também existe a sShaped. A gente tem aqui agora, é uma outra variante, que é relacionada ao Multi Objective Problems, ou Moda aqui. Aqui a gente está tratando de problemas onde os objetivos vão entrar em um conflito em mais de um único valor ótimo. Ou seja, a gente tem mais de uma solução para aquele problema, a gente tem mais de um valor ótimo para aquele problema. E a gente quer que o nosso usuário escolha a melhor relação de compromisso da nossa resposta. Ou seja, eu chego a uma solução, só que são mais de uma solução. Quais dessas soluções que melhor se adaptam e melhor seriam mais aproveitadas para resolver o meu problema? E aí para isso, eles usam aqui a dominância de Pareto, que é um critério para a gente comparar essas soluções. E aí essa solução só vai ser preferida se for superior em pelo menos um objetivo, sem ser pior nos outros. E aqui a gente tem a hibridização também, que são os nossos algoritmos híbridos. Basicamente, a hibridização é para a gente compensar as limitações do Dragonfly puro, que é o que a gente apresentou aqui, combinando características de outros algoritmos. E um que é bastante visto é a combinação do Dragonfly com o PSO. Quando a gente combina esses dois, a gente consegue, por exemplo, obter características dos dois na nossa resolução dos problemas. Que a gente consegue obter o menor risco de estagnação em ótimos locais. E a gente consegue também ter soluções mais precisas em menos interações. Basicamente, é isso que a gente trouxe aqui. E aqui são as nossas referências, são os artigos que a gente utilizou para poder fazer os slides e para poder trazer o algoritmo. Então, as nossas imagens, todo o nosso conteúdo está disponível aqui, caso vocês quiserem dar uma olhada e ler mais sobre o algoritmo. E é isso. Obrigada.
+
+--- Transcrição com marcação de tempo ---
+
+[00:00:03.980 -> 00:00:13.980] Bom, seguindo a trilha da pesquisa de inteligência coletiva, a gente trouxe eu, a Maria e o Eugênio,
+[00:00:13.980 -> 00:00:19.980] o algoritmo das libelulas, o conhecido Dragonfly Algorithm, certo?
+[00:00:19.980 -> 00:00:24.980] O que é, primeiramente, o Dragonfly Algorithm?
+[00:00:24.980 -> 00:00:30.980] Ele é o algoritmo da libelula, ele foi desenvolvido pelo Milger Lille em 2015 para 2016.
+[00:00:30.980 -> 00:00:37.980] Isso, no ponto de vista computacional, é muito recente, a gente praticamente há 10 anos atrás, então é muito recente.
+[00:00:37.980 -> 00:00:47.980] Aí, passando rapidinho, o Milger Lille é um cientista da computação, que ele é muito reconhecido nessa área de inteligência artificial e de otimização, certo?
+[00:00:47.980 -> 00:00:51.980] Ele é sendo reconhecido até pela Universidade de Stanford.
+[00:00:51.980 -> 00:00:59.980] E o que ele trouxe para a gente? Ele trouxe o Dragonfly, que é uma técnica moderna de otimização meteorística.
+[00:00:59.980 -> 00:01:02.980] Aí, o que é uma meteorística? Rapidão também.
+[00:01:02.980 -> 00:01:09.980] Meteorística é a que são aqueles problemas complexos que a gente não consegue trazer a melhor solução, porque é muito...
+[00:01:09.980 -> 00:01:17.980] envolve muito custo, mas a gente consegue, através de técnicas, desenvolver uma solução, certo?
+[00:01:17.980 -> 00:01:26.980] E aí, como todo algoritmo mil inspirado, que a gente observa a natureza para trazer a resolução,
+[00:01:26.980 -> 00:01:33.980] ele é inspirado no comportamento de caça e migração das libelas na natureza.
+[00:01:33.980 -> 00:01:45.980] Aí, a gente veio trazer também esse bloco de curiosidades, porque de nada custa a gente falar dos animais,
+[00:01:45.980 -> 00:01:55.980] sem entender o que que fez os pesquisadores, os cientistas, investigarem o inseto ou o animal, certo?
+[00:01:55.980 -> 00:01:58.980] Então, eu trouxe algumas curiosidades aqui para a gente.
+[00:01:58.980 -> 00:02:04.980] A primeira é que existe cerca de 5 mil espécies de libelas conhecidas, certo?
+[00:02:04.980 -> 00:02:10.980] Lá no Japão, ele é um sinônimo de força, coragem e felicidade, certo?
+[00:02:10.980 -> 00:02:16.980] Então, lá no Japão, eles vêm até mais como um inseto, até mais que um inseto.
+[00:02:16.980 -> 00:02:26.980] Biologicamente, o ex-esqueleto da libella é muito interessante, porque ela possui 4 asas,
+[00:02:26.980 -> 00:02:30.980] como vocês podem ver nessa libella azul, que são independentes uma da outra.
+[00:02:30.980 -> 00:02:35.980] E com isso, ela consegue projetar a libella para diversas direções.
+[00:02:35.980 -> 00:02:39.980] Então, ela consegue, inclusive, planar no ar, ficar parado, certo?
+[00:02:39.980 -> 00:02:45.980] Na segunda imagem aqui, eu trouxe uma imagem mais próxima da libella.
+[00:02:45.980 -> 00:02:49.980] Vocês podem ver que nesses dois grandes olhos dela aqui,
+[00:02:49.980 -> 00:02:55.980] possuem cerca de 50 mil lentes, 56 mil lentes em cada córner.
+[00:02:55.980 -> 00:02:59.980] Então, isso dá uma visão muito aguçada para o animal, para o inseto,
+[00:02:59.980 -> 00:03:02.980] porque ele consegue ter uma visão 360 do ambiente.
+[00:03:02.980 -> 00:03:08.980] E junto com esses dois fatores que eu acabei de falar, a taxa de sucesso dele é de 95%,
+[00:03:08.980 -> 00:03:12.980] porque ele consegue projetar muito bem o ataque.
+[00:03:12.980 -> 00:03:18.980] E eles se alimentam de animais menores, de insetos menores,
+[00:03:18.980 -> 00:03:23.980] que comem de cerca de 30 a 100 desses insetos, certo?
+[00:03:23.980 -> 00:03:27.980] Só que, embora tudo isso que a gente fala de curiosidade,
+[00:03:27.980 -> 00:03:33.980] a principal curiosidade é que eles vivem muito pouco, eles vivem cerca de 6 meses apenas, sabe?
+[00:03:33.980 -> 00:03:37.980] Então, vamos trazer o ciclo de vida da libella.
+[00:03:37.980 -> 00:03:39.980] Então, vai, vamos começar.
+[00:03:39.980 -> 00:03:44.980] A libella pai, ela envolve uma nova fase chamada mating aqui,
+[00:03:44.980 -> 00:03:48.980] que é praticamente a reprodução, certo?
+[00:03:48.980 -> 00:03:51.980] Depois da reprodução, nós temos os ovos, né?
+[00:03:51.980 -> 00:03:57.980] Esses ovos são colocados em água e grande parte deles não seguem o ciclo da vida,
+[00:03:57.980 -> 00:03:59.980] já são interrompidos ali.
+[00:03:59.980 -> 00:04:03.980] Mas os que nascem, nascem como larva, certo?
+[00:04:03.980 -> 00:04:05.980] Ou nympho, em português, né?
+[00:04:06.980 -> 00:04:11.980] E aí, passado um tempo, ele tem a fase de fusão, certo?
+[00:04:11.980 -> 00:04:15.980] Que é quando ele deixa de ser a larva pra ser a libella.
+[00:04:15.980 -> 00:04:20.980] E assim o ciclo vai se passando, vai passando, vai passando, certo?
+[00:04:20.980 -> 00:04:24.980] Agora, trazendo de volta pra parte da computação, né?
+[00:04:24.980 -> 00:04:29.980] Do SWARM, da inteligência coletiva, vamos falar dos dois grandes pilares, né?
+[00:04:29.980 -> 00:04:34.980] A gente sempre está observando isso nesse tópico.
+[00:04:34.980 -> 00:04:38.980] Que é a busca de exploração e a busca de explotação.
+[00:04:38.980 -> 00:04:42.980] Aqui, no caso, a exploração, a gente chama de enxame estático.
+[00:04:42.980 -> 00:04:43.980] Por quê?
+[00:04:43.980 -> 00:04:47.980] Porque nós temos o universo de população das libelas, certo?
+[00:04:47.980 -> 00:04:52.980] Nesse universo, a gente separa em pequenos grupos as libelas, certo?
+[00:04:52.980 -> 00:04:55.980] E aí esses pequenos grupos, eles são sobrecarregados,
+[00:04:55.980 -> 00:05:00.980] eles são encarregados de buscar alimentos e voar sob diferentes áreas
+[00:05:00.980 -> 00:05:03.980] pra mapear e descobrir as regiões em espaço de busca.
+[00:05:03.980 -> 00:05:06.980] Então, no caso aqui, observando biologicamente,
+[00:05:06.980 -> 00:05:09.980] eles vão atrás de alimento, onde tem mais alimento,
+[00:05:09.980 -> 00:05:13.980] eles vão em busca de descobrir quais são os lugares ruins
+[00:05:13.980 -> 00:05:16.980] de eles se frequentarem, que às vezes tem predadores, certo?
+[00:05:16.980 -> 00:05:20.980] Então, é uma exploração local,
+[00:05:20.980 -> 00:05:23.980] que é uma exploração local pra observar
+[00:05:23.980 -> 00:05:26.980] o que tem ali de promissor ou de não promissor, certo?
+[00:05:26.980 -> 00:05:30.980] E aí a gente tem a explotação, que é o enxame dinâmico.
+[00:05:30.980 -> 00:05:35.980] Aqui, aquela população que anteriormente se separou,
+[00:05:35.980 -> 00:05:38.980] ela se reúne novamente em um grande enxame
+[00:05:38.980 -> 00:05:43.980] e aí eles, nesse conceito, eles já sabem qual é a melhor solução,
+[00:05:43.980 -> 00:05:45.980] então eles fazem um fluxo migratório,
+[00:05:45.980 -> 00:05:47.980] eles vão todos pra mesma direção,
+[00:05:47.980 -> 00:05:52.980] fazendo a migração pra convergir pra melhor solução encontrada, certo?
+[00:05:52.980 -> 00:05:54.980] Vamos aqui pro próximo.
+[00:05:54.980 -> 00:05:58.980] Então, nós temos os cinco grandes princípios do comportamento
+[00:05:58.980 -> 00:06:06.980] do inseto e que regem todo esse estudo de inteligência coletiva, certo?
+[00:06:06.980 -> 00:06:08.980] Os três principais estão aqui,
+[00:06:08.980 -> 00:06:10.980] que é a separação, alinhamento e coesão.
+[00:06:10.980 -> 00:06:13.980] Os outros dois é otimização, que eu já vou falar.
+[00:06:13.980 -> 00:06:16.980] Primeiro grande conceito é a separação.
+[00:06:16.980 -> 00:06:18.980] A separação o que que é?
+[00:06:18.980 -> 00:06:22.980] É a gente evitar as coalizões estáticas com os vizinhos,
+[00:06:22.980 -> 00:06:24.980] porque, como eu falei pra vocês,
+[00:06:24.980 -> 00:06:27.980] na fase de estática a gente separa em pequenos grupos,
+[00:06:27.980 -> 00:06:31.980] pega uma população e faz ela virar uma amostragem, uma busca local.
+[00:06:31.980 -> 00:06:33.980] Então a gente tem que ter um certo cuidado,
+[00:06:33.980 -> 00:06:35.980] e na biologia eles têm,
+[00:06:35.980 -> 00:06:39.980] de não se chocar um pequeno grupo com o outro, certo?
+[00:06:39.980 -> 00:06:42.980] Então eles fazem essa etapa de separação.
+[00:06:42.980 -> 00:06:47.980] Aí olhando estaticamente dentro do nosso pequeno grupo,
+[00:06:47.980 -> 00:06:49.980] nós temos a questão do alinhamento,
+[00:06:49.980 -> 00:06:53.980] ou seja, naquele pequeno grupo eles têm que conversar,
+[00:06:53.980 -> 00:06:58.980] eles têm que se alinhar pra entender a velocidade e a direção que eles vão,
+[00:06:58.980 -> 00:07:00.980] porque eles não podem ir com velocidade diferente,
+[00:07:00.980 -> 00:07:04.980] porque senão eles ficam desalinhados, certo?
+[00:07:04.980 -> 00:07:07.980] Pelo uso da própria palavra diz.
+[00:07:07.980 -> 00:07:13.980] Então eles têm esse consciência de todos andarem na mesma velocidade e na mesma direção, certo?
+[00:07:13.980 -> 00:07:16.980] E aí a gente também tem o conceito de coesão.
+[00:07:16.980 -> 00:07:17.980] O que que é o coesão?
+[00:07:17.980 -> 00:07:20.980] A coesão é assim, você tem,
+[00:07:20.980 -> 00:07:22.980] seja no local ou no global,
+[00:07:22.980 -> 00:07:23.980] você tá andando em grupo.
+[00:07:23.980 -> 00:07:25.980] Se você tá andando em grupo,
+[00:07:25.980 -> 00:07:29.980] você precisa estar alinhados pra andarem juntos,
+[00:07:29.980 -> 00:07:31.980] porque o que acontece?
+[00:07:31.980 -> 00:07:35.980] Conforme o tempo pode passar, eles podem estar se separando, certo?
+[00:07:35.980 -> 00:07:38.980] Então a coesão é uma forma de eu, indivíduo,
+[00:07:38.980 -> 00:07:43.980] pegar e me alinhar, me entrar no centro da massa,
+[00:07:43.980 -> 00:07:45.980] que nem tá falando aqui no slide,
+[00:07:45.980 -> 00:07:49.980] no centro da massa pra todo mundo seguir junto, certo?
+[00:07:49.980 -> 00:07:54.980] Então, elas podem estar até alinhadas seguindo a mesma direção e velocidade,
+[00:07:54.980 -> 00:07:56.980] só que elas precisam estar próximas,
+[00:07:56.980 -> 00:08:00.980] porque senão essa distância, essa solução pode ir afastando, certo?
+[00:08:00.980 -> 00:08:04.980] Vocês podem estar percebendo que a gente tá falando isso biologicamente,
+[00:08:04.980 -> 00:08:09.980] mas computacionalmente também a gente tá dando pra entender onde que a gente tá chegando, certo?
+[00:08:09.980 -> 00:08:12.980] Então, como eu havia dito, os três aqui de cima aqui
+[00:08:12.980 -> 00:08:18.980] são os pilares que a gente chama da inteligência do Swarm, certo?
+[00:08:18.980 -> 00:08:22.980] E aí aqui embaixo nós temos os dois que complementam, certo?
+[00:08:22.980 -> 00:08:25.980] Que são pra otimizar o nosso algoritmo,
+[00:08:25.980 -> 00:08:29.980] e no caso aqui da biologia é uma forma de melhoria.
+[00:08:29.980 -> 00:08:30.980] Que é o quê?
+[00:08:30.980 -> 00:08:32.980] É a atração pela comida,
+[00:08:32.980 -> 00:08:36.980] ou seja, seja o grupo local, seja o grupo global,
+[00:08:36.980 -> 00:08:38.980] seja estático, seja dinâmico,
+[00:08:38.980 -> 00:08:40.980] a gente tá em busca de um objetivo,
+[00:08:40.980 -> 00:08:43.980] que aqui biologicamente falando é encontrar o alimento,
+[00:08:43.980 -> 00:08:45.980] encontrar os pequenos insetos que eu falei.
+[00:08:45.980 -> 00:08:52.980] Então, a atração por comida é o movimento que a gente faz pra melhor solução global,
+[00:08:52.980 -> 00:08:54.980] que é achar comida, certo?
+[00:08:54.980 -> 00:09:01.980] E aí a fuga do inimigo, que pra mim é o mais fascinante desse estudo,
+[00:09:01.980 -> 00:09:07.980] é praticamente ignorar todos os quatro conceitos e fugir.
+[00:09:07.980 -> 00:09:09.980] Que aqui no caso é o quê?
+[00:09:09.980 -> 00:09:12.980] É o movimento de afastamento da pior solução,
+[00:09:12.980 -> 00:09:14.980] que biologicamente é o predador.
+[00:09:14.980 -> 00:09:16.980] Então, se a gente está em grupo,
+[00:09:16.980 -> 00:09:18.980] seja um grupo local, seja um grupo global,
+[00:09:18.980 -> 00:09:21.980] de libelas e o predador vai chegar,
+[00:09:21.980 -> 00:09:22.980] a gente não pode estar alinhado,
+[00:09:22.980 -> 00:09:24.980] porque senão fica muito fácil pro predador.
+[00:09:24.980 -> 00:09:27.980] Então, eles se separam, aí eles fazem totalmente inverso,
+[00:09:27.980 -> 00:09:30.980] eles se separam, eles não se alinham,
+[00:09:30.980 -> 00:09:32.980] eles mudam de movimento pra quê?
+[00:09:32.980 -> 00:09:34.980] Pra dificultar isso, certo?
+[00:09:34.980 -> 00:09:36.980] Isso na biologia, na computação,
+[00:09:36.980 -> 00:09:38.980] observando o algoritmo,
+[00:09:38.980 -> 00:09:40.980] é a gente afastar da pior solução.
+[00:09:40.980 -> 00:09:42.980] Então, aquela solução é ruim, vamos sair dela.
+[00:09:42.980 -> 00:09:46.980] Isso é muito bem explorado e é muito bem observado
+[00:09:46.980 -> 00:09:48.980] também nos outros algoritmos,
+[00:09:48.980 -> 00:09:50.980] como, por exemplo, o algoritmo da formiga.
+[00:09:50.980 -> 00:09:52.980] Lembra da formiga?
+[00:09:52.980 -> 00:09:54.980] A formiga tinha lá a sequência de formiga.
+[00:09:54.980 -> 00:09:56.980] Qual que era o melhor caminho?
+[00:09:56.980 -> 00:09:59.980] O melhor caminho era aquele que tinha mais presença de feromônio, certo?
+[00:09:59.980 -> 00:10:01.980] E aí, qual que era o pior caminho?
+[00:10:01.980 -> 00:10:04.980] O pior caminho era aquele que tinha pouco ou nenhum feromônio.
+[00:10:04.980 -> 00:10:06.980] Então, essa era a pior solução.
+[00:10:06.980 -> 00:10:08.980] E a melhor era aquela lá de cima, certo?
+[00:10:08.980 -> 00:10:11.980] Então, a gente consegue ver bastante analogia
+[00:10:11.980 -> 00:10:14.980] quando a gente mexe com inteligência de isham, de rebanho.
+[00:10:19.980 -> 00:10:21.980] Já falei que a parte que eu tinha falado,
+[00:10:21.980 -> 00:10:23.980] que o comportamento de Swarm,
+[00:10:23.980 -> 00:10:25.980] ele segue três grandes conceitos.
+[00:10:25.980 -> 00:10:27.980] E com esses conceitos frescos,
+[00:10:27.980 -> 00:10:30.980] esses cinco conceitos que eu acabei de falar,
+[00:10:30.980 -> 00:10:32.980] a gente consegue entender melhor
+[00:10:32.980 -> 00:10:34.980] como é o funcionamento do algoritmo
+[00:10:34.980 -> 00:10:37.980] pra o algoritmo da libella, certo?
+[00:10:37.980 -> 00:10:40.980] Então, é a partir daqui que a gente consegue
+[00:10:40.980 -> 00:10:43.980] passar ao entendimento do algoritmo,
+[00:10:43.980 -> 00:10:45.980] como o algoritmo funciona.
+[00:10:45.980 -> 00:10:52.350] Bom, agora a gente vai falar um pouco aqui
+[00:10:52.350 -> 00:10:55.350] de como que o algoritmo funciona.
+[00:10:55.350 -> 00:10:57.350] Como que esses pesos também,
+[00:10:57.350 -> 00:10:59.350] que o Anderson falou,
+[00:10:59.350 -> 00:11:02.350] vai entrar aqui no nosso algoritmo.
+[00:11:02.350 -> 00:11:07.350] Então, primeiro a gente vai startar o nosso algoritmo
+[00:11:07.350 -> 00:11:11.350] e a gente vai fazer a inicialização.
+[00:11:11.350 -> 00:11:14.350] A gente vai fazer a inicialização randômica
+[00:11:14.350 -> 00:11:18.350] das nossas libelas e dos nossos vetores step também.
+[00:11:18.350 -> 00:11:20.350] Depois que a gente faz a inicialização,
+[00:11:20.350 -> 00:11:24.350] a gente vai predefinir um número máximo de iterações
+[00:11:24.350 -> 00:11:26.350] dentro do nosso algoritmo.
+[00:11:26.350 -> 00:11:31.350] Então, vamos supor que eu predefino um número 200 de iterações.
+[00:11:31.350 -> 00:11:34.350] O T aqui vai significar exatamente isso.
+[00:11:34.350 -> 00:11:37.350] É a nossa iteração dentro do algoritmo.
+[00:11:37.350 -> 00:11:41.350] Então, enquanto esse T é menor que o número que eu predefini,
+[00:11:41.350 -> 00:11:45.350] a gente vai começar a executar o nosso algoritmo.
+[00:11:45.350 -> 00:11:48.350] Quando ele for maior ou igual,
+[00:11:48.350 -> 00:11:51.350] a gente vai parar a execução do nosso algoritmo.
+[00:11:51.350 -> 00:11:53.350] Então, seguindo aqui o nosso fluxo,
+[00:11:53.350 -> 00:11:55.350] a gente faz essa comparação.
+[00:11:55.350 -> 00:11:57.350] Nosso T é menor que o máximo de iterações
+[00:11:57.350 -> 00:11:59.350] que a gente definiu ali dentro?
+[00:11:59.350 -> 00:12:02.350] Sim. Então, vamos executar o algoritmo.
+[00:12:02.350 -> 00:12:06.350] Quando a gente vai executar o algoritmo depois disso,
+[00:12:06.350 -> 00:12:11.350] a gente vai calcular as funções fitness para cada libella.
+[00:12:11.350 -> 00:12:14.350] Então, cada libella ali dentro vai ser calculada a função de fitness
+[00:12:14.350 -> 00:12:19.350] e a gente vai começar a fazer o update desses pesos.
+[00:12:19.350 -> 00:12:23.350] E a gente vai fazer o cálculo para...
+[00:12:23.350 -> 00:12:26.350] A gente vai calcular com essas fórmulas que estão aqui
+[00:12:26.350 -> 00:12:30.350] para a gente poder fazer a atualização
+[00:12:30.350 -> 00:12:35.350] do nosso raio de vizinhança das libelas.
+[00:12:36.350 -> 00:12:41.350] A gente tem duas situações específicas relacionadas à vizinhança,
+[00:12:41.350 -> 00:12:44.350] porque quando a gente tem nenhum vizinho,
+[00:12:44.350 -> 00:12:46.350] aqui a gente faz a condição.
+[00:12:46.350 -> 00:12:48.350] Esse if neighbor dragonfly aqui,
+[00:12:48.350 -> 00:12:52.350] a gente está fazendo a comparação
+[00:12:52.350 -> 00:12:55.350] de quantos vizinhos essa libella tem ao lado dela.
+[00:12:55.350 -> 00:12:58.350] Se essa libella não tem vizinhos,
+[00:12:58.350 -> 00:13:01.350] a gente vai calcular de uma fórmula,
+[00:13:01.350 -> 00:13:04.350] que é usando Levi, que a gente vai explicar ali na frente.
+[00:13:04.350 -> 00:13:07.350] Caso a libella tenha vizinhos do lado,
+[00:13:07.350 -> 00:13:10.350] a gente vai fazer o update e calcular.
+[00:13:10.350 -> 00:13:13.350] Nos próximos slides também a gente vai mostrar como a gente faz isso,
+[00:13:13.350 -> 00:13:16.350] mas basicamente a gente tem essas duas opções.
+[00:13:16.350 -> 00:13:19.350] Ela tem vizinhos ou ela não tem?
+[00:13:19.350 -> 00:13:22.350] E essa parte aqui do cálculo dos pesos,
+[00:13:22.350 -> 00:13:29.910] o Eugênio vai falar um pouco sobre como funciona o cálculo com as equações.
+[00:13:29.910 -> 00:13:31.910] Boa noite.
+[00:13:31.910 -> 00:13:37.910] Eu vou fazer uma síntese bem rápida em relação a essas fórmulas,
+[00:13:37.910 -> 00:13:40.910] até porque o Anderson chegou a dar uma explicada também
+[00:13:40.910 -> 00:13:43.910] em relação a essas mesmas fórmulas anteriormente.
+[00:13:43.910 -> 00:13:48.910] Só para sintetizar, o S vai vir da separação,
+[00:13:48.910 -> 00:13:51.910] no caso ele vai inventar as colisões locais,
+[00:13:51.910 -> 00:13:56.910] o alinhamento do A vai fazer a sincronização da velocidade com os vizinhos,
+[00:13:56.910 -> 00:14:02.910] a coesão vai fazer a tração do centro de massa da vizinhança,
+[00:14:02.910 -> 00:14:06.910] o alimento vai atrair a melhor solução global
+[00:14:06.910 -> 00:14:19.910] e o inimigo F vai repelir a pior solução global.
+[00:14:19.910 -> 00:14:22.910] É importante a gente prestar atenção em relação a essas fórmulas
+[00:14:22.910 -> 00:14:28.910] como a nomenclatura, com a motivação das variáveis dentro delas.
+[00:14:28.910 -> 00:14:34.910] Sendo o X a posição atual, o XJ a posição do vizinho J,
+[00:14:34.910 -> 00:14:38.910] o VJ a posição do vizinho J também
+[00:14:38.910 -> 00:14:44.910] e o N vai ser o número de vizinhos no raio local.
+[00:14:45.910 -> 00:14:51.910] Prosseguindo para a parte do vetor de passos, delta X,
+[00:14:51.910 -> 00:14:55.910] para a gente conseguir fazer a representação de uma libélula artificial
+[00:14:55.910 -> 00:14:59.910] dentro desse espaço de busca, o algoritmo vai utilizar dois vetores,
+[00:14:59.910 -> 00:15:03.910] o vetor de passo e o vetor de posição.
+[00:15:03.910 -> 00:15:07.910] O vetor de passo vai ser representado por delta X
+[00:15:07.910 -> 00:15:11.910] e o vetor de posição vai ser representado por X.
+[00:15:12.910 -> 00:15:19.910] O vetor de passo vai ser análogo ao vetor de velocidade
+[00:15:19.910 -> 00:15:23.910] que a gente usa lá no início da matéria de PSO,
+[00:15:23.910 -> 00:15:27.910] que ele vai representar a direção e a intensidade do deslocamento
+[00:15:27.910 -> 00:15:31.910] que a libélula vai fazer, que ela deve fazer,
+[00:15:31.910 -> 00:15:35.910] e dentro disso a gente tem a letra T que vai indicar
+[00:15:35.910 -> 00:15:38.910] a interação atual do algoritmo.
+[00:15:38.910 -> 00:15:42.910] Aqui embaixo a gente tem uma equação.
+[00:15:42.910 -> 00:15:46.910] Essa equação vai mostrar um novo vetor de passo,
+[00:15:46.910 -> 00:15:49.910] o delta X no instante T mais 1.
+[00:15:49.910 -> 00:15:55.910] Ela vai ser formada pela soma ponderada dos cinco comportamentos.
+[00:15:55.910 -> 00:16:02.910] Eu vou tentar sintetizar a verdade sobre essa forma.
+[00:16:02.910 -> 00:16:06.910] Dentro dessa forma a gente tem o SSI que vai ser a separação,
+[00:16:06.910 -> 00:16:09.910] o AAI que vai ser o alinhamento,
+[00:16:09.910 -> 00:16:11.910] o CCI que vai ser a coesão,
+[00:16:11.910 -> 00:16:16.910] o FFI que vai ser a atração ao alimento
+[00:16:16.910 -> 00:16:21.910] e o EEI que vai ser o afastamento do inimigo.
+[00:16:21.910 -> 00:16:26.910] Cada um desses comportamentos vai ser multiplicado pelo seu peso.
+[00:16:30.910 -> 00:16:33.910] O algoritmo vai conseguir fazer um controle
+[00:16:33.910 -> 00:16:38.910] dos comportamentos que vão ter a menor influência
+[00:16:38.910 -> 00:16:41.910] sobre a libélula naquela interação.
+[00:16:41.910 -> 00:16:48.910] Depois da soma a gente tem o W delta XT.
+[00:16:48.910 -> 00:16:51.910] O W vai ser o peso da inércia,
+[00:16:51.910 -> 00:16:56.910] o delta XT vai ser o passo da interação anterior
+[00:16:56.910 -> 00:17:01.910] e esse termo vai fazer com que a libélula
+[00:17:01.910 -> 00:17:06.910] consiga preservar a parte da direção com que ela estava seguindo.
+[00:17:06.910 -> 00:17:14.910] Em resumo, essa equação vai fazer duas combinações de duas informações.
+[00:17:14.910 -> 00:17:17.910] O que a libélula deve fazer agora,
+[00:17:17.910 -> 00:17:21.910] considerando obviamente os seus vizinhos,
+[00:17:21.910 -> 00:17:24.910] o alimento e o inimigo.
+[00:17:24.910 -> 00:17:30.910] E também vai considerar a questão do movimento anterior
+[00:17:30.910 -> 00:17:32.910] melhor que deve ser mantido.
+[00:17:32.910 -> 00:17:37.910] Essa combinação vai produzir um novo vetor de passo
+[00:17:37.910 -> 00:17:41.910] para ajudar a equilibrar a exploração de questão
+[00:17:41.910 -> 00:17:48.910] com a aproximação de algumas soluções mais promissoras.
+[00:17:48.910 -> 00:17:53.910] Dentro do vetor de posição X,
+[00:17:53.910 -> 00:17:58.910] depois que a gente calcula o novo vetor de passo,
+[00:17:58.910 -> 00:18:04.910] o algoritmo vai utilizar o resultado para atualizar a posição da libélula.
+[00:18:04.910 -> 00:18:10.910] O vetor X vai representar a posição atual da libélula no espaço de busca.
+[00:18:10.910 -> 00:18:13.910] Em um problema de otimização, por exemplo,
+[00:18:13.910 -> 00:18:21.910] essa posição vai ser representada como uma das soluções candidatas.
+[00:18:21.910 -> 00:18:25.910] Cada uma das dimensões do vetor
+[00:18:25.910 -> 00:18:30.910] podem ser representadas como uma variável do problema.
+[00:18:30.910 -> 00:18:34.910] Na equação que está nesse slide,
+[00:18:34.910 -> 00:18:37.910] o Xt vai ser a posição atual,
+[00:18:37.910 -> 00:18:41.910] o delta Xt mais 1 vai ser o novo deslocamento
+[00:18:41.910 -> 00:18:45.910] que vai ser calculado naquela equação anterior.
+[00:18:45.910 -> 00:18:50.910] A soma dessas duas informações vai resultar no Xt mais 1.
+[00:18:50.910 -> 00:18:59.910] O Xt mais 1 vai indicar somente o próximo instante
+[00:18:59.910 -> 00:19:02.910] ou então a próxima interação.
+[00:19:02.910 -> 00:19:13.700] É basicamente isso, essa parte do vetor de posição X.
+[00:19:13.700 -> 00:19:18.700] Isso. Essa parte que o Eugênio está explicando aqui
+[00:19:18.700 -> 00:19:24.700] é essa parte relacionada a quando a gente tem vizinhos das libélulas.
+[00:19:24.700 -> 00:19:29.700] Mas o que acontece se essa libélula não tiver vizinhos próximos?
+[00:19:29.700 -> 00:19:32.700] Então a gente está entrando nessa outra condição aqui,
+[00:19:32.700 -> 00:19:34.700] caso ela não tenha vizinhos próximos.
+[00:19:34.700 -> 00:19:36.700] Quando ela não tem vizinhos próximos,
+[00:19:36.700 -> 00:19:40.700] a gente vai usar um mecanismo de resgate, que é esse leve flight,
+[00:19:40.700 -> 00:19:45.700] e o raio da vizinhança é igual a zero, ou seja, ela não tem vizinhos ali,
+[00:19:45.700 -> 00:19:50.700] e ela vai ignorar as equações de comportamento do enxame.
+[00:19:50.700 -> 00:19:54.700] Ela vai realizar voos aleatórios a longo alcance
+[00:19:54.700 -> 00:19:57.700] e ela vai explorar áreas completamente novas
+[00:19:57.700 -> 00:20:02.700] para evitar que o algoritmo fique preso em soluções ruins.
+[00:20:02.700 -> 00:20:05.700] Então essa parte aqui é para quando a gente está tentando alcançar
+[00:20:05.700 -> 00:20:08.700] novas soluções e mais aleatoriedade,
+[00:20:08.700 -> 00:20:11.700] quando a gente tem um raio de vizinhança igual a zero.
+[00:20:12.700 -> 00:20:16.700] Então a gente vai usar esse mecanismo de resgate aqui, que é o leve flight.
+[00:20:16.700 -> 00:20:22.700] Basicamente, o que vai mudar na questão do update da posição
+[00:20:22.700 -> 00:20:24.700] no plano cartesiano XY
+[00:20:24.700 -> 00:20:31.700] é que na nossa equação da próxima iteração, o nosso XT mais 1,
+[00:20:31.700 -> 00:20:37.700] a gente vai adicionar essa função aqui do leve D, nesse leve flight.
+[00:20:37.700 -> 00:20:43.700] Então, basicamente, a gente vai adicionar ela à nossa equação.
+[00:20:43.700 -> 00:20:49.700] Aqui a gente trouxe as fórmulas de como funciona o cálculo dela.
+[00:20:49.700 -> 00:20:53.700] É muito parecido com a outra, mas com a diferença
+[00:20:53.700 -> 00:20:58.700] que a gente está adicionando na fórmula essa função do leve D.
+[00:20:59.700 -> 00:21:05.700] E aí agora a gente vai falar das vantagens e desvantagens,
+[00:21:05.700 -> 00:21:08.700] mas só para terminar de finalizar aqui.
+[00:21:08.700 -> 00:21:11.700] Depois disso, quando a gente faz esse cálculo,
+[00:21:11.700 -> 00:21:17.700] a gente vai fazer o checkup das novas posições aqui
+[00:21:17.700 -> 00:21:22.700] e vamos para o T mais 1, que agora a gente vai para a próxima iteração
+[00:21:22.700 -> 00:21:23.700] e a gente termina o algoritmo.
+[00:21:23.700 -> 00:21:28.700] E na próxima iteração, a gente volta ali na nossa checagem.
+[00:21:28.700 -> 00:21:30.700] Chegou no máximo? Não.
+[00:21:30.700 -> 00:21:31.700] Não.
+[00:21:31.700 -> 00:21:36.700] Continua de novo o algoritmo fazendo os mesmos passos que a gente já fez.
+[00:21:36.700 -> 00:21:37.700] Sim, acaba.
+[00:21:40.260 -> 00:21:44.260] Entre as vantagens do algoritmo do Dragonfly,
+[00:21:44.260 -> 00:21:47.260] a gente consegue destacar a simplicidade,
+[00:21:47.260 -> 00:21:51.260] uma certa facilidade de implementação, uma boa velocidade de convergência
+[00:21:51.260 -> 00:21:56.260] e flexibilidade para vários tipos de aplicação.
+[00:21:56.260 -> 00:22:02.260] A gente tem uma outra versão, que é o Moda,
+[00:22:02.260 -> 00:22:05.260] que ele vai utilizar um arquivo de solução.
+[00:22:08.260 -> 00:22:11.260] É um arquivo de solução não dominada
+[00:22:11.260 -> 00:22:14.260] que vai dividir essas soluções em perisferas.
+[00:22:15.260 -> 00:22:25.260] E como desvantagem, o Dragonfly não possui uma memória individual bem robusta,
+[00:22:25.260 -> 00:22:28.260] como o PBST do PSO.
+[00:22:29.260 -> 00:22:36.260] Isso pode ocasionar em alguns riscos de convergência prematura para próximos locais,
+[00:22:36.260 -> 00:22:41.260] principalmente alguns problemas maiores ou com muitas soluções locais.
+[00:22:42.260 -> 00:22:45.500] Isso.
+[00:22:45.500 -> 00:22:48.500] Justamente por causa dessas desvantagens que a gente tem,
+[00:22:48.500 -> 00:22:53.500] surge algumas variantes do algoritmo da Dragonfly.
+[00:22:53.500 -> 00:22:58.500] E aí a gente trouxe aqui três variantes que a gente conseguiu ler
+[00:22:58.500 -> 00:23:03.500] e ver nos artigos do Dragonfly que a gente leu.
+[00:23:04.500 -> 00:23:06.500] A gente tem aqui a primeira variante,
+[00:23:06.500 -> 00:23:10.500] que é o Dragonfly Algorithm for Binary Problems.
+[00:23:10.500 -> 00:23:17.500] Basicamente, esse algoritmo vai ser adaptado para decisões binárias,
+[00:23:17.500 -> 00:23:21.500] então a gente vai usar isso para quando a gente tem problemas
+[00:23:21.500 -> 00:23:25.500] que só pode ter zero ou um como resposta.
+[00:23:25.500 -> 00:23:29.500] Para resolver essa variante aqui,
+[00:23:29.500 -> 00:23:36.500] ela vai aplicar essa função de transferência no vetor de velocidade do algoritmo.
+[00:23:36.500 -> 00:23:44.500] E aí essa função de transferência basicamente vai gerar uma probabilidade de mudança de estado.
+[00:23:44.500 -> 00:23:49.500] E a partir dessa probabilidade que a gente vai ter o resultado final.
+[00:23:49.500 -> 00:23:51.500] Só que para fazer essa função de transferência,
+[00:23:51.500 -> 00:23:56.500] é usado essa função vShaped e a sShaped.
+[00:23:56.500 -> 00:24:01.500] Só que a vShaped é uma função mais comum.
+[00:24:01.500 -> 00:24:08.500] Ela costuma ter melhor desempenho, preservar melhor a adversidade da busca.
+[00:24:08.500 -> 00:24:16.500] E geralmente a gente vai achar mais a vShaped aplicada nesse contexto aqui das decisões binárias.
+[00:24:16.500 -> 00:24:19.500] Porém, também existe a sShaped.
+[00:24:19.500 -> 00:24:23.500] A gente tem aqui agora, é uma outra variante,
+[00:24:23.500 -> 00:24:30.500] que é relacionada ao Multi Objective Problems, ou Moda aqui.
+[00:24:30.500 -> 00:24:38.500] Aqui a gente está tratando de problemas onde os objetivos vão entrar em um conflito
+[00:24:38.500 -> 00:24:41.500] em mais de um único valor ótimo.
+[00:24:41.500 -> 00:24:44.500] Ou seja, a gente tem mais de uma solução para aquele problema,
+[00:24:44.500 -> 00:24:47.500] a gente tem mais de um valor ótimo para aquele problema.
+[00:24:47.500 -> 00:24:55.500] E a gente quer que o nosso usuário escolha a melhor relação de compromisso da nossa resposta.
+[00:24:55.500 -> 00:25:00.500] Ou seja, eu chego a uma solução, só que são mais de uma solução.
+[00:25:00.500 -> 00:25:11.500] Quais dessas soluções que melhor se adaptam e melhor seriam mais aproveitadas para resolver o meu problema?
+[00:25:11.500 -> 00:25:15.500] E aí para isso, eles usam aqui a dominância de Pareto,
+[00:25:15.500 -> 00:25:19.500] que é um critério para a gente comparar essas soluções.
+[00:25:19.500 -> 00:25:26.500] E aí essa solução só vai ser preferida se for superior em pelo menos um objetivo,
+[00:25:26.500 -> 00:25:29.500] sem ser pior nos outros.
+[00:25:29.500 -> 00:25:34.500] E aqui a gente tem a hibridização também, que são os nossos algoritmos híbridos.
+[00:25:34.500 -> 00:25:39.500] Basicamente, a hibridização é para a gente compensar as limitações do Dragonfly puro,
+[00:25:40.500 -> 00:25:46.500] que é o que a gente apresentou aqui, combinando características de outros algoritmos.
+[00:25:46.500 -> 00:25:53.500] E um que é bastante visto é a combinação do Dragonfly com o PSO.
+[00:25:53.500 -> 00:26:00.500] Quando a gente combina esses dois, a gente consegue, por exemplo, obter características dos dois
+[00:26:00.500 -> 00:26:02.500] na nossa resolução dos problemas.
+[00:26:02.500 -> 00:26:07.500] Que a gente consegue obter o menor risco de estagnação em ótimos locais.
+[00:26:07.500 -> 00:26:13.500] E a gente consegue também ter soluções mais precisas em menos interações.
+[00:26:13.500 -> 00:26:18.500] Basicamente, é isso que a gente trouxe aqui.
+[00:26:18.500 -> 00:26:23.500] E aqui são as nossas referências, são os artigos que a gente utilizou
+[00:26:23.500 -> 00:26:27.500] para poder fazer os slides e para poder trazer o algoritmo.
+[00:26:27.500 -> 00:26:32.500] Então, as nossas imagens, todo o nosso conteúdo está disponível aqui,
+[00:26:32.500 -> 00:26:38.500] caso vocês quiserem dar uma olhada e ler mais sobre o algoritmo.
+[00:26:38.500 -> 00:26:40.500] E é isso. Obrigada.

@@ -1,0 +1,136 @@
+Transcrição de: MBO_MarceloPrado.mp4
+============================================================
+
+--- Texto completo ---
+
+Olá, meu nome é Marcelo e agora vamos fazer uma breve apresentação sobre o algoritmo da borboleta monárquica. As borboletas monárquicas são originares da América do Norte. E, começando no outono, elas se deslocam dos Estados Unidos e do Canadá e vão em direção ao México. Isso para se protegerem do inverno. E depois que o inverno acaba, elas retornam para o Norte. E aí, um fato interessante é que, durante a migração, essa migração demora muito tempo em relação ao tempo de vida das borboletas. Então, elas acabam se reproduzindo durante essa migração. E várias gerações de borboletas acabam sendo criadas durante essa migração. E um outro fator interessante, que vai ser bastante útil no algoritmo, é que o padrão de deslocamento dessas borboletas pode ser modelado por passeios aleatórios. Porque, basicamente, você tem os indivíduos e, na cada geração, eles se movimentam com passos que são gerados aleatórios, aleatoriamente. E o algoritmo é baseado nesse ciclo migratório. Esse ciclo, de forma simplificada, é dividido em duas etapas, que é cada uma com uma duração diferente, uma de cinco meses e outra de sete meses. E aí, no algoritmo, a população de borboletas vai ser dividida em duas sobrepobulações. E o número de indivíduos de cada uma dessas populações vai ser proporcional à duração dessas etapas. Então, por exemplo, a quantidade de indivíduos da primeira população vai ser a proporção da primeira etapa, que é cinco sobre 12, que é o total de meses do ano, vezes o total da população. E aí, a segunda população, o tamanho dela vai ser complementar ao da primeira. E aí, o algoritmo em si. Primeiramente, eu vou inicializar a população com indivíduos aleatórios. Aí, eu vou avaliar o fitness desses indivíduos. E se a melhor solução já for suficiente para mim, eu termino o algoritmo. Mas se ela não for suficiente, eu continuo no loop até que o número de gerações atinge o limite. E aí, para cada geração, eu vou gerar as duas sobrepobulações que vão fazer parte da nova população. E aí, eu tenho dois operadores, um operador de migração e um operador de ajuste, que vão ser responsáveis para gerar cada uma dessas sobrepobulações. E com essas sobrepobulações geradas, eu tenho a minha nova população, que substitui a população antiga. E aí, eu avalio o fitness dessa nova população. Se a melhor solução for suficiente, eu termino o algoritmo, senão eu continuo no loop. Aqui tem o fluxo do algoritmo. Então, eu inicializo a população, verifico a aptidão, separo a população em duas sobrepobulações, e gero duas novas sobrepobulações. Aqui vai me dar uma nova população e eu verifico o fitness dessa nova população. Se for suficiente, eu paro, senão eu entro no loop. E aí, o primeiro operador de migração que é usado para gerar os indivíduos da primeira sobrepobulação. E esse operador vai usar o valor do P, que é aquele valor da proporção de cada uma das populações. Então, neste caso, a gente doutou P igual a 5 sobre 12, e normalmente é um valor bastante utilizado, mas esse valor pode ser ajustado de acordo com o problema. E aí, eu vou gerar N1 indivíduos. E para cada um desses indivíduos, para cada indivíduo xz, eu vou gerar os componentes desse indivíduo 1 a 1. Ou seja, os indivíduos são compostos de várias coordenadas ou componentes. E para cada componente eu vou fazer o seguinte. Eu gero um número aleatório R. Se o R for menor, igual a P, a minha componente K do novo indivíduo xz vai ser igual a componente K de um indivíduo aleatório da população 1. Ou seja, eu sorteio um indivíduo aleatório da população 1, pego a componente K dele, e a componente K desse novo indivíduo vai ser igual a componente K desse indivíduo escolhido. E se R não for menor ou igual a P, eu faço a mesma coisa, só que em vez de escolher um indivíduo da população 1, eu escolho um indivíduo da população 2. Agora, antes de falar do segundo operador, vou falar sobre o passeio aleatório, que vai ser usado no segundo operador. Como eu falei antes, o movimento das borboletas pode ser modelado como passeio aleatório, mais especificamente como passeio aleatório de lag. O passeio aleatório basicamente, para cada interação, eu vou adicionar um vetor de deslocamento. Esse vetor de deslocamento é um vetor gerado aleatoriamente. E dependendo de como esse vetor é gerado, a classificação desse passeio vai ser diferente. Por causa do passeio aleatório de lag, eu preciso gerar as componentes do meu vetor de deslocamento a partir de uma distribuição que tenha caudas longas. Existem várias distribuições que se encaixam nessa classificação. A distribuição que foi usada nesse algoritmo é a distribuição de Cauchy, que tem uma forma de caudar, que é bem simples. Basicamente, você calcula a tangente de pi vezes u, em que o u é uma variável uniforme entre 0 e 1. Isso vai me dar as componentes do vetor de deslocamento. Cada uma das componentes eu gero um valor aleatório. Isso vai me dar o dx, que é o vetor de deslocamento. E eu adiciono esse vetor de deslocamento à minha posição atual. Só que aí eu subtraio 0,5 para que ele fique centralizado no 0. E eu multiplico ele por um valor alfa. Esse valor alfa vai me dizer qual é o valor máximo do passeio que eu quero fazer. Então que o alfa é igual a S max sobre o teu quadrado. O que é S max? O máximo valor do passeio que eu quero fazer é dividido pelo teu quadrado. Esse teu quadrado está aí. Porque inicialmente eu quero que os meus passos sejam mais largos, porque inicialmente as minhas soluções provavelmente não vão ser muito boas. Então isso acaba ajudando na exploração do espaço de busca. Agora falando do operador de ajuste. É o operador que vai gerar população com 2. E esse operador vai usar um parâmetro chamado par, que é um fator de ajuste das borboletas. É basicamente um valor entre 0 e 1 que vai me dizer se eu vou ou não aplicar o passo aleatório. Então eu vou gerar n2 indivíduos. E para cada indivíduo x e, eu vou gerar os componentes 1 a 1. E para cada componente k, eu vou gerar um número aleatório. Se esse número aleatório for menor do que p, então a componente k do meu novo indivíduo vai ser a componente k do melhor indivíduo. E se o meu valor aleatório for maior do que p, eu vou escolher um indivíduo aleatório da segunda população e receber a componente k dele do meu novo indivíduo. E adicionalmente, se esse valor aleatório for maior do que bar, que é o fator de ajuste, eu vou aplicar o passo aleatório como na fórmula que foi explicada no meu slide inferior. Então adiciono o vetor de deslocamento. Nesse caso, não o vetor. Nesse caso eu estou aplicando só uma coordenada. Então eu aplico uma coordenada aleatória gerada pela distribuição de k-onf. Explicada por um α que alimenta o valor do meu passo. E recapitulando o algoritmo em si, eu inicializo a população. Eu verifico a aptidão. Se a melhor solução for suficiente, eu paro o algoritmo, senão eu vou entrar no loop. Aí eu separo a população em duas populações. Gero duas novas populações. Vou substituir a população antiga. Aqui eu verifico a suficiência dessa nova população. Se for suficiente, eu paro o algoritmo, senão eu retorno o loop. É basicamente isso.
+
+--- Transcrição com marcação de tempo ---
+
+[00:00:00.940 -> 00:00:07.700] Olá, meu nome é Marcelo e agora vamos fazer uma breve apresentação
+[00:00:07.700 -> 00:00:13.260] sobre o algoritmo da borboleta monárquica.
+[00:00:13.260 -> 00:00:19.500] As borboletas monárquicas são originares da América do Norte.
+[00:00:19.500 -> 00:00:27.100] E, começando no outono, elas se deslocam dos Estados Unidos e do Canadá
+[00:00:27.100 -> 00:00:30.100] e vão em direção ao México.
+[00:00:30.420 -> 00:00:34.780] Isso para se protegerem do inverno.
+[00:00:34.780 -> 00:00:39.940] E depois que o inverno acaba, elas retornam para o Norte.
+[00:00:39.940 -> 00:00:48.700] E aí, um fato interessante é que, durante a migração,
+[00:00:48.700 -> 00:00:54.780] essa migração demora muito tempo em relação ao tempo de vida das borboletas.
+[00:00:54.780 -> 00:01:02.580] Então, elas acabam se reproduzindo durante essa migração.
+[00:01:02.620 -> 00:01:10.820] E várias gerações de borboletas acabam sendo criadas durante essa migração.
+[00:01:10.820 -> 00:01:21.160] E um outro fator interessante, que vai ser bastante útil no algoritmo,
+[00:01:21.160 -> 00:01:30.320] é que o padrão de deslocamento dessas borboletas pode ser modelado por passeios aleatórios.
+[00:01:30.360 -> 00:01:36.600] Porque, basicamente, você tem os indivíduos e, na cada geração,
+[00:01:36.600 -> 00:01:50.830] eles se movimentam com passos que são gerados aleatórios, aleatoriamente.
+[00:01:50.830 -> 00:01:57.990] E o algoritmo é baseado nesse ciclo migratório.
+[00:01:58.430 -> 00:02:05.990] Esse ciclo, de forma simplificada, é dividido em duas etapas,
+[00:02:05.990 -> 00:02:14.390] que é cada uma com uma duração diferente, uma de cinco meses e outra de sete meses.
+[00:02:14.390 -> 00:02:24.450] E aí, no algoritmo, a população de borboletas vai ser dividida em duas sobrepobulações.
+[00:02:24.490 -> 00:02:31.530] E o número de indivíduos de cada uma dessas populações
+[00:02:31.530 -> 00:02:36.410] vai ser proporcional à duração dessas etapas.
+[00:02:36.410 -> 00:02:47.020] Então, por exemplo, a quantidade de indivíduos da primeira população
+[00:02:47.020 -> 00:02:58.420] vai ser a proporção da primeira etapa, que é cinco sobre 12, que é o total de meses do ano,
+[00:02:58.460 -> 00:03:01.220] vezes o total da população.
+[00:03:01.220 -> 00:03:14.340] E aí, a segunda população, o tamanho dela vai ser complementar ao da primeira.
+[00:03:14.340 -> 00:03:17.300] E aí, o algoritmo em si.
+[00:03:17.300 -> 00:03:24.340] Primeiramente, eu vou inicializar a população com indivíduos aleatórios.
+[00:03:24.340 -> 00:03:29.180] Aí, eu vou avaliar o fitness desses indivíduos.
+[00:03:29.180 -> 00:03:39.660] E se a melhor solução já for suficiente para mim, eu termino o algoritmo.
+[00:03:39.660 -> 00:03:51.820] Mas se ela não for suficiente, eu continuo no loop até que o número de gerações atinge o limite.
+[00:03:51.820 -> 00:04:03.020] E aí, para cada geração, eu vou gerar as duas sobrepobulações
+[00:04:03.020 -> 00:04:08.020] que vão fazer parte da nova população.
+[00:04:08.020 -> 00:04:13.860] E aí, eu tenho dois operadores, um operador de migração e um operador de ajuste,
+[00:04:13.860 -> 00:04:20.620] que vão ser responsáveis para gerar cada uma dessas sobrepobulações.
+[00:04:20.620 -> 00:04:29.820] E com essas sobrepobulações geradas, eu tenho a minha nova população, que substitui a população antiga.
+[00:04:29.820 -> 00:04:35.980] E aí, eu avalio o fitness dessa nova população.
+[00:04:35.980 -> 00:04:45.700] Se a melhor solução for suficiente, eu termino o algoritmo, senão eu continuo no loop.
+[00:04:48.920 -> 00:04:52.400] Aqui tem o fluxo do algoritmo.
+[00:04:52.400 -> 00:05:01.650] Então, eu inicializo a população, verifico a aptidão,
+[00:05:01.650 -> 00:05:05.570] separo a população em duas sobrepobulações,
+[00:05:05.570 -> 00:05:13.930] e gero duas novas sobrepobulações.
+[00:05:13.970 -> 00:05:21.650] Aqui vai me dar uma nova população e eu verifico o fitness dessa nova população.
+[00:05:21.650 -> 00:05:32.080] Se for suficiente, eu paro, senão eu entro no loop.
+[00:05:32.080 -> 00:05:44.620] E aí, o primeiro operador de migração que é usado para gerar os indivíduos da primeira sobrepobulação.
+[00:05:44.620 -> 00:05:54.860] E esse operador vai usar o valor do P, que é aquele valor da proporção de cada uma das populações.
+[00:05:54.860 -> 00:05:59.620] Então, neste caso, a gente doutou P igual a 5 sobre 12,
+[00:05:59.620 -> 00:06:08.380] e normalmente é um valor bastante utilizado, mas esse valor pode ser ajustado de acordo com o problema.
+[00:06:08.380 -> 00:06:13.700] E aí, eu vou gerar N1 indivíduos.
+[00:06:13.700 -> 00:06:18.060] E para cada um desses indivíduos, para cada indivíduo xz,
+[00:06:18.060 -> 00:06:22.100] eu vou gerar os componentes desse indivíduo 1 a 1.
+[00:06:22.100 -> 00:06:31.220] Ou seja, os indivíduos são compostos de várias coordenadas ou componentes.
+[00:06:31.220 -> 00:06:35.140] E para cada componente eu vou fazer o seguinte.
+[00:06:35.140 -> 00:06:39.300] Eu gero um número aleatório R.
+[00:06:39.300 -> 00:06:47.330] Se o R for menor, igual a P,
+[00:06:47.330 -> 00:06:58.570] a minha componente K do novo indivíduo xz vai ser igual a componente K de um indivíduo aleatório da população 1.
+[00:06:58.570 -> 00:07:06.330] Ou seja, eu sorteio um indivíduo aleatório da população 1,
+[00:07:06.330 -> 00:07:09.090] pego a componente K dele,
+[00:07:09.090 -> 00:07:17.450] e a componente K desse novo indivíduo vai ser igual a componente K desse indivíduo escolhido.
+[00:07:17.450 -> 00:07:29.210] E se R não for menor ou igual a P, eu faço a mesma coisa, só que em vez de escolher um indivíduo da população 1,
+[00:07:29.210 -> 00:07:38.070] eu escolho um indivíduo da população 2.
+[00:07:38.070 -> 00:07:43.590] Agora, antes de falar do segundo operador,
+[00:07:43.590 -> 00:07:51.890] vou falar sobre o passeio aleatório, que vai ser usado no segundo operador.
+[00:07:51.890 -> 00:08:00.250] Como eu falei antes, o movimento das borboletas pode ser modelado como passeio aleatório,
+[00:08:00.250 -> 00:08:06.090] mais especificamente como passeio aleatório de lag.
+[00:08:06.090 -> 00:08:16.050] O passeio aleatório basicamente, para cada interação,
+[00:08:16.050 -> 00:08:20.650] eu vou adicionar um vetor de deslocamento.
+[00:08:20.650 -> 00:08:27.330] Esse vetor de deslocamento é um vetor gerado aleatoriamente.
+[00:08:27.330 -> 00:08:36.160] E dependendo de como esse vetor é gerado, a classificação desse passeio vai ser diferente.
+[00:08:36.800 -> 00:08:42.970] Por causa do passeio aleatório de lag,
+[00:08:42.970 -> 00:08:48.610] eu preciso gerar as componentes do meu vetor de deslocamento
+[00:08:48.610 -> 00:08:55.970] a partir de uma distribuição que tenha caudas longas.
+[00:08:55.970 -> 00:09:04.290] Existem várias distribuições que se encaixam nessa classificação.
+[00:09:04.290 -> 00:09:10.810] A distribuição que foi usada nesse algoritmo é a distribuição de Cauchy,
+[00:09:10.810 -> 00:09:15.010] que tem uma forma de caudar, que é bem simples.
+[00:09:15.010 -> 00:09:21.370] Basicamente, você calcula a tangente de pi vezes u,
+[00:09:21.370 -> 00:09:27.690] em que o u é uma variável uniforme entre 0 e 1.
+[00:09:27.730 -> 00:09:35.530] Isso vai me dar as componentes do vetor de deslocamento.
+[00:09:35.530 -> 00:09:40.930] Cada uma das componentes eu gero um valor aleatório.
+[00:09:40.930 -> 00:09:45.730] Isso vai me dar o dx, que é o vetor de deslocamento.
+[00:09:45.730 -> 00:09:53.330] E eu adiciono esse vetor de deslocamento à minha posição atual.
+[00:09:53.370 -> 00:10:00.370] Só que aí eu subtraio 0,5 para que ele fique centralizado no 0.
+[00:10:00.370 -> 00:10:03.610] E eu multiplico ele por um valor alfa.
+[00:10:03.610 -> 00:10:12.330] Esse valor alfa vai me dizer qual é o valor máximo do passeio que eu quero fazer.
+[00:10:12.330 -> 00:10:17.980] Então que o alfa é igual a S max sobre o teu quadrado.
+[00:10:18.020 -> 00:10:20.420] O que é S max?
+[00:10:20.420 -> 00:10:28.140] O máximo valor do passeio que eu quero fazer é dividido pelo teu quadrado.
+[00:10:28.140 -> 00:10:31.420] Esse teu quadrado está aí.
+[00:10:31.420 -> 00:10:37.340] Porque inicialmente eu quero que os meus passos sejam mais largos,
+[00:10:37.340 -> 00:10:42.380] porque inicialmente as minhas soluções provavelmente não vão ser muito boas.
+[00:10:42.420 -> 00:10:53.540] Então isso acaba ajudando na exploração do espaço de busca.
+[00:10:53.540 -> 00:10:57.100] Agora falando do operador de ajuste.
+[00:10:57.100 -> 00:11:02.140] É o operador que vai gerar população com 2.
+[00:11:02.140 -> 00:11:06.140] E esse operador vai usar um parâmetro chamado par,
+[00:11:06.140 -> 00:11:09.020] que é um fator de ajuste das borboletas.
+[00:11:09.020 -> 00:11:12.620] É basicamente um valor entre 0 e 1
+[00:11:12.620 -> 00:11:18.460] que vai me dizer se eu vou ou não aplicar o passo aleatório.
+[00:11:18.460 -> 00:11:23.500] Então eu vou gerar n2 indivíduos.
+[00:11:23.500 -> 00:11:28.980] E para cada indivíduo x e, eu vou gerar os componentes 1 a 1.
+[00:11:28.980 -> 00:11:36.500] E para cada componente k, eu vou gerar um número aleatório.
+[00:11:36.500 -> 00:11:39.380] Se esse número aleatório for menor do que p,
+[00:11:39.380 -> 00:11:44.020] então a componente k do meu novo indivíduo
+[00:11:44.020 -> 00:11:49.620] vai ser a componente k do melhor indivíduo.
+[00:11:49.620 -> 00:11:58.980] E se o meu valor aleatório for maior do que p,
+[00:11:58.980 -> 00:12:03.780] eu vou escolher um indivíduo aleatório da segunda população
+[00:12:03.780 -> 00:12:14.050] e receber a componente k dele do meu novo indivíduo.
+[00:12:14.050 -> 00:12:21.490] E adicionalmente, se esse valor aleatório for maior do que bar,
+[00:12:21.490 -> 00:12:23.850] que é o fator de ajuste,
+[00:12:23.850 -> 00:12:28.890] eu vou aplicar o passo aleatório
+[00:12:28.890 -> 00:12:33.050] como na fórmula que foi explicada no meu slide inferior.
+[00:12:33.050 -> 00:12:36.970] Então adiciono o vetor de deslocamento.
+[00:12:36.970 -> 00:12:39.610] Nesse caso, não o vetor.
+[00:12:39.610 -> 00:12:43.690] Nesse caso eu estou aplicando só uma coordenada.
+[00:12:43.690 -> 00:12:48.730] Então eu aplico uma coordenada aleatória
+[00:12:48.730 -> 00:12:51.690] gerada pela distribuição de k-onf.
+[00:12:51.690 -> 00:13:01.820] Explicada por um α que alimenta o valor do meu passo.
+[00:13:01.820 -> 00:13:07.050] E recapitulando o algoritmo em si,
+[00:13:07.050 -> 00:13:11.610] eu inicializo a população.
+[00:13:11.610 -> 00:13:14.690] Eu verifico a aptidão.
+[00:13:14.690 -> 00:13:19.450] Se a melhor solução for suficiente,
+[00:13:19.450 -> 00:13:26.330] eu paro o algoritmo, senão eu vou entrar no loop.
+[00:13:26.330 -> 00:13:31.210] Aí eu separo a população em duas populações.
+[00:13:31.210 -> 00:13:34.250] Gero duas novas populações.
+[00:13:34.250 -> 00:13:38.410] Vou substituir a população antiga.
+[00:13:38.410 -> 00:13:42.090] Aqui eu verifico a suficiência dessa nova população.
+[00:13:42.090 -> 00:13:44.610] Se for suficiente, eu paro o algoritmo,
+[00:13:44.610 -> 00:13:47.730] senão eu retorno o loop.
+[00:13:47.730 -> 00:13:51.940] É basicamente isso.

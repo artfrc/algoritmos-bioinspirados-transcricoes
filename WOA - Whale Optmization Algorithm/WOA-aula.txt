@@ -1,0 +1,432 @@
+Transcrição de: WOA-aula.mp4
+============================================================
+
+--- Texto completo ---
+
+Olá, eu sou o João Pedro e eu dou início com o nosso trabalho de inteligência coletiva. O nosso trabalho, o tema é sobre algoritmo de otimização de baleias e esse aqui é o nosso grupo que está na ordem de quem vai apresentar. Boa, ou algoritmo de otimização de baleias, é um homem ateorístico, ou seja, um algoritmo inspirado na biologia, que visa resolver uns problemas que a força bruta não consegue. Ele foi criado em 2016 por Mijalili Lewis e ele é baseado no comportamento social e de caça das baleias do Barting. Bom, por que baleias do Barting, qual é o diferencial do nosso trabalho e qual a particularidade assim das baleias do Barting? A gente sabe que as baleias são um dos maiores seres vivos que existem, um dos maiores mamíferos e para um ser vivo conseguado desse tamanho ele tem que fazer alguma coisa certa no sentido de otimização energética. Então, a gente vai estudar esse estilo de caça bem particular delas que funciona do seguinte forma. Uma baleia vai mergulhar e a partir daí ela vai voltar para a superfície em forma de espiral e ao mesmo tempo sobrando essas bolhas de ar. O objetivo dela é justamente fazer um rendemunho e afunilar os peixes, as bolhas servem justamente para isso, que força os peixes a se agrupar. O objetivo dela é justamente dar uma bocanhada só e conseguir a maior quantidade de peixes possível. É uma estratégia assim bastante funcional, bastante inteligente porque justamente um ser vivo desse tamanho precisa ter um gasto energético muito alto. Então, ela quer gastar a menor quantidade de calorias possíveis para obter o maior retorno energético possível. E isso funciona extremamente bem. As baleias estão em um dos maiores, como eu falei anteriormente, um dos maiores seres vivos que tem. As de Barting não são particularmente das maiores baleias, mas ainda assim não dá para negar que é um ser vivo que tem um gasto energético extremamente alto. Saindo um pouco da biologia, vamos tentar traduzir tudo o que eu falei agora para um algoritmo. A gente vai fazer da seguinte forma. A presa, que são os peixes ali, vão ser a nossa melhor solução ótima global. A presa, que na verdade não são apenas a presa, são vários peixes, é meio que essa concentração, esse cardúmido formado que é o que a gente quer descobrir. As baleias são o nosso agente de buscas, que são as soluções candidatas para explorar os problemas. A rede de bolhas é o nosso mecanismo matemático que vai utilizar a posição para cercar o objetivo. O océano vai ser a nossa parte de busca, ou seja, vão ser as coordenadas de todo lugar que a baleia pode estar no nosso algoritmo. Seguindo, a baleia X como indivíduo é representada por um vetor de dimensões D. Esse vetor é o número de variáveis do problema, ou seja, se o problema tem 3 variáveis para otimizar, a baleia vai ter um vetor de D igual a 3. E vai representado por X1, X2 e X3. A nossa matriz de população é justamente a quantidade N de baleias que vão operar em conjunto para buscar simultaneamente o nosso objetivo da presa. A inicialização é aleatória, ou seja, no passo 0 a gente vai ter que as posições das baleias são distribuídas de forma pseudo aleatória, ou seja, obviamente não pode furar os limites máximos e mínimos da nossa matriz ali estipulada. O objetivo da nossa função fitness vai ser de minimização, ou seja, a baleia que tiver o menor fitness é a mais perto da comida. Então ela vai ser a nossa melhor atual, que vai ser representada por esse X. E eu vou mudar o nosso exemplo aqui, acho que fica mais fácil de entender. Aqui a gente tem 5 valores de baleia. Esses valores aqui são as coordenadas dela da distância do ponto 0. Então pode ter valores negativos, não importa, a gente quer saber o valor em módulo e a nossa função fitness vai avaliar. Então, dados esses valores aqui, o que tem melhor fitness é a baleia 4, que vai ter esse 1.4, com a função de minimização ele é o menor, então ele é o melhor. E essa baleia vai ser a nossa escolhida como vencedora da rodada. Então ela vai ser eleita temporariamente como presa, com o objetivo de que as outras baleias que estão com fitness maior que ela, vai se aproximar dela e continuar o processo de otimização. Olá, eu sou o Gustavo e vou falar sobre duas das três formas que a baleia tem de atualizar a sua posição. Então, essa primeira forma ocorre quando o módulo do azão é menor ou igual a 1. Esse azão é calculado através de 2 vezes o vetor azim vezes o vetor R menos o vetor azim. O R é um valor que ele é calculado de forma aleatória, ele vai de 0 até 1, e o azim é um valor que é um parâmetro que ele começa de 2 e conforme as interações vão passando ele vai diminuindo até chegar em 0. Então, o azão é calculado dessa forma. O azim serve também para equilibrar o quanto que as baleias vão explorar e o quanto que elas vão fazer a explotação. A gente tem aqui o vetor do Cezão que serve para dar um peso para a melhor posição, um pouco de aleatoriedade e ele é calculado através de 2 vezes o vetor do R. Tem que ter a distância que ela é calculada pelo Cezão vezes a posição do melhor agente, que o x estrela representa o melhor agente, menos a posição da baleia atual. E aí a gente tem também a nova posição, que ela é calculada pela posição do melhor agente, menos o azão vezes a distância. Então, o azão vai definir o quanto que essa distância, nesse caso do cerco-apresa, vai diminuir com relação à posição do melhor agente. E aí o valor do azão, nesse caso, vai estar no intervalo sempre de menos a até a no máximo. Aqui a gente tem um grafo que mostra o agente atual, aqui no meio o melhor agente, a posição do melhor agente e aqui as possíveis posições do agente atual com base nesse melhor agente. Aqui no caso só a posição do x está alinhada com a desse melhor agente, enquanto o y ainda continua longe. Aqui o x ultrapassou a posição do melhor agente enquanto que a coordenada y vai diminuindo a distância e assim por diante. Aqui, conforme o valor do azão, essa distância vai diminuindo. Por exemplo, se o azão for 1, o cálculo da distância permanece igual. Então, a posição da baleia atual permanece. Então, a posição da distância cai para 80%. Se o azão for 0,5, a distância cai pela metade. Se for 0,2, a distância cai só para 20% da distância atual e assim sucessivamente. Outra forma de atualizar a posição o azão é calculado da mesma forma o cesão também, só que ele ocorre quando o módulo do azão é maior do que 1. Essa parte, essa etapa da busca pela presa, só vai ocorrer durante a metade das iterações, a primeira metade. Porque a partir do momento que o azinho, vai de 2 até 0, a partir do momento que o azinho chega a 1, as baleias param de fazer essa busca, essa exploração. Porque o azão não vai conseguir ter esse valor menor ou igual a 1. E o cesão, da mesma forma, o cálculo que vai mudar é que o peso vai multiplicar em vez de ser a posição da melhor baleia, vai ser a posição de uma baleia aleatória. Então, nesse caso, o agente de busca atual, ele vai escolher sua nova posição com base em uma baleia que vai ser escolhida de forma aleatória e não a melhor. E a sua posição vai ser atualizada dessa forma, com base nessa baleia aleatória. A busca é boa porque se o azão for maior do que 1, em vez da distância, da nova distância do agente atual diminuir, vai aumentar. Então, em vez de escolher o cerco à presa, a gente prefere escolher a busca pela presa, escolhendo uma baleia aleatória, porque como a azão é maior do que 1, a distância iria aumentar. Então, é melhor você fazer as baleias explorarem o espaço de busca procurando por soluções melhores do que aumentando a distância delas para essa melhor baleia. Aqui a gente tem o grafo que mostra as posições. Aqui no meio está a posição da baleia aleatória. No caso, o X estrela e Y estrela, nesse exemplo, no caso aqui, está representando a aleatória e não a melhor. E aqui, nessa ponta, está a posição atual. Então, o que acontece? A baleia, como a azão é maior do que 1, a baleia está... conforme ele for aumentando, essa distância vai aumentando e aí ela vai indo para longe para poder explorar. A distância vai aumentar em 1.4, 1.5, 1.5, 2, a distância vai dar baleia atual para aleatória e vai dobrar. Bom dia, boa tarde, boa noite, pessoal. Eu vou estar apresentando para vocês aqui a espiral logarítmica, que é a segunda representação matemática de como as baleias do BART se alimentam. A gente já viu que elas se alimentam por um processo chamado bobol net feeding, onde ela cria uma rede de bolhas e nós já vimos também a representação de cerco, que é uma representação linear. E aqui eu vou mostrar para vocês a segunda forma de representar isso matematicamente, que é a espiral logarítmica. Essa segunda estratégia consiste dessa seguinte equação matemática que eu vou estar explicando termo a termo aqui. Começando pelo D' que é o termo usado aqui, e é um termo extremamente importante. O D' é a melhor solução, que é o x' menos a posição x, que é a baleia. Essa posição é a baleia, essa posição é a presa. A distância entre a presa e a baleia, a melhor posição e a posição atual. O algoritmo é do seguinte forma, o x de t mais 1, ou seja, a próxima solução é igual a essa distância, vezes um termo e elevado a bl. Esse termo é o termo que decide qual vai ser o formato que essa espiral vai tomar. O b é o que define o formato da espiral, define se ela vai ser mais fechada ou mais alargada. E o l é um número aleatório entre menos 1 e 1, sorteado a cada iteração, e esse valor faz a gente ocupar diferentes posições ao longo da curva. Aqui a gente tem o termo, o cosseno de 2π. Já que o l é um número sorteado entre menos 1 e 1 a cada iteração, quando a gente joga ele aqui dentro do cosseno, a gente faz com que nós criamos o movimento, nós geramos o movimento dessa curva. Nós criamos esse movimento helicoidal, que é o movimento que a curva faz. Juntando isso tudo, a equação pega a distância da posição atual com a melhor posição, joga isso na fórmula e a partir de todas essas multiplicações aqui, de todas essas transformações, que não passa nada mais ou menos do que isso, são transformações, ela gera essa seguinte espiral aqui, onde vai mostrando todos os pontos até chegar lá no centro. Chegamos aqui na parte que é a mais importante desse segmento todo, a regra da moeda. O que é essa regra? É uma regra que basicamente ela te diz como você vai escolher o algoritmo que vai ser usado, se vai ser o método linear ou se vai ser o método pela espiral. Ele gera um número aleatório entre 0 e 1, se o número for menor do que meio, escolhe o linear, escolhe o espiral. Basicamente é isso, 50 a 50 para escolher um dos dois e aplica o agente de procura. A importância desse modelo, esse modelo que eu falo é o modelo da moeda, é que as duas estratégias nunca vão acontecer ao mesmo tempo. Isso significa que a gente garante a simulação do comportamento real, de como a baleia funciona, onde ela vai decidir qual vai ser o método que ela vai usar para fazer essa escolha, como vai ser a forma que ela faria. Isso dá para a gente uma alternância muito boa que dá um equilíbrio entre exploração e aproveitamento, exploração e exploitação, exploitation e exploration, que são o que os dois métodos buscam representar. Aqui eu vou estar mostrando para vocês um pouco do pseudocódio. Primeiro você inicializa a população de baleias, que é um vetor x com i, quantidade de baleias, com i igual a n, quantidade de baleias. Você calcula o fitness de cada agente de busca enquanto uma variável t for menor que o número máximo de iterações, ou seja, menor que a quantidade de iterações que você colocou, a quantidade de gerações que você colocou para acontecer. Para cada agente de busca, a gente vai atualizar as seguintes variáveis, o azinho, que é aquela variável que foi explicada no linear, o azão, o c, o i e o p. O método da moeda, se for menor do que meio, lembrando, menor do que meio, a gente escolhe o linear. Então se for menor do que meio, nós checamos. O azão, ele é menor do que 1. Se ele for menor do que 1, a gente atualiza a posição do agente de procura atual usando a equação da distância, que a gente está fazendo essa distância, vezes esse vetor c. É o x', que é a melhor opção, vezes o vetor c. Se o a for maior ou igual a 1, a gente seleciona um agente de procura aleatório e atualiza a posição do agente de procura atual usando a equação da linear. Porque a gente está na linear, que vai ser a próxima solução, ela é igual à solução que a gente escolheu, menos um a vezes a distância. Se não for menor do que meio, se for maior ou igual a meio, a gente escolhe a espiral. Então se for maior ou igual a meio, a gente atualiza a posição da procura atual usando aquela equação que eu tinha mostrado, essa equação aqui. Por que aqui a gente não precisa checar o valor de a? Porque a gente não usa o vetor a aqui, não é linear. O vetor a é um vetor que alterna entre menos a e a, então ele é um vetor que dita para qual lado vai ser a escolha, mas a gente não precisa usar ele aqui, porque aqui a gente usa o cosseno para fazer isso, e o cosseno só depende de l. Então a gente atualiza a posição atual com a próxima solução, ela é igual à distância, que é aquela distância que a gente viu, vezes esse e que a gente viu, que calculo como vai ser a forma da espiral, vezes o cosseno que cria a espiral, mais a solução ideal. E aí a gente faz o fim desse si, é o fim, no caso, ali a gente chegou, a gente escolheu um dos dois, rodou um dos dois, então a gente faz o fim do for, no caso, esse for ele vai rodar para cada solução, os agentes de busca, eles são as soluções, então ele vai fazer para cada solução, ele vai rodar isso, esse mesmo processo, sempre comparando com aquele melhor que a gente pegou, e sempre atualizando a atual. E aí a gente faz o seguinte, calcula qualquer, checa-se qualquer um dos agentes, então a gente passa em todo o vetor de agentes, que é o todo x, a gente passa por todo x, e checa-se qualquer um dos agentes de procura, passa do espaço de procura e altera ele. A gente calcula o fitness para cada agente de procura, para ver se a gente encontra um melhor ou não, compara se a gente encontra um melhor ou não, e passa para a próxima iteração, e repete tudo de novo. Quando a gente chega no fim da iteração, a gente vai ter a nossa melhor posição no vetor que a gente definiu, na variável que a gente definiu lá no começo, com a melhor posição, então a gente só retorna ela e pronto. Essa é a busca da melhor posição, esse é o pseudo-código. Muito obrigado, eu estou passando a palavra agora para o Pedro, ele vai mostrar algumas aplicações do nosso... algumas aplicações e alguns testes, alguns resultados desse algoritmo que a gente escolheu. E aí pessoal, eu sou o Pedro e eu vou falar sobre a validação da teoria e as aplicações do algoritmo fora do meio acadêmico. Bom, tendo a parte teórica resolvida, o próximo passo é fazer a validação científica. No artigo original de 2016, para provar a robustez do OWA, os autores colocaram o algoritmo em uma bateria de testes com 29 funções de benchmark, para avaliar os mecanismos de busca dos vetores. Esses testes foram divididos para avaliar duas capacidades do algoritmo, a explotação, que é o cerco, e a exploração, que é a busca global. Primeiro, o algoritmo foi testado nas funções unimodais. Essas funções têm só um mínimo global e elas servem para testar a capacidade de explotação do algoritmo. Isso quer dizer que, uma vez que as baleias encontram uma região promissora, com que rapidez elas convergem para uma resposta exata? Nesses testes, o OWA se mostrou bem eficiente em afunilar esse espaço de busca e chegar na resposta exata. Em seguida, vieram as funções multimodais. O objetivo aqui era testar a exploração. Essas funções multimodais, ao contrário das multimodais, são cheias de picos e vales. Elas têm vários mínimos locais. Se o algoritmo fosse ruim, ele ficaria preso no primeiro mínimo local que encontrasse e não ia sair de lá. Em esses testes, graças ao mecanismo de nada aleatório que é quando o vetor A é maior ou igual a 1, o algoritmo provou que as baleias conseguissem escapar dessas armadilhas e continuar mapeando o espaço até encontrar o verdadeiro mínimo global. Tendo feito a validação científica, também é legal citar as aplicações do algoritmo fora do meio acadêmico. Na sessão 4 do artigo, temos exemplos do algoritmo sendo aplicado em problemas reais da engenharia estrutural, por exemplo. O projeto de uma mola de tração. Nesse aqui, o algoritmo precisou determinar as especificações da estrutura de uma mola para criar a mola mais leve e mais resistente. Também foi feito um projeto de trilissas metálicas. Nesse, ele otimizou a distribuição do material para suportar o máximo de carga com o mínimo de metal. Em ambos esses casos, o UOA acabou empatando ou até superou os algoritmos que já eram consolidados para essa área do mercado. O algoritmo também pode ser aplicado em meios mais modernos. Por exemplo, como a capacidade de busca do UOA liga bem com grandes volumes de dados e de vaiáveis, ele é bastante utilizado em escalamento de nuvem, onde ele é usado para distribuir tarefas em forma mais eficiente para economizar energia. Ele também pode ser usado em machine learning em diagnóstico médicos. Já que o algoritmo otimiza a seleção de features, as características dos modelos de machine learning, ele ajuda a isolar os dados que realmente importam para prever doenças com maior precisão.
+
+--- Transcrição com marcação de tempo ---
+
+[00:00:00.020 -> 00:00:03.020] Olá, eu sou o João Pedro e eu dou início com o nosso trabalho de inteligência coletiva.
+[00:00:03.020 -> 00:00:07.020] O nosso trabalho, o tema é sobre algoritmo de otimização de baleias
+[00:00:07.020 -> 00:00:11.020] e esse aqui é o nosso grupo que está na ordem de quem vai apresentar.
+[00:00:11.020 -> 00:00:15.020] Boa, ou algoritmo de otimização de baleias, é um homem ateorístico,
+[00:00:15.020 -> 00:00:18.020] ou seja, um algoritmo inspirado na biologia,
+[00:00:18.020 -> 00:00:21.020] que visa resolver uns problemas que a força bruta não consegue.
+[00:00:21.020 -> 00:00:24.020] Ele foi criado em 2016 por Mijalili Lewis
+[00:00:24.020 -> 00:00:28.020] e ele é baseado no comportamento social e de caça das baleias do Barting.
+[00:00:29.020 -> 00:00:33.020] Bom, por que baleias do Barting, qual é o diferencial do nosso trabalho
+[00:00:33.020 -> 00:00:36.020] e qual a particularidade assim das baleias do Barting?
+[00:00:36.020 -> 00:00:39.020] A gente sabe que as baleias são um dos maiores seres vivos que existem,
+[00:00:39.020 -> 00:00:43.020] um dos maiores mamíferos e para um ser vivo conseguado desse tamanho
+[00:00:43.020 -> 00:00:47.020] ele tem que fazer alguma coisa certa no sentido de otimização energética.
+[00:00:47.020 -> 00:00:52.020] Então, a gente vai estudar esse estilo de caça bem particular delas
+[00:00:52.020 -> 00:00:54.020] que funciona do seguinte forma.
+[00:00:54.020 -> 00:00:59.020] Uma baleia vai mergulhar e a partir daí ela vai voltar para a superfície
+[00:00:59.020 -> 00:01:03.020] em forma de espiral e ao mesmo tempo sobrando essas bolhas de ar.
+[00:01:03.020 -> 00:01:07.020] O objetivo dela é justamente fazer um rendemunho e afunilar os peixes,
+[00:01:07.020 -> 00:01:12.020] as bolhas servem justamente para isso, que força os peixes a se agrupar.
+[00:01:12.020 -> 00:01:15.020] O objetivo dela é justamente dar uma bocanhada só
+[00:01:15.020 -> 00:01:18.020] e conseguir a maior quantidade de peixes possível.
+[00:01:18.020 -> 00:01:23.020] É uma estratégia assim bastante funcional, bastante inteligente
+[00:01:23.020 -> 00:01:28.020] porque justamente um ser vivo desse tamanho precisa ter um gasto energético muito alto.
+[00:01:28.020 -> 00:01:32.020] Então, ela quer gastar a menor quantidade de calorias possíveis
+[00:01:32.020 -> 00:01:35.020] para obter o maior retorno energético possível.
+[00:01:35.020 -> 00:01:38.020] E isso funciona extremamente bem.
+[00:01:38.020 -> 00:01:42.020] As baleias estão em um dos maiores, como eu falei anteriormente,
+[00:01:42.020 -> 00:01:44.020] um dos maiores seres vivos que tem.
+[00:01:44.020 -> 00:01:46.020] As de Barting não são particularmente das maiores baleias,
+[00:01:46.020 -> 00:01:50.020] mas ainda assim não dá para negar que é um ser vivo
+[00:01:50.020 -> 00:01:54.020] que tem um gasto energético extremamente alto.
+[00:01:54.020 -> 00:01:58.020] Saindo um pouco da biologia, vamos tentar traduzir
+[00:01:58.020 -> 00:02:01.020] tudo o que eu falei agora para um algoritmo.
+[00:02:01.020 -> 00:02:03.020] A gente vai fazer da seguinte forma.
+[00:02:03.020 -> 00:02:05.020] A presa, que são os peixes ali,
+[00:02:05.020 -> 00:02:09.020] vão ser a nossa melhor solução ótima global.
+[00:02:09.020 -> 00:02:13.020] A presa, que na verdade não são apenas a presa, são vários peixes,
+[00:02:13.020 -> 00:02:16.020] é meio que essa concentração, esse cardúmido formado
+[00:02:16.020 -> 00:02:19.020] que é o que a gente quer descobrir.
+[00:02:19.020 -> 00:02:21.020] As baleias são o nosso agente de buscas,
+[00:02:21.020 -> 00:02:24.020] que são as soluções candidatas para explorar os problemas.
+[00:02:24.020 -> 00:02:26.020] A rede de bolhas é o nosso mecanismo matemático
+[00:02:26.020 -> 00:02:30.020] que vai utilizar a posição para cercar o objetivo.
+[00:02:30.020 -> 00:02:33.020] O océano vai ser a nossa parte de busca,
+[00:02:33.020 -> 00:02:36.020] ou seja, vão ser as coordenadas de todo lugar
+[00:02:36.020 -> 00:02:40.020] que a baleia pode estar no nosso algoritmo.
+[00:02:43.020 -> 00:02:47.020] Seguindo, a baleia X como indivíduo
+[00:02:47.020 -> 00:02:50.020] é representada por um vetor de dimensões D.
+[00:02:50.020 -> 00:02:53.020] Esse vetor é o número de variáveis do problema,
+[00:02:53.020 -> 00:02:56.020] ou seja, se o problema tem 3 variáveis para otimizar,
+[00:02:56.020 -> 00:03:00.020] a baleia vai ter um vetor de D igual a 3.
+[00:03:00.020 -> 00:03:03.020] E vai representado por X1, X2 e X3.
+[00:03:06.020 -> 00:03:10.020] A nossa matriz de população é justamente a quantidade N de baleias
+[00:03:10.020 -> 00:03:13.020] que vão operar em conjunto
+[00:03:13.020 -> 00:03:20.020] para buscar simultaneamente o nosso objetivo da presa.
+[00:03:20.020 -> 00:03:23.020] A inicialização é aleatória, ou seja, no passo 0
+[00:03:23.020 -> 00:03:26.020] a gente vai ter que as posições das baleias
+[00:03:26.020 -> 00:03:29.020] são distribuídas de forma pseudo aleatória,
+[00:03:29.020 -> 00:03:32.020] ou seja, obviamente não pode furar os limites máximos e mínimos
+[00:03:32.020 -> 00:03:36.550] da nossa matriz ali estipulada.
+[00:03:36.550 -> 00:03:39.550] O objetivo da nossa função fitness vai ser de minimização,
+[00:03:39.550 -> 00:03:42.550] ou seja, a baleia que tiver o menor fitness
+[00:03:42.550 -> 00:03:45.550] é a mais perto da comida.
+[00:03:45.550 -> 00:03:48.550] Então ela vai ser a nossa melhor atual,
+[00:03:48.550 -> 00:03:51.550] que vai ser representada por esse X.
+[00:03:51.550 -> 00:03:54.550] E eu vou mudar o nosso exemplo aqui, acho que fica mais fácil de entender.
+[00:03:54.550 -> 00:03:57.550] Aqui a gente tem 5 valores de baleia.
+[00:03:57.550 -> 00:04:00.550] Esses valores aqui são as coordenadas dela
+[00:04:00.550 -> 00:04:03.550] da distância do ponto 0.
+[00:04:03.550 -> 00:04:06.550] Então pode ter valores negativos, não importa,
+[00:04:06.550 -> 00:04:09.550] a gente quer saber o valor em módulo
+[00:04:09.550 -> 00:04:12.550] e a nossa função fitness vai avaliar.
+[00:04:12.550 -> 00:04:15.550] Então, dados esses valores aqui, o que tem melhor fitness
+[00:04:15.550 -> 00:04:18.550] é a baleia 4, que vai ter esse 1.4,
+[00:04:18.550 -> 00:04:21.550] com a função de minimização ele é o menor, então ele é o melhor.
+[00:04:21.550 -> 00:04:24.550] E essa baleia vai ser a nossa escolhida
+[00:04:24.550 -> 00:04:27.550] como vencedora da rodada.
+[00:04:27.550 -> 00:04:30.550] Então ela vai ser eleita temporariamente como presa,
+[00:04:30.550 -> 00:04:33.550] com o objetivo de que as outras baleias
+[00:04:33.550 -> 00:04:36.550] que estão com fitness maior que ela,
+[00:04:36.550 -> 00:04:39.550] vai se aproximar dela
+[00:04:39.550 -> 00:04:42.550] e continuar o processo de otimização.
+[00:04:42.550 -> 00:04:48.530] Olá, eu sou o Gustavo
+[00:04:48.530 -> 00:04:51.530] e vou falar sobre duas das três formas
+[00:04:51.530 -> 00:04:54.530] que a baleia tem de atualizar a sua posição.
+[00:04:54.530 -> 00:04:57.530] Então, essa primeira forma
+[00:04:57.530 -> 00:05:00.530] ocorre quando o módulo do azão é menor ou igual a 1.
+[00:05:00.530 -> 00:05:03.530] Esse azão é calculado através de 2 vezes
+[00:05:03.530 -> 00:05:06.530] o vetor azim vezes o vetor R
+[00:05:06.530 -> 00:05:09.530] menos o vetor azim.
+[00:05:09.530 -> 00:05:12.530] O R é um valor
+[00:05:12.530 -> 00:05:15.530] que ele é calculado de forma aleatória,
+[00:05:15.530 -> 00:05:18.530] ele vai de 0 até 1, e o azim é um valor
+[00:05:18.530 -> 00:05:21.530] que é um parâmetro que ele começa de 2
+[00:05:21.530 -> 00:05:24.530] e conforme as interações vão passando
+[00:05:24.530 -> 00:05:27.530] ele vai diminuindo até chegar em 0.
+[00:05:27.530 -> 00:05:30.530] Então, o azão
+[00:05:30.530 -> 00:05:33.530] é calculado dessa forma.
+[00:05:33.530 -> 00:05:36.530] O azim serve também para equilibrar
+[00:05:36.530 -> 00:05:39.530] o quanto que as baleias vão explorar
+[00:05:39.530 -> 00:05:44.530] e o quanto que elas vão fazer a explotação.
+[00:05:44.530 -> 00:05:47.530] A gente tem aqui o vetor do Cezão
+[00:05:47.530 -> 00:05:50.530] que serve para dar um peso
+[00:05:50.530 -> 00:05:53.530] para a melhor posição,
+[00:05:53.530 -> 00:05:56.530] um pouco de aleatoriedade
+[00:05:56.530 -> 00:05:59.530] e ele é calculado através de 2 vezes
+[00:05:59.530 -> 00:06:02.530] o vetor do R.
+[00:06:02.530 -> 00:06:05.530] Tem que ter a distância que ela é calculada
+[00:06:05.530 -> 00:06:08.530] pelo Cezão vezes a posição
+[00:06:08.530 -> 00:06:11.530] do melhor agente,
+[00:06:11.530 -> 00:06:14.530] que o x estrela representa o melhor agente,
+[00:06:14.530 -> 00:06:17.530] menos a posição
+[00:06:17.530 -> 00:06:20.530] da baleia atual.
+[00:06:20.530 -> 00:06:23.530] E aí a gente tem também
+[00:06:23.530 -> 00:06:26.530] a nova posição,
+[00:06:26.530 -> 00:06:29.530] que ela é calculada pela
+[00:06:29.530 -> 00:06:32.530] posição do melhor agente,
+[00:06:32.530 -> 00:06:35.530] menos o azão vezes a distância.
+[00:06:35.530 -> 00:06:38.530] Então, o azão
+[00:06:38.530 -> 00:06:41.530] vai definir
+[00:06:41.530 -> 00:06:44.530] o quanto que essa distância,
+[00:06:44.530 -> 00:06:47.530] nesse caso do cerco-apresa,
+[00:06:47.530 -> 00:06:50.530] vai diminuir com relação à
+[00:06:50.530 -> 00:06:53.530] posição do melhor agente.
+[00:06:53.530 -> 00:06:56.530] E aí o valor do azão,
+[00:06:56.530 -> 00:06:59.530] nesse caso, vai estar no intervalo
+[00:06:59.530 -> 00:07:02.530] sempre de menos a até a no máximo.
+[00:07:02.530 -> 00:07:05.530] Aqui a gente tem um grafo que mostra
+[00:07:05.530 -> 00:07:08.530] o agente atual,
+[00:07:08.530 -> 00:07:11.530] aqui no meio o melhor agente,
+[00:07:11.530 -> 00:07:14.530] a posição do melhor agente
+[00:07:14.530 -> 00:07:17.530] e aqui as
+[00:07:17.530 -> 00:07:20.530] possíveis posições
+[00:07:20.530 -> 00:07:23.530] do agente atual
+[00:07:23.530 -> 00:07:26.530] com base nesse melhor agente.
+[00:07:26.530 -> 00:07:29.530] Aqui no caso só a posição do x
+[00:07:29.530 -> 00:07:32.530] está alinhada
+[00:07:32.530 -> 00:07:35.530] com a desse
+[00:07:35.530 -> 00:07:38.530] melhor agente, enquanto o y
+[00:07:38.530 -> 00:07:41.530] ainda continua longe.
+[00:07:41.530 -> 00:07:44.530] Aqui o x ultrapassou
+[00:07:44.530 -> 00:07:47.530] a posição do melhor agente
+[00:07:47.530 -> 00:07:50.530] enquanto que a coordenada y
+[00:07:50.530 -> 00:07:53.530] vai diminuindo a distância
+[00:07:53.530 -> 00:07:56.530] e assim por diante.
+[00:07:56.530 -> 00:07:59.530] Aqui, conforme o valor do azão,
+[00:07:59.530 -> 00:08:02.530] essa distância vai diminuindo.
+[00:08:02.530 -> 00:08:05.530] Por exemplo, se o azão for 1,
+[00:08:05.530 -> 00:08:08.530] o cálculo da distância
+[00:08:08.530 -> 00:08:11.530] permanece igual.
+[00:08:11.530 -> 00:08:14.530] Então, a posição da baleia atual
+[00:08:14.530 -> 00:08:17.530] permanece.
+[00:08:17.530 -> 00:08:20.530] Então, a posição da distância cai
+[00:08:20.530 -> 00:08:23.530] para 80%.
+[00:08:23.530 -> 00:08:26.530] Se o azão for 0,5,
+[00:08:26.530 -> 00:08:29.530] a distância cai pela metade.
+[00:08:29.530 -> 00:08:32.530] Se for 0,2,
+[00:08:32.530 -> 00:08:35.530] a distância cai só para 20%
+[00:08:35.530 -> 00:08:38.530] da distância atual
+[00:08:38.530 -> 00:08:41.530] e assim sucessivamente.
+[00:08:41.530 -> 00:08:44.530] Outra forma de atualizar a posição
+[00:08:44.530 -> 00:08:47.530] o azão é calculado da mesma forma
+[00:08:47.530 -> 00:08:50.530] o cesão também, só que ele ocorre
+[00:08:50.530 -> 00:08:53.530] quando o módulo do azão é maior do que 1.
+[00:08:53.530 -> 00:08:56.530] Essa parte,
+[00:08:56.530 -> 00:08:59.530] essa etapa da busca pela presa,
+[00:08:59.530 -> 00:09:02.530] só vai ocorrer
+[00:09:02.530 -> 00:09:05.530] durante a metade
+[00:09:05.530 -> 00:09:08.530] das iterações, a primeira metade.
+[00:09:08.530 -> 00:09:11.530] Porque a partir do momento que o azinho,
+[00:09:11.530 -> 00:09:14.530] vai de 2 até 0, a partir do momento que o azinho
+[00:09:14.530 -> 00:09:17.530] chega a 1,
+[00:09:17.530 -> 00:09:20.530] as baleias param de fazer
+[00:09:20.530 -> 00:09:23.530] essa busca, essa exploração.
+[00:09:23.530 -> 00:09:26.530] Porque o azão não vai conseguir
+[00:09:26.530 -> 00:09:29.530] ter esse valor menor ou igual a 1.
+[00:09:32.530 -> 00:09:35.530] E o cesão,
+[00:09:35.530 -> 00:09:38.530] da mesma forma,
+[00:09:38.530 -> 00:09:41.530] o cálculo que vai mudar
+[00:09:41.530 -> 00:09:44.530] é que o peso vai multiplicar
+[00:09:44.530 -> 00:09:47.530] em vez de ser a posição da melhor baleia,
+[00:09:47.530 -> 00:09:50.530] vai ser a posição de uma baleia aleatória.
+[00:09:50.530 -> 00:09:53.530] Então, nesse caso,
+[00:09:53.530 -> 00:09:56.530] o agente de busca atual,
+[00:09:56.530 -> 00:09:59.530] ele vai escolher sua nova posição
+[00:09:59.530 -> 00:10:02.530] com base em uma baleia que vai ser escolhida de forma aleatória
+[00:10:02.530 -> 00:10:05.530] e não a melhor. E a sua posição
+[00:10:05.530 -> 00:10:08.530] vai ser atualizada dessa forma,
+[00:10:08.530 -> 00:10:11.530] com base nessa baleia aleatória.
+[00:10:11.530 -> 00:10:14.530] A busca é boa porque
+[00:10:14.530 -> 00:10:17.530] se o azão for maior do que 1,
+[00:10:17.530 -> 00:10:20.530] em vez da distância,
+[00:10:20.530 -> 00:10:23.530] da nova distância
+[00:10:23.530 -> 00:10:26.530] do agente atual diminuir,
+[00:10:26.530 -> 00:10:29.530] vai aumentar.
+[00:10:29.530 -> 00:10:32.530] Então, em vez de escolher
+[00:10:32.530 -> 00:10:35.530] o cerco à presa,
+[00:10:35.530 -> 00:10:38.530] a gente prefere escolher
+[00:10:38.530 -> 00:10:41.530] a busca pela presa,
+[00:10:41.530 -> 00:10:44.530] escolhendo uma baleia aleatória,
+[00:10:44.530 -> 00:10:47.530] porque como a azão é maior do que 1,
+[00:10:47.530 -> 00:10:50.530] a distância iria aumentar. Então, é melhor você
+[00:10:50.530 -> 00:10:53.530] fazer as baleias explorarem o espaço de busca
+[00:10:53.530 -> 00:10:56.530] procurando por soluções melhores
+[00:10:56.530 -> 00:10:59.530] do que
+[00:10:59.530 -> 00:11:02.530] aumentando a distância delas
+[00:11:02.530 -> 00:11:06.940] para essa melhor baleia.
+[00:11:06.940 -> 00:11:09.940] Aqui a gente tem o grafo que mostra
+[00:11:09.940 -> 00:11:12.940] as posições. Aqui no meio
+[00:11:12.940 -> 00:11:15.940] está a posição da baleia aleatória.
+[00:11:15.940 -> 00:11:18.940] No caso,
+[00:11:18.940 -> 00:11:21.940] o X estrela e Y estrela, nesse exemplo,
+[00:11:21.940 -> 00:11:24.940] no caso aqui,
+[00:11:24.940 -> 00:11:27.940] está representando a aleatória e não a melhor.
+[00:11:27.940 -> 00:11:30.940] E aqui, nessa ponta,
+[00:11:30.940 -> 00:11:33.940] está a posição atual.
+[00:11:33.940 -> 00:11:36.940] Então, o que acontece? A baleia,
+[00:11:36.940 -> 00:11:39.940] como a azão é maior do que 1,
+[00:11:39.940 -> 00:11:42.940] a baleia está...
+[00:11:42.940 -> 00:11:45.940] conforme ele for aumentando,
+[00:11:45.940 -> 00:11:48.940] essa distância vai aumentando
+[00:11:48.940 -> 00:11:51.940] e aí ela vai indo para longe
+[00:11:51.940 -> 00:11:54.940] para poder explorar.
+[00:11:54.940 -> 00:11:57.940] A distância vai aumentar em 1.4, 1.5, 1.5,
+[00:11:57.940 -> 00:12:00.940] 2, a distância
+[00:12:00.940 -> 00:12:03.940] vai dar baleia atual para aleatória e vai dobrar.
+[00:12:03.940 -> 00:12:09.110] Bom dia, boa tarde, boa noite, pessoal.
+[00:12:09.110 -> 00:12:12.110] Eu vou estar apresentando para vocês aqui
+[00:12:12.110 -> 00:12:15.110] a espiral logarítmica, que é a segunda representação matemática
+[00:12:15.110 -> 00:12:18.110] de como as baleias do BART se alimentam.
+[00:12:18.110 -> 00:12:21.110] A gente já viu que elas se alimentam por um processo chamado
+[00:12:21.110 -> 00:12:24.110] bobol net feeding, onde ela cria uma rede de bolhas
+[00:12:24.110 -> 00:12:27.110] e nós já vimos também a representação de cerco,
+[00:12:27.110 -> 00:12:30.110] que é uma representação linear. E aqui eu vou mostrar para vocês a segunda forma
+[00:12:30.110 -> 00:12:33.110] de representar isso matematicamente, que é a espiral logarítmica.
+[00:12:33.110 -> 00:12:36.110] Essa segunda estratégia consiste dessa seguinte equação matemática
+[00:12:36.110 -> 00:12:39.110] que eu vou estar explicando termo a termo aqui.
+[00:12:39.110 -> 00:12:42.110] Começando pelo D' que é o termo usado aqui, e é um termo extremamente importante.
+[00:12:42.110 -> 00:12:45.110] O D' é a melhor solução, que é o x'
+[00:12:45.110 -> 00:12:48.110] menos a posição x, que é a baleia.
+[00:12:48.110 -> 00:12:51.110] Essa posição é a baleia, essa posição é a presa.
+[00:12:51.110 -> 00:12:54.110] A distância entre a presa e a baleia, a melhor posição e a posição atual.
+[00:12:54.110 -> 00:12:57.110] O algoritmo é do seguinte forma,
+[00:12:57.110 -> 00:13:00.110] o x de t mais 1, ou seja, a próxima solução
+[00:13:00.110 -> 00:13:03.110] é igual a essa distância, vezes um termo
+[00:13:03.110 -> 00:13:06.110] e elevado a bl. Esse termo é o termo
+[00:13:06.110 -> 00:13:09.110] que decide qual vai ser o formato
+[00:13:09.110 -> 00:13:12.110] que essa espiral vai tomar.
+[00:13:12.110 -> 00:13:15.110] O b é o que define o formato da espiral, define se ela vai ser mais
+[00:13:15.110 -> 00:13:18.110] fechada ou mais alargada. E o l
+[00:13:18.110 -> 00:13:21.110] é um número aleatório entre menos 1 e 1,
+[00:13:21.110 -> 00:13:24.110] sorteado a cada iteração, e esse valor faz a gente
+[00:13:24.110 -> 00:13:27.110] ocupar diferentes posições ao longo da curva.
+[00:13:27.110 -> 00:13:30.110] Aqui a gente tem o termo, o cosseno de 2π.
+[00:13:30.110 -> 00:13:33.110] Já que o l é um número sorteado entre
+[00:13:33.110 -> 00:13:36.110] menos 1 e 1 a cada iteração,
+[00:13:36.110 -> 00:13:39.110] quando a gente joga ele aqui dentro do cosseno,
+[00:13:39.110 -> 00:13:42.110] a gente faz com que nós criamos
+[00:13:42.110 -> 00:13:45.110] o movimento, nós geramos o movimento dessa curva.
+[00:13:45.110 -> 00:13:48.110] Nós criamos esse movimento helicoidal,
+[00:13:48.110 -> 00:13:51.110] que é o movimento que a curva faz.
+[00:13:51.110 -> 00:13:54.110] Juntando isso tudo, a equação pega a distância
+[00:13:54.110 -> 00:13:57.110] da posição atual com a melhor posição,
+[00:13:57.110 -> 00:14:00.110] joga isso na fórmula e a partir
+[00:14:00.110 -> 00:14:03.110] de todas essas multiplicações aqui,
+[00:14:03.110 -> 00:14:06.110] de todas essas transformações, que não passa nada mais
+[00:14:06.110 -> 00:14:09.110] ou menos do que isso, são transformações,
+[00:14:09.110 -> 00:14:12.110] ela gera essa seguinte espiral aqui,
+[00:14:12.110 -> 00:14:15.110] onde vai mostrando todos os pontos até chegar
+[00:14:15.110 -> 00:14:18.110] lá no centro. Chegamos aqui na parte
+[00:14:18.110 -> 00:14:21.110] que é a mais importante desse segmento todo,
+[00:14:21.110 -> 00:14:24.110] a regra da moeda. O que é essa regra?
+[00:14:24.110 -> 00:14:27.110] É uma regra que basicamente ela te diz como
+[00:14:27.110 -> 00:14:30.110] você vai escolher o algoritmo que vai ser usado,
+[00:14:30.110 -> 00:14:33.110] se vai ser o método linear ou se vai ser o método pela espiral.
+[00:14:33.110 -> 00:14:36.110] Ele gera um número aleatório entre 0 e 1,
+[00:14:36.110 -> 00:14:39.110] se o número for menor do que meio, escolhe o linear,
+[00:14:39.110 -> 00:14:42.110] escolhe o espiral. Basicamente é isso, 50 a 50 para escolher um dos dois
+[00:14:42.110 -> 00:14:45.110] e aplica o agente de procura.
+[00:14:45.110 -> 00:14:48.110] A importância desse modelo,
+[00:14:48.110 -> 00:14:51.110] esse modelo que eu falo é o modelo da moeda,
+[00:14:51.110 -> 00:14:54.110] é que as duas estratégias nunca vão acontecer ao mesmo tempo.
+[00:14:54.110 -> 00:14:57.110] Isso significa que a gente garante
+[00:14:57.110 -> 00:15:00.110] a simulação do comportamento real,
+[00:15:00.110 -> 00:15:03.110] de como a baleia funciona, onde ela vai decidir
+[00:15:03.110 -> 00:15:06.110] qual vai ser o método que ela vai usar
+[00:15:06.110 -> 00:15:09.110] para fazer essa escolha,
+[00:15:09.110 -> 00:15:12.110] como vai ser a forma que ela faria.
+[00:15:12.110 -> 00:15:15.110] Isso dá para a gente uma alternância muito boa
+[00:15:15.110 -> 00:15:18.110] que dá um equilíbrio entre exploração e aproveitamento,
+[00:15:18.110 -> 00:15:21.110] exploração e exploitação, exploitation e exploration,
+[00:15:21.110 -> 00:15:27.110] que são o que os dois métodos buscam representar.
+[00:15:29.110 -> 00:15:32.110] Aqui eu vou estar mostrando para vocês um pouco do pseudocódio.
+[00:15:32.110 -> 00:15:35.110] Primeiro você inicializa a população de baleias,
+[00:15:35.110 -> 00:15:38.110] que é um vetor x com i, quantidade de baleias,
+[00:15:38.110 -> 00:15:41.110] com i igual a n, quantidade de baleias.
+[00:15:41.110 -> 00:15:44.110] Você calcula o fitness de cada agente de busca
+[00:15:44.110 -> 00:15:47.110] enquanto uma variável t for menor que o número máximo de iterações,
+[00:15:47.110 -> 00:15:50.110] ou seja, menor que a quantidade de iterações que você colocou,
+[00:15:50.110 -> 00:15:53.110] a quantidade de gerações que você colocou para acontecer.
+[00:15:53.110 -> 00:15:56.110] Para cada agente de busca,
+[00:15:56.110 -> 00:15:59.110] a gente vai atualizar as seguintes variáveis,
+[00:15:59.110 -> 00:16:02.110] o azinho, que é aquela variável que foi explicada no linear,
+[00:16:02.110 -> 00:16:05.110] o azão, o c, o i e o p.
+[00:16:05.110 -> 00:16:08.110] O método da moeda, se for menor do que meio,
+[00:16:08.110 -> 00:16:11.110] lembrando, menor do que meio, a gente escolhe o linear.
+[00:16:11.110 -> 00:16:14.110] Então se for menor do que meio, nós checamos.
+[00:16:14.110 -> 00:16:17.110] O azão, ele é menor do que 1.
+[00:16:17.110 -> 00:16:20.110] Se ele for menor do que 1, a gente atualiza a posição
+[00:16:20.110 -> 00:16:23.110] do agente de procura atual usando a equação da distância,
+[00:16:23.110 -> 00:16:26.110] que a gente está fazendo essa distância,
+[00:16:26.110 -> 00:16:29.110] vezes esse vetor c.
+[00:16:29.110 -> 00:16:32.110] É o x', que é a melhor opção,
+[00:16:32.110 -> 00:16:35.110] vezes o vetor c.
+[00:16:35.110 -> 00:16:38.110] Se o a for maior ou igual a 1,
+[00:16:38.110 -> 00:16:41.110] a gente seleciona um agente de procura aleatório
+[00:16:41.110 -> 00:16:44.110] e atualiza a posição do agente de procura atual
+[00:16:44.110 -> 00:16:47.110] usando a equação da linear.
+[00:16:47.110 -> 00:16:50.110] Porque a gente está na linear, que vai ser a próxima solução,
+[00:16:50.110 -> 00:16:53.110] ela é igual à solução que a gente escolheu,
+[00:16:53.110 -> 00:16:56.110] menos um a vezes a distância.
+[00:16:57.110 -> 00:17:00.110] Se não for menor do que meio, se for maior ou igual a meio,
+[00:17:00.110 -> 00:17:03.110] a gente escolhe a espiral.
+[00:17:03.110 -> 00:17:06.110] Então se for maior ou igual a meio, a gente atualiza
+[00:17:06.110 -> 00:17:09.110] a posição da procura atual usando aquela equação
+[00:17:09.110 -> 00:17:12.110] que eu tinha mostrado, essa equação aqui.
+[00:17:12.110 -> 00:17:15.110] Por que aqui a gente não precisa checar o valor de a?
+[00:17:15.110 -> 00:17:18.110] Porque a gente não usa o vetor a aqui, não é linear.
+[00:17:18.110 -> 00:17:21.110] O vetor a é um vetor que alterna entre menos a e a,
+[00:17:21.110 -> 00:17:24.110] então ele é um vetor que dita para qual lado vai ser a escolha,
+[00:17:24.110 -> 00:17:27.110] mas a gente não precisa usar ele aqui, porque aqui a gente usa o cosseno
+[00:17:27.110 -> 00:17:30.110] para fazer isso, e o cosseno só depende de l.
+[00:17:30.110 -> 00:17:33.110] Então a gente atualiza a posição atual com a próxima solução,
+[00:17:33.110 -> 00:17:36.110] ela é igual à distância, que é aquela distância que a gente viu,
+[00:17:36.110 -> 00:17:39.110] vezes esse e que a gente viu, que calculo como vai ser a forma da espiral,
+[00:17:39.110 -> 00:17:44.110] vezes o cosseno que cria a espiral, mais a solução ideal.
+[00:17:44.110 -> 00:17:48.110] E aí a gente faz o fim desse si,
+[00:17:48.110 -> 00:17:51.110] é o fim, no caso,
+[00:17:51.110 -> 00:17:54.110] ali a gente chegou, a gente escolheu um dos dois, rodou um dos dois,
+[00:17:54.110 -> 00:17:57.110] então a gente faz o fim do for,
+[00:17:57.110 -> 00:18:01.110] no caso, esse for ele vai rodar para cada solução,
+[00:18:01.110 -> 00:18:04.110] os agentes de busca, eles são as soluções,
+[00:18:04.110 -> 00:18:07.110] então ele vai fazer para cada solução, ele vai rodar isso,
+[00:18:07.110 -> 00:18:10.110] esse mesmo processo, sempre comparando com aquele melhor
+[00:18:10.110 -> 00:18:13.110] que a gente pegou, e sempre atualizando a atual.
+[00:18:13.110 -> 00:18:16.110] E aí a gente faz o seguinte, calcula qualquer,
+[00:18:16.110 -> 00:18:19.110] checa-se qualquer um dos agentes,
+[00:18:19.110 -> 00:18:22.110] então a gente passa em todo o vetor de agentes, que é o todo x,
+[00:18:22.110 -> 00:18:25.110] a gente passa por todo x, e checa-se qualquer um dos agentes de procura,
+[00:18:25.110 -> 00:18:28.110] passa do espaço de procura e altera ele.
+[00:18:28.110 -> 00:18:31.110] A gente calcula o fitness para cada agente de procura,
+[00:18:31.110 -> 00:18:34.110] para ver se a gente encontra um melhor ou não,
+[00:18:34.110 -> 00:18:37.110] compara se a gente encontra um melhor ou não, e passa para a próxima
+[00:18:37.110 -> 00:18:40.110] iteração, e repete tudo de novo. Quando a gente chega no fim da iteração,
+[00:18:40.110 -> 00:18:43.110] a gente vai ter a nossa melhor posição no vetor que a gente
+[00:18:43.110 -> 00:18:46.110] definiu, na variável que a gente definiu lá no começo,
+[00:18:46.110 -> 00:18:49.110] com a melhor posição, então a gente só retorna ela e pronto.
+[00:18:49.110 -> 00:18:52.110] Essa é a busca da melhor posição, esse é o pseudo-código.
+[00:18:52.110 -> 00:18:55.110] Muito obrigado, eu estou passando a palavra agora para o Pedro,
+[00:18:55.110 -> 00:18:58.110] ele vai mostrar algumas aplicações do nosso...
+[00:18:58.110 -> 00:19:01.110] algumas aplicações e alguns testes, alguns resultados
+[00:19:01.110 -> 00:19:06.000] desse algoritmo que a gente escolheu.
+[00:19:06.000 -> 00:19:10.000] E aí pessoal, eu sou o Pedro e eu vou falar sobre a validação da teoria
+[00:19:10.000 -> 00:19:13.000] e as aplicações do algoritmo fora do meio acadêmico.
+[00:19:13.000 -> 00:19:16.000] Bom, tendo a parte teórica resolvida,
+[00:19:16.000 -> 00:19:19.000] o próximo passo é fazer a validação científica.
+[00:19:20.000 -> 00:19:23.000] No artigo original de 2016, para provar a robustez
+[00:19:23.000 -> 00:19:26.000] do OWA, os autores colocaram o algoritmo
+[00:19:26.000 -> 00:19:29.000] em uma bateria de testes com 29 funções de benchmark,
+[00:19:29.000 -> 00:19:32.000] para avaliar os mecanismos de busca dos vetores.
+[00:19:34.000 -> 00:19:37.000] Esses testes foram divididos
+[00:19:37.000 -> 00:19:40.000] para avaliar duas capacidades do algoritmo, a explotação,
+[00:19:40.000 -> 00:19:43.000] que é o cerco, e a exploração, que é a busca global.
+[00:19:44.000 -> 00:19:47.000] Primeiro, o algoritmo foi testado nas funções unimodais.
+[00:19:47.000 -> 00:19:50.000] Essas funções têm só um mínimo global
+[00:19:50.000 -> 00:19:53.000] e elas servem para testar a capacidade de explotação do algoritmo.
+[00:19:55.000 -> 00:19:58.000] Isso quer dizer que, uma vez que as baleias
+[00:19:58.000 -> 00:20:01.000] encontram uma região promissora, com que rapidez
+[00:20:01.000 -> 00:20:04.000] elas convergem para uma resposta exata?
+[00:20:04.000 -> 00:20:07.000] Nesses testes, o OWA se mostrou bem eficiente
+[00:20:07.000 -> 00:20:10.000] em afunilar esse espaço de busca
+[00:20:10.000 -> 00:20:13.000] e chegar na resposta exata.
+[00:20:13.000 -> 00:20:16.000] Em seguida, vieram as funções multimodais.
+[00:20:16.000 -> 00:20:20.000] O objetivo aqui era testar a exploração.
+[00:20:20.000 -> 00:20:23.000] Essas funções multimodais, ao contrário
+[00:20:23.000 -> 00:20:26.000] das multimodais, são cheias de picos e vales.
+[00:20:26.000 -> 00:20:29.000] Elas têm vários mínimos locais.
+[00:20:29.000 -> 00:20:32.000] Se o algoritmo fosse ruim, ele ficaria preso
+[00:20:32.000 -> 00:20:35.000] no primeiro mínimo local que encontrasse
+[00:20:35.000 -> 00:20:38.000] e não ia sair de lá.
+[00:20:38.000 -> 00:20:41.000] Em esses testes, graças ao mecanismo de nada aleatório
+[00:20:41.000 -> 00:20:44.000] que é quando o vetor A é maior ou igual a 1,
+[00:20:44.000 -> 00:20:47.000] o algoritmo provou que as baleias conseguissem
+[00:20:47.000 -> 00:20:50.000] escapar dessas armadilhas e continuar
+[00:20:50.000 -> 00:20:53.000] mapeando o espaço até encontrar o verdadeiro
+[00:20:53.000 -> 00:20:58.020] mínimo global.
+[00:20:58.020 -> 00:21:01.020] Tendo feito a validação científica,
+[00:21:01.020 -> 00:21:04.020] também é legal citar as aplicações do algoritmo
+[00:21:04.020 -> 00:21:07.020] fora do meio acadêmico. Na sessão 4 do artigo,
+[00:21:07.020 -> 00:21:10.020] temos exemplos do algoritmo sendo aplicado em problemas reais
+[00:21:10.020 -> 00:21:13.020] da engenharia estrutural, por exemplo.
+[00:21:13.020 -> 00:21:16.020] O projeto de uma mola de tração.
+[00:21:16.020 -> 00:21:19.020] Nesse aqui, o algoritmo precisou determinar as especificações
+[00:21:19.020 -> 00:21:22.020] da estrutura de uma mola para criar a mola mais leve
+[00:21:22.020 -> 00:21:25.020] e mais resistente.
+[00:21:25.020 -> 00:21:28.020] Também foi feito um projeto de trilissas metálicas.
+[00:21:28.020 -> 00:21:31.020] Nesse, ele otimizou a distribuição do material
+[00:21:31.020 -> 00:21:34.020] para suportar o máximo de carga com o mínimo de metal.
+[00:21:34.020 -> 00:21:37.020] Em ambos esses casos, o UOA acabou empatando
+[00:21:37.020 -> 00:21:40.020] ou até superou os algoritmos que já eram consolidados
+[00:21:40.020 -> 00:21:44.940] para essa área do mercado.
+[00:21:44.940 -> 00:21:47.940] O algoritmo também pode ser aplicado em meios mais modernos.
+[00:21:47.940 -> 00:21:50.940] Por exemplo, como a capacidade de busca do UOA
+[00:21:50.940 -> 00:21:53.940] liga bem com grandes volumes de dados e de vaiáveis,
+[00:21:53.940 -> 00:21:56.940] ele é bastante utilizado em escalamento de nuvem,
+[00:21:56.940 -> 00:21:59.940] onde ele é usado para distribuir tarefas
+[00:21:59.940 -> 00:22:02.940] em forma mais eficiente para economizar energia.
+[00:22:03.940 -> 00:22:06.940] Ele também pode ser usado em machine learning
+[00:22:06.940 -> 00:22:09.940] em diagnóstico médicos.
+[00:22:09.940 -> 00:22:12.940] Já que o algoritmo otimiza a seleção de features,
+[00:22:12.940 -> 00:22:15.940] as características dos modelos de machine learning,
+[00:22:15.940 -> 00:22:18.940] ele ajuda a isolar os dados que realmente importam
+[00:22:18.940 -> 00:22:21.940] para prever doenças com maior precisão.

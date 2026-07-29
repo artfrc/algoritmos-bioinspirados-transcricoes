@@ -1,0 +1,708 @@
+Transcrição de: CSO-Bernardo Tibaldi, Caio Henrique, Marcos Paulo, Vinicius Lima.mp4
+============================================================
+
+--- Texto completo ---
+
+Olá, meu nome é Bernardo, e juntamente com o Marcos Paulo, o Caio Henrique e o Vinicius Lima, nós vamos estar apresentando agora o nosso trabalho de inteligência computacional acerca de um algoritmo de otimização meteorística baseado em enxame, o Catch-Swarm Optimization. Esse foi um trabalho que nós optamos por dividir entre quatro partes diferentes, a primeira delas, onde fazemos uma breve introdução acerca do tema principal, explicando um pouco de inteligência de enxames, bem como o Catch-Swarm Optimization, o CSO. Em seguida, nós passamos por uma parte onde aprofundamos no comportamento dos gatos, especificamente nos dois modos que ele possui, o modo de busca e de perseguição, e com base na lógica desses dois modos, chega a ser ali como essa lógica pode ser transmitida em um algoritmo. Em seguida, com essa lógica do algoritmo em mente, tem-se ali o algoritmo proposto, onde são estabelecidas ali as equações matemáticas por trás do algoritmo, bem como o seu pseudocódigo geral. E com base em toda essa formação do algoritmo, finalmente chega a ser ali na obtenção dos resultados que se tem por esse algoritmo, e uma comparação entre os resultados obtidos de outros algoritmos, e por fim, uma conclusão geral acerca do Catch-Swarm Optimization. E bom, fazendo uma breve introdução aqui acerca do algoritmo que nós vamos estar trabalhando, o Catch-Swarm Optimization é um algoritmo de otimização inteligente, mais especificamente referente à inteligência de enxames, que basicamente são algoritmos que são baseados ali no comportamento em sociedade, que muitos animais têm de comportamento. Então, alguns exemplos são formigas, são morcegos, são pássaros e até carvodumes de peixes. Então, nós temos, a exemplo disso, o Ant Colony Optimization, o ACO, o Particle Swarm Optimization, PSO, e outros como Simulated Annelling, que é o SA. Esses algoritmos surgem primariamente com a necessidade de solucionar um problema de otimização, problemas de otimização que geralmente trabalham com múltiplos otimos locais, que geralmente são difíceis de você conseguir resolver com alguns métodos determinísticos. O que se observou é que, geralmente em comportamentos de animais, existe ali um certo equilíbrio entre a exploração, que é a busca de novas áreas, e a explotação, que seria, no caso, o refinamento das áreas boas que já foram encontradas. Então, esses algoritmos surgem justamente como alternativas para conseguir solucionar esse grande problema que vinha sendo enfrentado nos algoritmos de otimização inteligente. Mas, afinal, por que gatos foram escolhidos para esse algoritmo de inteligência de enxame? Bom, o Cat Swarm Optimization, o CSO, foi criado em 2006, quando alguns cientistas, observando o comportamento de felinos dométicos e selvagens, notaram padrões entre seus comportamentos. Eles notaram que esses felinos basicamente tinham um comportamento dividido entre dois momentos diferentes. O primeiro deles é um momento de repouso, onde eles estão em um estado de descanso, mas, ao mesmo tempo, estão sempre alertas ao seu redor. Eles permanecem parados, muitas vezes deitados, mas estão sempre observando o que os cerca. E quando eles avistam algum sinal de movimento, seja isso alguma coisa que, para eles, represente uma ameaça ou possa vir a ser uma presa, eles mudam o comportamento de um estado de descanso para um estado de perseguição ativa, onde eles focam naquele alvo que eles querem perseguir de forma direcionada, ou seja, que não se distraia com coisas ao redor. Eles permanecem até de fato conseguirem concluir a sua perseguição. Embora esse seja um comportamento que garanta a sobrevivência de muitas espécies selvagens, como leões, tigres e leopardos, gatos domésticos, esse é um comportamento mais curioso do que de fato algo que garante para eles a sobrevivência. É um comportamento bastante instintivo, visto que, embora essa habilidade da caça não seja algo que possa ser desenvolvido naturalmente, seja de fato uma coisa apenas possível de ser desenvolvida via treinamento, esses dois estados são sim estados instintivos que podem ser observados em diversos felinos. Então, basicamente, esse comportamento se divide entre esses dois momentos, um primeiro onde eles permanecem nesse estado de alerta, e ao notarem algum barulho ou algum avistamento, algum cheiro, eles entram no estado de perseguição, e ao concluírem essa perseguição, eles rapidamente voltam para o estado de alerta novamente, o estado de descanso deles. E é justamente essa dualidade do comportamento deles que o algoritmo procura imitar. Então, diferente de outros algoritmos, como é o caso do PSO, esse é um algoritmo que não tem um só modo de comportamento, ele tem dois, e é justamente isso que torna ele tão diferente. E para conseguir explicar melhor o comportamento do CSO, o meu amigo Marcos vai dar continuidade agora no trabalho. Agora nós vamos falar de como é o comportamento dos gatos no algoritmo CSO, e também o quanto esse comportamento se relaciona com os felinos que existem na natureza, tentando juntar a parte da biologia com a parte da computação ao mesmo tempo que explicamos conceitos fundamentais do algoritmo. Nós temos que em qualquer problema de algoritmo de otimização, em qualquer problema de inteligência coletiva, nós precisamos ter uma representação do conjunto de soluções, ou seja, do que é aquilo que nós acreditamos que vai encontrar a melhor solução possível ou a uma melhor solução aproximada para um dado problema. No nosso caso, o nosso espaço de busca é um espaço de dimensão D, sendo D a quantidade de dimensões que um desses elementos que representa o conjunto de soluções possui. Nós vimos que no ACO, o que representa o conjunto de soluções é as formigas e seus caminhos, e no PSO, as partículas. No nosso caso, o que vai representar o nosso conjunto de soluções do CSO são os gatos. Cada gato vai indicar uma possível solução do problema, mas ainda precisamos avaliar quão bom ele é para solucionar o problema e encontrar o melhor de todos para definir qual é a solução que nós encontramos. Dito isso, um gato é composto por quatro características principais. A sua posição no espaço de M dimensões, que é o nosso espaço de busca. Esse espaço varia de acordo com a complexidade do problema. Então, se você precisar de mais dimensões para representar um problema, o maior será esse espaço. A velocidade para cada dimensão, o seu valor de fitness, que indica o quão próximo ele está de solucionar o problema, e uma flag, que indica se o mesmo está em modo de busca ou de caça. Esses dois modos são os modos que determinam o que o gato vai fazer, porque ele nem sempre vai perseguir a melhor solução e se tentar explorar mais o espaço de busca a fim de encontrar uma outra solução que não seja um mínimo local. No final, a solução é a melhor posição que nós encontramos em todo o CSO. Primeiramente, vamos falar do modo de busca, que é o primeiro comportamento que os gatos terão. Esse é um comportamento básico, que é o que os gatos apresentam, e, dado uma certa característica, eles podem modificar para o modo de caça. Esse modo faz referência à ação biológica dos gatos, que é quando eles estão inativos, mas ainda assim, percebendo o seu ambiente, ou seja, eles estão quietos no lugar, analisando ele. Esse modo é extremamente importante para realizar a exploração do espaço de buscas, visto que ele realiza modificações aleatórias no nosso ambiente para que um gato saia de uma posição e vá para outra, visando explorar ele ainda mais. Então, nesse modo, são realizadas variações nas dimensões atuais do gato, a fim de estabelecer qual é a nova posição que ele vai ficar. Esse modo, que é o modo de busca, possui quatro parâmetros principais, que são essenciais para definir quantas posições vão ser analisadas para o gato se movimentar, o que vai ser modificado nas suas dimensões, ou seja, para qual lado ele vai, é também importante, se a posição que ele já está vai ser considerada ainda assim ou não, e isso tudo vai variar no que vai ocorrer a exploração do gato. O primeiro parâmetro que nós temos é o Sick Memory Pool, ou SMP. Ele é utilizado para definir a memória de busca dos gatos, o que na verdade quer dizer quantas cópias do gato nós vamos fazer. Quando nós executamos essa parte, são realizadas SMP cópias, ou SMP-1, tem uma ocasião que pode ser isso, mas vou falar mais à frente. Essas cópias sofrem variações nas suas dimensões e são selecionadas aleatoriamente para ser a posição do gato. Essa aleatoriedade possui certa correlação com o fitness deles também, mas isso é o que vai ser abordado mais à frente. O segundo parâmetro que nós temos é o Seeking Range of Selected Dimensions, ou SRD, que declara o grau mutativo para cada dimensão. Ele determina o quanto que uma dimensão vai ser aumentada ou diminuída. Por exemplo, se nós tivermos um programa de R2, nós temos que o gato pode estar na posição 0,0, e esse nosso SRD pode ser 1,1, ou seja, ele pode ir para 1,0, 1, 0,1, 0,-1,-1,-1, e assim vai. Isso determina para onde um certo controle de onde o gato vai, de onde o gato vai analisar sua próxima posição. O terceiro parâmetro é Counts of Dimensions to Change, que declara quantas dimensões serão alteradas em cada cópia. Dependendo do problema, não é interessante que nós modifiquemos todas as dimensões todas as vezes, e sim só uma pequena parte das dimensões. Um problema de três dimensões, por exemplo, às vezes, em certas ocasiões, nós só queremos modificar uma única dimensão e analisar uma movimentação em só um eixo. Esse Counts of Dimensions to Change determina isso. E por último, mas não menos importante, o Self Position Concentration, ou SPC, que é uma variável booleana que indica se o gato, a posição atual dele vai ser considerada na análise ou não. Esse SPC é o que vai definir se vamos usar SMP ou SMP-1, mas vamos analisar isso melhor agora. O modo de busca possui um funcionamento muito fácil de cinco passos. O primeiro passo é o que nós realizamos as cópias. Como eu disse, nós realizamos SMP cópias ou SMP-1, porque caso o SPC seja verdadeiro, nós não precisamos realizar uma nova cópia se o gato já está na posição que desejamos. Então, nós mantemos ele como atual candidato, e depois realizamos as modificações. Para cada cópia, então, nós utilizamos o CDC, e, randomicamente, aumentamos ou diminuímos o SRD por cento do valor atual, e substituímos os valores antigos. Isso é o que vai permitir com que o gato analise outras posições e que encontre uma posição que seja ou melhor ou pior que a dele, caso seja pior e tenha uma certa penalidade para ser escolhido. Caso seja melhor, ele vai priorizar a melhor posição. Após isso, nós calculamos o fitness de cada candidato, evidentemente, para verificarmos o quão bom para solucionar o problema essa posição é. Se o fitness de todos não for igual, nós calculamos um ponto de probabilidade de seleção. Diferentemente do ACO, que nós temos uma certa probabilidade, que é 0,5%, ou 0,45, no ou não, nesse caso nós trabalhamos com pontos. Cada, dependendo do fitness, cada posição vai receber um ponto. Então, se for uma posição muito boa, pode ter 5 pontos, se for uma posição mais ou menos para ter um ponto, e isso vai ser sorteado. Agora, caso todos tenham o mesmo fitness, todas as posições vão ter a mesma probabilidade de ser selecionadas, que é 1 ponto. Após isso, nós utilizamos uma seleção aleatória, pode ser por roleta, para decidir para onde nós vamos a partir das informações que recuperamos. Agora, o que tange é o segundo comportamento que nossos gatos podem ter no sistema, que é o modo de caça. Esse modo é muito inspirado no comportamento do PSO, visto que os gatos vão tender a ir a melhor solução já encontrada até o momento. Esse modelo simula uma situação em que o gato está caçando uma presa até que a mesma é caçada. Então, ele visa aumentar a explotação do espaço de buscas indo em direção a uma solução que ele já sabe que é boa, a fim de aumentar seu fitness e, com certeza, convergir o algoritmo. Esse modo somente possui 3 parâmetros principais, a velocidade do gato para cada dimensão, a sua posição atual e também uma certa taxa de aceleração que vai ser dita mais à frente pelo nosso amigo Caio quando ele apresentar a fórmula do modo de caça. O modo de caça é mais simples em funcionamento do que o modo de busca, pois ele possui somente 3 passos. O primeiro deles é atualizar a velocidade do gato para cada uma das dimensões, o que é feito por uma fórmula bem básica que também será dito mais à frente. Além disso, vai ser analisado se essa velocidade está entre limiar de velocidade máxima. No nosso caso, no nosso algoritmo, nós trabalhamos com esse limiar, visto que, se ultrapassámos ele, o gato pode passar muito espaço de busca e pode perder uma solução que seja muito boa. Então ele é definido pelo próprio programador a fim de manter mais controlado a busca do gato, tal qual é feito no PSO. E após isso, nós atualizamos a posição do gato levando em conta a velocidade, um melhor global encontrado e uma constante aceleração. Além disso, também é um fator aleatório, mas isso será mostrado mais à frente. Para que nós consigamos ter tanto busca quanto caça ao mesmo tempo, existe um parâmetro chamado Mixed Radio, ou MR, que é uma constante que define a proporção que um gato vai do modo de busca ao modo de caça em cada interação. Ele define que uma quantidade de gatos que nós temos no sistema vai caçar e outra não, somente vai buscar uma melhor posição. Isso deve ser um valor muito pequeno, pois, para fazer tanto referência à biologia em que há menos caça e, sim, há mais busca dos felinos, eles devem permitir a exploração, tanto quanto a explotação do espaço de busca, a fim de impedir com que tenhamos mínimos locais ou uma convergência prematura do algoritmo. Olá, meu nome é Caio, e eu vou apresentar um pouco mais sobre como o algoritmo funciona. A gente vai entrar na primeira parte do funcionamento matemático do algoritmo, que é chamado da Seeking Mode, o modo de busca. O comportamento foi inspirado na forma como que um gato observa o ambiente antes de agir. Quando o gato está parado, ele parece descansando, mas está atento ao que acontece ao redor dele. O algoritmo tenta reproduzir exatamente esse tipo de comportamento. Em vez de mover imediatamente o agente para outra posição, ele cria várias cópias da solução atual. Essas cópias representam diferentes possibilidades do movimento, como se o gato estivesse avaliando vários caminhos antes de tomar uma decisão. Em cada uma dessas cópias, apenas algumas variáveis de solução são modificadas. O parâmetro CDC determina quantas dimensões sofrerão a alteração, enquanto o SRD define o percentual máximo dessa mudança. A equação no centro do slide está representando uma alteração proposicional. Isso significa que uma posição nova será muito parecida com a atual, sofrendo apenas pequenas variações. Essa estratégia permite que o algoritmo explore cuidadosamente a região próxima da solução atual, aumentando a chance de encontrar uma solução melhor sem perder informações importantes de obtidas. Essa é a seleção por fitness. Depois que todas as soluções que os candidatos são criadas, o próximo passo do algoritmo é descobrir qual delas que é mais promissora. Para isso, o algoritmo calcula o fitness de cada candidato. O fitness é uma medida de que indicação com boa aquela solução é em relação a um problema que estamos tentando resolver. Em seguida, utiliza a fórmula apresentada no slide para calcular a probabilidade de cada candidato ser escolhido. O ponto importante é que esse escolho não é feito simplesmente selecionando a melhor solução. O algoritmo utiliza um método de seleção por boleta, em que seleções com melhor fitness possuem maior probabilidades de serem escolhidas, mas não são as únicas. Isso é essencialmente importante porque mantém a diversidade da população. Se sempre escolhíssemos apenas a melhor solução, o algoritmo poderia convertir muito cedo para um ótimo local e deixar de explorar regiões que poderiam conter soluções ainda melhores. Portanto, esse mecanismo cria um equilíbrio entre aproveitar boas soluções e continuar explorando novas possibilidades. Depois de terem como o algoritmo explora novas soluções, a gente vai conhecer o segundo comportamento do gato, que é chamado tracing mode ou modo de perseguição. Enquanto o psiqui mode o gato explora cuidadosamente o ambiente, no tracing mode, ele passa a perseguir a melhor solução encontrada pela população até aquele momento. Esse comportamento é muito parecido com o algoritmo particle sword optimization, que é o PSO. A primeira etapa consiste em autorizar a velocidade do gato utilizando essa equação. Podemos observar que essa velocidade depende de 4 elementos principais, a velocidade atual do gato, uma constante aceleração, número aleatório e a diferença entre a posição atual e a melhor posição global representada por XBEST. O fator aleatório é importante porque ele evita que todos os gatos movimentem exatamente da mesma forma, aumentando a diversidade de uma busca. Já a diversidade entre XBEST e a posição atual faz com que o gato seja naturalmente atraído para a melhor solução conhecida até aquele momento. Depois de calcular a nova velocidade, o algoritmo realiza a autorização da posição do gato. A autorização é bastante simples, basta somar a velocidade calculada da posição atual. Entretanto, antes desse movimento acontecer, existe uma etapa muito importante que é de controle. O algoritmo verifica se a velocidade calculada ultrapassou um limite máximo chamado Vmax. Caso esse limite seja excedido, a velocidade é reduzida para o valor máximo permitido. Esse controle impede que o gato faça movimentos muito grandes dentro do espaço de busca, evitando que ele ultrapasse as regiões promissoras e tornando a convergência do algoritmo muito mais estável. Como a gente já entendeu os dois moldes de funcionamento, a gente pode visualizar como o algoritmo opera do início ao fim. Primeiramente, são criados N gatos, distribuídos aleatorialmente no espaço de busca, cada um recebe uma posição inicial e uma velocidade também iniciada aleatorialmente. Em seguida, a gente define quais gatos irão iniciar e quais irão iniciar os moldes de perseguição. Essa distribuição é feita de acordo com um parâmetro chamado Mixer Ratio, ou simplesmente OMR. Na sequência, calculo seu fitness de todos os gatos e identifico se qual deles possui a melhor solução encontrada até que instante. Depois de isso, cada gato executa o comportamento correspondente a seu molde. Alguns exploram soluções próximas, utilizando o Trace Mode, enquanto outros caminham em direção ao melhor indivíduo utilizando o Trace Mode. Ao final da interação, os moldes são redistribuídos novamente, isso significa que um gato pode passar a perseguir e vice-versa. Esse ciclo é repetido constantemente até que esteja atingindo o critério de parada definido para o problema. Agora vamos para o pseudocódico. Esse slide deve estar resumindo como toda a lógica do algoritmo funciona. O processo, ele começa criando os gatos, inicializando suas posições e velocidades. Depois, cada gato recebe um estado inicial, indicando se ele executará o Seeking Mode ou Trace Mode. Em seguida, a gente inicia um laço de repetição que permanece ativo até que o critério de cada gato primeiro é calculado o fitness de todos os gatos. Em seguida, o algoritmo identifica e armazena a melhor solução encontrada. Depois, percorre toda a população executando um comportamento correspondente de cada gato, dependendo do modo atual. Ao final da interação, os estados dos gatos são autorizados novamente, de acordo com o parâmetro MR, iniciando um novo ciclo de busca. Esse processo continua até que o algoritmo encontre uma solução satisfatória ou atinge o número máximo de interações. A gente consegue perceber que o CatSwarp optimization alterna os comportamentos inspirados nos gatos. A exploração cuidadosa do ambiente, representada pelo sync mode, é a perseguição da melhor solução representada pelo terceim mode. Essa combinação entre exploração e intensificação é justamente o que torna o algoritmo eficiente para resolver direto o problema de otimização, pois ele permite que explorar algumas regiões de espaço de busca sem deixar de aproveitar as melhores soluções já encontradas. Agora que a gente entendeu como o algoritmo funciona, o Vinicius vai apresentar agora algumas aplicações práticas do CSO e compará-lo com o PSO. Agora eu vou explicar um pouquinho sobre os resultados experimentais do CSO. Como a gente já viu como o algoritmo funciona, a gente vai ver se os resultados realmente cumprem o que prometem. Os autores escolheram comparar justamente com o PSO, que é o algoritmo que o CSO mais se aproxima em termos conceituais, e também a variante do PSO com fator de peso, que é considerada melhor do PSO original. E a métrica avaliada é o valor de fitness ao longo das iterações nas funções. Bom, o único gráfico que tem no Nortiga é da função de Rosenbrock, que é uma função feita realmente para avaliar problemas de otimização. E, no caso, ela tem um valor ideal em que todas as coordenadas são 1, que é um problema de minimização, onde o valor mínimo está onde todas as coordenadas são 1. E, bom, não vou entrar muito em detalhes porque ele é difícil de você ter um bom resultado, mas ele é e é usado para fazer esse benchmarking de potência de 10. Então, a diferença é bem maior do que parece à primeira vista. Então, você vê que na linha verde é onde a gente está representando o CSO, benchmark de otimização. Então, os autores dizem que foi por limite de espaço do artigo que eles fizeram esse único gráfico aqui com essa função. E, bom, você for reparar que no eixo vertical, o eixo y, você vai ver que ele está em escala logarítmica. Então, cada ponto aqui na verdade é uma grandeza, um nível de grandeza, porque você está falando em... Então, o CSO ele despenca de 10 elevado a 8 para 10 elevado a 2 em relativamente poucas iterações, ali menos de 400 iterações, enquanto o PSO com o fator de peso, que é esse PSO com o WF, ele, representado pela cor azul, ele só vai convergir ali para 10 elevado a 2, mais ou menos, com mais de 1.500 iterações. E já o PSO puro, ele fica estagnado em 10 elevado a 9 por todas as 2.000 iterações das quais ele passou. Bom, então o artigo com esse gráfico ele afirma que foi superior, o CSO foi superior ao PSO e ao PSO com fator de peso, mas não só na função de Rosenbrock. Como eles disseram, não teve espaço no artigo, mas em todas as 6 funções nas quais eles testaram, o CSO foi superior ao PSO e ao PSO com fator de peso. E o principal ganho foi nessa velocidade de convergência, em que em muito menos iterações o CSO chega a convergir para um valor de fitness perto do ideal. Mais um ponto de atenção aqui é que o artigo não cita pontos fracos, não cita situações em que os outros algoritmos de otimização serão melhores. Então, fazer uma comparação aqui mais conceitual e falar por que o CSO se sai melhor nessas 6 funções e na de Rosenbrock. Bom, o que acontece é que no PSO todas as partículas sempre se movem em direção ao melhor global, então é puramente o comportamento de explotação. Então, quando você vai ver o CSO, ele é equivalente, em termos do PSO, ao comportamento de perseguição, que é buscar o melhor global. Então ele não tem a parte de exploração que tem o CSO, que é o comportamento da busca. Então, dependendo do MR, que é aquele parâmetro utilizado, que os colegas já explicaram, vai alterar esses dois comportamentos, enquanto o PSO é unicamente a explotação, unicamente equivalente à perseguição do CSO. Então, como o artigo cita que o MR tem que ser um valor pequeno, o CSO mantém a maior parte da população explorando localmente e só uma fração persegue o melhor global. Então, na teoria é justamente por isso que ele equilibra melhor a exploração e a explotação. E explica por que nos gráficos anteriores o CSO tem uma convergência muito mais rápida. Então, algumas limitações aqui do algoritmo é que, primeiro, são bem mais parâmetros. Então, a gente tem aqui cinco parâmetros contra dois ou três do PSO e um ajuste fino que é mais trabalhoso por conta disso. Você tem mais parâmetros, você tem que ficar testando mais valores e isso é mais trabalhoso, tanto se você for fazer na mão, se você utilizar outras formas de otimizar esses parâmetros. E o MR também fala que deve ser um valor pequeno, a tiny value, mas ele não explica exatamente qual a grandeza, qual o número, não fala nada. Outra situação, outra coisa que deve se atentar nesse artigo é que ele não faz autocrítica, como já disse, ele só apresenta resultados favoráveis ao próprio algoritmo, que não é exatamente uma boa prática. E essa observação sobre a quantidade de parâmetros é um consenso da literatura, que veio depois de outros artigos da literatura que falaram sobre o CSO, que fizeram mais testes. Eles basicamente têm consenso sobre isso, que muitos parâmetros é algo ruim, negativo. Também é bom dizer que esse artigo não entra muito nas aplicações práticas que vão ter depois. Na literatura, a gente vê aplicações do CSO em problemas de clustering, situações de robótica, seleção de características, e nada disso está nesse artigo, são trabalhos posteriores que usaram o algoritmo do paper. Concluindo, o CSO mostra como esses comportamentos naturais eles podem traduzir em estratégias boas de otimização, como a gente vê em toda a parte de inteligência coletiva e de computação bio-inspirada. E esses dois comportamentos do gato, de perseguição e busca, são suficientes para você ter bons resultados. Então, o CSO é um bom exemplo de por que a gente deve seguir essas estratégias de meteorísticas baseadas na inteligência de enxames na computação bio-inspirada e que isso pode trazer grandes resultados. Então, para encerrar, muito obrigado pela atenção de todos.
+
+--- Transcrição com marcação de tempo ---
+
+[00:00:00.910 -> 00:00:05.270] Olá, meu nome é Bernardo, e juntamente com o Marcos Paulo, o Caio Henrique e o Vinicius Lima,
+[00:00:05.270 -> 00:00:08.990] nós vamos estar apresentando agora o nosso trabalho de inteligência computacional
+[00:00:08.990 -> 00:00:14.870] acerca de um algoritmo de otimização meteorística baseado em enxame, o Catch-Swarm Optimization.
+[00:00:14.870 -> 00:00:20.240] Esse foi um trabalho que nós optamos por dividir entre quatro partes diferentes,
+[00:00:20.240 -> 00:00:24.880] a primeira delas, onde fazemos uma breve introdução acerca do tema principal,
+[00:00:24.880 -> 00:00:31.160] explicando um pouco de inteligência de enxames, bem como o Catch-Swarm Optimization, o CSO.
+[00:00:31.480 -> 00:00:35.600] Em seguida, nós passamos por uma parte onde aprofundamos no comportamento dos gatos,
+[00:00:35.600 -> 00:00:40.960] especificamente nos dois modos que ele possui, o modo de busca e de perseguição,
+[00:00:40.960 -> 00:00:47.680] e com base na lógica desses dois modos, chega a ser ali como essa lógica pode ser transmitida em um algoritmo.
+[00:00:47.680 -> 00:00:53.200] Em seguida, com essa lógica do algoritmo em mente, tem-se ali o algoritmo proposto,
+[00:00:53.200 -> 00:00:57.040] onde são estabelecidas ali as equações matemáticas por trás do algoritmo,
+[00:00:57.040 -> 00:00:59.320] bem como o seu pseudocódigo geral.
+[00:00:59.320 -> 00:01:05.000] E com base em toda essa formação do algoritmo, finalmente chega a ser ali na obtenção dos resultados
+[00:01:05.000 -> 00:01:13.480] que se tem por esse algoritmo, e uma comparação entre os resultados obtidos de outros algoritmos,
+[00:01:13.480 -> 00:01:18.980] e por fim, uma conclusão geral acerca do Catch-Swarm Optimization.
+[00:01:18.980 -> 00:01:24.500] E bom, fazendo uma breve introdução aqui acerca do algoritmo que nós vamos estar trabalhando,
+[00:01:24.500 -> 00:01:28.620] o Catch-Swarm Optimization é um algoritmo de otimização inteligente,
+[00:01:28.660 -> 00:01:31.860] mais especificamente referente à inteligência de enxames,
+[00:01:31.860 -> 00:01:37.260] que basicamente são algoritmos que são baseados ali no comportamento em sociedade,
+[00:01:37.260 -> 00:01:40.340] que muitos animais têm de comportamento.
+[00:01:40.340 -> 00:01:45.820] Então, alguns exemplos são formigas, são morcegos, são pássaros e até carvodumes de peixes.
+[00:01:45.820 -> 00:01:50.980] Então, nós temos, a exemplo disso, o Ant Colony Optimization, o ACO,
+[00:01:50.980 -> 00:01:56.460] o Particle Swarm Optimization, PSO, e outros como Simulated Annelling, que é o SA.
+[00:01:56.460 -> 00:02:03.060] Esses algoritmos surgem primariamente com a necessidade de solucionar um problema de otimização,
+[00:02:03.060 -> 00:02:08.780] problemas de otimização que geralmente trabalham com múltiplos otimos locais,
+[00:02:08.780 -> 00:02:14.060] que geralmente são difíceis de você conseguir resolver com alguns métodos determinísticos.
+[00:02:14.060 -> 00:02:19.100] O que se observou é que, geralmente em comportamentos de animais,
+[00:02:19.100 -> 00:02:23.820] existe ali um certo equilíbrio entre a exploração, que é a busca de novas áreas,
+[00:02:23.860 -> 00:02:29.420] e a explotação, que seria, no caso, o refinamento das áreas boas que já foram encontradas.
+[00:02:29.420 -> 00:02:32.860] Então, esses algoritmos surgem justamente como alternativas
+[00:02:32.860 -> 00:02:36.420] para conseguir solucionar esse grande problema que vinha sendo enfrentado
+[00:02:36.420 -> 00:02:40.450] nos algoritmos de otimização inteligente.
+[00:02:40.450 -> 00:02:45.410] Mas, afinal, por que gatos foram escolhidos para esse algoritmo de inteligência de enxame?
+[00:02:45.410 -> 00:02:49.690] Bom, o Cat Swarm Optimization, o CSO, foi criado em 2006,
+[00:02:49.690 -> 00:02:55.010] quando alguns cientistas, observando o comportamento de felinos dométicos e selvagens,
+[00:02:55.010 -> 00:02:57.770] notaram padrões entre seus comportamentos.
+[00:02:57.770 -> 00:03:05.050] Eles notaram que esses felinos basicamente tinham um comportamento dividido entre dois momentos diferentes.
+[00:03:05.050 -> 00:03:09.330] O primeiro deles é um momento de repouso, onde eles estão em um estado de descanso,
+[00:03:09.330 -> 00:03:12.370] mas, ao mesmo tempo, estão sempre alertas ao seu redor.
+[00:03:12.370 -> 00:03:15.650] Eles permanecem parados, muitas vezes deitados,
+[00:03:15.650 -> 00:03:19.490] mas estão sempre observando o que os cerca.
+[00:03:19.490 -> 00:03:22.130] E quando eles avistam algum sinal de movimento,
+[00:03:22.130 -> 00:03:28.690] seja isso alguma coisa que, para eles, represente uma ameaça ou possa vir a ser uma presa,
+[00:03:28.690 -> 00:03:34.730] eles mudam o comportamento de um estado de descanso para um estado de perseguição ativa,
+[00:03:34.730 -> 00:03:39.930] onde eles focam naquele alvo que eles querem perseguir de forma direcionada,
+[00:03:39.930 -> 00:03:42.810] ou seja, que não se distraia com coisas ao redor.
+[00:03:42.810 -> 00:03:46.890] Eles permanecem até de fato conseguirem concluir a sua perseguição.
+[00:03:46.890 -> 00:03:51.650] Embora esse seja um comportamento que garanta a sobrevivência de muitas espécies selvagens,
+[00:03:51.650 -> 00:03:55.570] como leões, tigres e leopardos, gatos domésticos,
+[00:03:55.570 -> 00:04:01.210] esse é um comportamento mais curioso do que de fato algo que garante para eles a sobrevivência.
+[00:04:01.210 -> 00:04:03.610] É um comportamento bastante instintivo,
+[00:04:03.610 -> 00:04:10.850] visto que, embora essa habilidade da caça não seja algo que possa ser desenvolvido naturalmente,
+[00:04:10.850 -> 00:04:15.370] seja de fato uma coisa apenas possível de ser desenvolvida via treinamento,
+[00:04:16.330 -> 00:04:23.010] esses dois estados são sim estados instintivos que podem ser observados em diversos felinos.
+[00:04:23.010 -> 00:04:27.090] Então, basicamente, esse comportamento se divide entre esses dois momentos,
+[00:04:27.090 -> 00:04:30.770] um primeiro onde eles permanecem nesse estado de alerta,
+[00:04:30.770 -> 00:04:34.490] e ao notarem algum barulho ou algum avistamento, algum cheiro,
+[00:04:34.490 -> 00:04:36.370] eles entram no estado de perseguição,
+[00:04:36.370 -> 00:04:41.250] e ao concluírem essa perseguição, eles rapidamente voltam para o estado de alerta novamente,
+[00:04:41.250 -> 00:04:42.850] o estado de descanso deles.
+[00:04:43.090 -> 00:04:48.890] E é justamente essa dualidade do comportamento deles que o algoritmo procura imitar.
+[00:04:48.890 -> 00:04:52.890] Então, diferente de outros algoritmos, como é o caso do PSO,
+[00:04:52.890 -> 00:04:57.650] esse é um algoritmo que não tem um só modo de comportamento,
+[00:04:57.650 -> 00:05:00.890] ele tem dois, e é justamente isso que torna ele tão diferente.
+[00:05:00.890 -> 00:05:05.370] E para conseguir explicar melhor o comportamento do CSO,
+[00:05:05.370 -> 00:05:10.840] o meu amigo Marcos vai dar continuidade agora no trabalho.
+[00:05:10.960 -> 00:05:17.480] Agora nós vamos falar de como é o comportamento dos gatos no algoritmo CSO,
+[00:05:17.480 -> 00:05:24.400] e também o quanto esse comportamento se relaciona com os felinos que existem na natureza,
+[00:05:24.400 -> 00:05:28.440] tentando juntar a parte da biologia com a parte da computação
+[00:05:28.440 -> 00:05:31.880] ao mesmo tempo que explicamos conceitos fundamentais do algoritmo.
+[00:05:31.880 -> 00:05:35.560] Nós temos que em qualquer problema de algoritmo de otimização,
+[00:05:35.560 -> 00:05:38.120] em qualquer problema de inteligência coletiva,
+[00:05:38.120 -> 00:05:41.440] nós precisamos ter uma representação do conjunto de soluções,
+[00:05:41.440 -> 00:05:46.880] ou seja, do que é aquilo que nós acreditamos que vai encontrar a melhor solução possível
+[00:05:46.880 -> 00:05:50.920] ou a uma melhor solução aproximada para um dado problema.
+[00:05:50.920 -> 00:05:55.720] No nosso caso, o nosso espaço de busca é um espaço de dimensão D,
+[00:05:55.720 -> 00:05:59.600] sendo D a quantidade de dimensões que um desses elementos
+[00:05:59.600 -> 00:06:02.800] que representa o conjunto de soluções possui.
+[00:06:02.800 -> 00:06:06.400] Nós vimos que no ACO, o que representa o conjunto de soluções
+[00:06:06.400 -> 00:06:10.480] é as formigas e seus caminhos, e no PSO, as partículas.
+[00:06:10.480 -> 00:06:16.440] No nosso caso, o que vai representar o nosso conjunto de soluções do CSO são os gatos.
+[00:06:16.440 -> 00:06:20.120] Cada gato vai indicar uma possível solução do problema,
+[00:06:20.120 -> 00:06:24.480] mas ainda precisamos avaliar quão bom ele é para solucionar o problema
+[00:06:24.480 -> 00:06:30.120] e encontrar o melhor de todos para definir qual é a solução que nós encontramos.
+[00:06:30.120 -> 00:06:34.200] Dito isso, um gato é composto por quatro características principais.
+[00:06:34.240 -> 00:06:38.600] A sua posição no espaço de M dimensões, que é o nosso espaço de busca.
+[00:06:38.600 -> 00:06:41.840] Esse espaço varia de acordo com a complexidade do problema.
+[00:06:41.840 -> 00:06:45.040] Então, se você precisar de mais dimensões para representar um problema,
+[00:06:45.040 -> 00:06:47.760] o maior será esse espaço.
+[00:06:47.760 -> 00:06:50.080] A velocidade para cada dimensão,
+[00:06:50.080 -> 00:06:55.320] o seu valor de fitness, que indica o quão próximo ele está de solucionar o problema,
+[00:06:55.320 -> 00:06:59.040] e uma flag, que indica se o mesmo está em modo de busca ou de caça.
+[00:06:59.040 -> 00:07:03.800] Esses dois modos são os modos que determinam o que o gato vai fazer,
+[00:07:03.800 -> 00:07:06.600] porque ele nem sempre vai perseguir a melhor solução
+[00:07:06.600 -> 00:07:09.160] e se tentar explorar mais o espaço de busca
+[00:07:09.160 -> 00:07:14.120] a fim de encontrar uma outra solução que não seja um mínimo local.
+[00:07:14.120 -> 00:07:18.640] No final, a solução é a melhor posição que nós encontramos em todo o CSO.
+[00:07:18.640 -> 00:07:20.800] Primeiramente, vamos falar do modo de busca,
+[00:07:20.800 -> 00:07:23.800] que é o primeiro comportamento que os gatos terão.
+[00:07:23.800 -> 00:07:27.320] Esse é um comportamento básico, que é o que os gatos apresentam,
+[00:07:27.320 -> 00:07:31.640] e, dado uma certa característica, eles podem modificar para o modo de caça.
+[00:07:31.640 -> 00:07:35.920] Esse modo faz referência à ação biológica dos gatos,
+[00:07:35.920 -> 00:07:38.080] que é quando eles estão inativos, mas ainda assim,
+[00:07:38.080 -> 00:07:44.080] percebendo o seu ambiente, ou seja, eles estão quietos no lugar, analisando ele.
+[00:07:44.080 -> 00:07:48.920] Esse modo é extremamente importante para realizar a exploração do espaço de buscas,
+[00:07:48.920 -> 00:07:54.440] visto que ele realiza modificações aleatórias no nosso ambiente
+[00:07:54.440 -> 00:07:57.640] para que um gato saia de uma posição e vá para outra,
+[00:07:57.640 -> 00:08:00.600] visando explorar ele ainda mais.
+[00:08:00.640 -> 00:08:04.360] Então, nesse modo, são realizadas variações nas dimensões atuais do gato,
+[00:08:04.360 -> 00:08:09.040] a fim de estabelecer qual é a nova posição que ele vai ficar.
+[00:08:09.040 -> 00:08:11.000] Esse modo, que é o modo de busca,
+[00:08:11.000 -> 00:08:13.240] possui quatro parâmetros principais,
+[00:08:13.240 -> 00:08:16.720] que são essenciais para definir quantas posições
+[00:08:16.720 -> 00:08:19.560] vão ser analisadas para o gato se movimentar,
+[00:08:19.560 -> 00:08:22.800] o que vai ser modificado nas suas dimensões, ou seja,
+[00:08:22.800 -> 00:08:26.720] para qual lado ele vai, é também importante,
+[00:08:26.760 -> 00:08:32.640] se a posição que ele já está vai ser considerada ainda assim ou não,
+[00:08:32.640 -> 00:08:37.440] e isso tudo vai variar no que vai ocorrer a exploração do gato.
+[00:08:37.440 -> 00:08:42.360] O primeiro parâmetro que nós temos é o Sick Memory Pool, ou SMP.
+[00:08:42.360 -> 00:08:46.400] Ele é utilizado para definir a memória de busca dos gatos,
+[00:08:46.400 -> 00:08:51.320] o que na verdade quer dizer quantas cópias do gato nós vamos fazer.
+[00:08:51.320 -> 00:08:56.080] Quando nós executamos essa parte, são realizadas SMP cópias,
+[00:08:56.080 -> 00:09:01.120] ou SMP-1, tem uma ocasião que pode ser isso, mas vou falar mais à frente.
+[00:09:01.120 -> 00:09:05.200] Essas cópias sofrem variações nas suas dimensões
+[00:09:05.200 -> 00:09:09.360] e são selecionadas aleatoriamente para ser a posição do gato.
+[00:09:09.360 -> 00:09:14.040] Essa aleatoriedade possui certa correlação com o fitness deles também,
+[00:09:14.040 -> 00:09:17.520] mas isso é o que vai ser abordado mais à frente.
+[00:09:17.520 -> 00:09:22.680] O segundo parâmetro que nós temos é o Seeking Range of Selected Dimensions,
+[00:09:22.680 -> 00:09:27.800] ou SRD, que declara o grau mutativo para cada dimensão.
+[00:09:27.800 -> 00:09:33.240] Ele determina o quanto que uma dimensão vai ser aumentada ou diminuída.
+[00:09:33.240 -> 00:09:37.680] Por exemplo, se nós tivermos um programa de R2,
+[00:09:37.680 -> 00:09:42.640] nós temos que o gato pode estar na posição 0,0, e esse nosso SRD pode ser 1,1,
+[00:09:42.640 -> 00:09:50.440] ou seja, ele pode ir para 1,0, 1, 0,1, 0,-1,-1,-1, e assim vai.
+[00:09:50.440 -> 00:09:54.200] Isso determina para onde um certo controle de onde o gato vai,
+[00:09:54.200 -> 00:09:58.200] de onde o gato vai analisar sua próxima posição.
+[00:09:58.200 -> 00:10:01.200] O terceiro parâmetro é Counts of Dimensions to Change,
+[00:10:01.200 -> 00:10:04.760] que declara quantas dimensões serão alteradas em cada cópia.
+[00:10:04.760 -> 00:10:08.080] Dependendo do problema, não é interessante que nós modifiquemos
+[00:10:08.080 -> 00:10:12.960] todas as dimensões todas as vezes, e sim só uma pequena parte das dimensões.
+[00:10:12.960 -> 00:10:17.160] Um problema de três dimensões, por exemplo, às vezes, em certas ocasiões,
+[00:10:17.200 -> 00:10:23.280] nós só queremos modificar uma única dimensão e analisar uma movimentação em só um eixo.
+[00:10:23.280 -> 00:10:27.360] Esse Counts of Dimensions to Change determina isso.
+[00:10:27.360 -> 00:10:32.480] E por último, mas não menos importante, o Self Position Concentration, ou SPC,
+[00:10:32.480 -> 00:10:35.880] que é uma variável booleana que indica se o gato,
+[00:10:35.880 -> 00:10:39.760] a posição atual dele vai ser considerada na análise ou não.
+[00:10:39.760 -> 00:10:44.600] Esse SPC é o que vai definir se vamos usar SMP ou SMP-1,
+[00:10:44.600 -> 00:10:46.840] mas vamos analisar isso melhor agora.
+[00:10:48.240 -> 00:10:52.760] O modo de busca possui um funcionamento muito fácil de cinco passos.
+[00:10:52.760 -> 00:10:55.520] O primeiro passo é o que nós realizamos as cópias.
+[00:10:55.520 -> 00:10:59.880] Como eu disse, nós realizamos SMP cópias ou SMP-1,
+[00:10:59.880 -> 00:11:02.000] porque caso o SPC seja verdadeiro,
+[00:11:02.000 -> 00:11:06.840] nós não precisamos realizar uma nova cópia se o gato já está na posição que desejamos.
+[00:11:06.840 -> 00:11:11.920] Então, nós mantemos ele como atual candidato, e depois realizamos as modificações.
+[00:11:11.920 -> 00:11:15.560] Para cada cópia, então, nós utilizamos o CDC,
+[00:11:15.560 -> 00:11:22.480] e, randomicamente, aumentamos ou diminuímos o SRD por cento do valor atual,
+[00:11:22.480 -> 00:11:24.680] e substituímos os valores antigos.
+[00:11:24.680 -> 00:11:28.640] Isso é o que vai permitir com que o gato analise outras posições
+[00:11:28.640 -> 00:11:32.640] e que encontre uma posição que seja ou melhor ou pior que a dele,
+[00:11:32.640 -> 00:11:36.920] caso seja pior e tenha uma certa penalidade para ser escolhido.
+[00:11:36.920 -> 00:11:41.080] Caso seja melhor, ele vai priorizar a melhor posição.
+[00:11:41.120 -> 00:11:45.200] Após isso, nós calculamos o fitness de cada candidato, evidentemente,
+[00:11:45.200 -> 00:11:49.800] para verificarmos o quão bom para solucionar o problema essa posição é.
+[00:11:49.800 -> 00:11:52.280] Se o fitness de todos não for igual,
+[00:11:52.280 -> 00:11:55.800] nós calculamos um ponto de probabilidade de seleção.
+[00:11:55.800 -> 00:11:59.480] Diferentemente do ACO, que nós temos uma certa probabilidade,
+[00:11:59.480 -> 00:12:03.480] que é 0,5%, ou 0,45, no ou não,
+[00:12:03.480 -> 00:12:05.600] nesse caso nós trabalhamos com pontos.
+[00:12:05.600 -> 00:12:10.760] Cada, dependendo do fitness, cada posição vai receber um ponto.
+[00:12:10.760 -> 00:12:13.720] Então, se for uma posição muito boa, pode ter 5 pontos,
+[00:12:13.720 -> 00:12:17.720] se for uma posição mais ou menos para ter um ponto, e isso vai ser sorteado.
+[00:12:17.720 -> 00:12:20.280] Agora, caso todos tenham o mesmo fitness,
+[00:12:20.280 -> 00:12:23.400] todas as posições vão ter a mesma probabilidade de ser selecionadas,
+[00:12:23.400 -> 00:12:24.400] que é 1 ponto.
+[00:12:25.480 -> 00:12:29.040] Após isso, nós utilizamos uma seleção aleatória,
+[00:12:29.040 -> 00:12:32.600] pode ser por roleta, para decidir para onde nós vamos
+[00:12:32.600 -> 00:12:34.600] a partir das informações que recuperamos.
+[00:12:34.600 -> 00:12:37.040] Agora, o que tange é o segundo comportamento
+[00:12:37.040 -> 00:12:39.160] que nossos gatos podem ter no sistema,
+[00:12:39.200 -> 00:12:41.200] que é o modo de caça.
+[00:12:41.200 -> 00:12:45.200] Esse modo é muito inspirado no comportamento do PSO,
+[00:12:45.200 -> 00:12:49.200] visto que os gatos vão tender a ir a melhor solução
+[00:12:49.200 -> 00:12:51.200] já encontrada até o momento.
+[00:12:51.200 -> 00:12:55.200] Esse modelo simula uma situação em que o gato está caçando
+[00:12:55.200 -> 00:12:58.200] uma presa até que a mesma é caçada.
+[00:12:58.200 -> 00:13:02.200] Então, ele visa aumentar a explotação do espaço de buscas
+[00:13:02.200 -> 00:13:06.200] indo em direção a uma solução que ele já sabe que é boa,
+[00:13:06.240 -> 00:13:09.240] a fim de aumentar seu fitness e, com certeza,
+[00:13:09.240 -> 00:13:11.240] convergir o algoritmo.
+[00:13:11.240 -> 00:13:17.240] Esse modo somente possui 3 parâmetros principais,
+[00:13:17.240 -> 00:13:21.240] a velocidade do gato para cada dimensão,
+[00:13:21.240 -> 00:13:25.240] a sua posição atual e também uma certa taxa de aceleração
+[00:13:25.240 -> 00:13:28.240] que vai ser dita mais à frente pelo nosso amigo Caio
+[00:13:28.240 -> 00:13:31.240] quando ele apresentar a fórmula do modo de caça.
+[00:13:31.240 -> 00:13:33.240] O modo de caça é mais simples em funcionamento
+[00:13:33.240 -> 00:13:35.240] do que o modo de busca,
+[00:13:35.280 -> 00:13:37.280] pois ele possui somente 3 passos.
+[00:13:37.280 -> 00:13:40.280] O primeiro deles é atualizar a velocidade do gato
+[00:13:40.280 -> 00:13:42.280] para cada uma das dimensões,
+[00:13:42.280 -> 00:13:44.280] o que é feito por uma fórmula bem básica
+[00:13:44.280 -> 00:13:46.280] que também será dito mais à frente.
+[00:13:46.280 -> 00:13:50.280] Além disso, vai ser analisado se essa velocidade
+[00:13:50.280 -> 00:13:54.280] está entre limiar de velocidade máxima.
+[00:13:54.280 -> 00:13:56.280] No nosso caso, no nosso algoritmo,
+[00:13:56.280 -> 00:13:58.280] nós trabalhamos com esse limiar,
+[00:13:58.280 -> 00:14:00.280] visto que, se ultrapassámos ele,
+[00:14:00.280 -> 00:14:02.280] o gato pode passar muito espaço de busca
+[00:14:02.320 -> 00:14:05.320] e pode perder uma solução que seja muito boa.
+[00:14:05.320 -> 00:14:08.320] Então ele é definido pelo próprio programador
+[00:14:08.320 -> 00:14:12.320] a fim de manter mais controlado a busca do gato,
+[00:14:12.320 -> 00:14:14.320] tal qual é feito no PSO.
+[00:14:14.320 -> 00:14:17.320] E após isso, nós atualizamos a posição do gato
+[00:14:17.320 -> 00:14:19.320] levando em conta a velocidade,
+[00:14:19.320 -> 00:14:22.320] um melhor global encontrado e uma constante aceleração.
+[00:14:22.320 -> 00:14:24.320] Além disso, também é um fator aleatório,
+[00:14:24.320 -> 00:14:26.320] mas isso será mostrado mais à frente.
+[00:14:26.320 -> 00:14:28.320] Para que nós consigamos ter tanto busca
+[00:14:28.320 -> 00:14:30.320] quanto caça ao mesmo tempo,
+[00:14:30.360 -> 00:14:35.360] existe um parâmetro chamado Mixed Radio, ou MR,
+[00:14:35.360 -> 00:14:37.360] que é uma constante que define a proporção
+[00:14:37.360 -> 00:14:39.360] que um gato vai do modo de busca
+[00:14:39.360 -> 00:14:41.360] ao modo de caça em cada interação.
+[00:14:41.360 -> 00:14:44.360] Ele define que uma quantidade de gatos
+[00:14:44.360 -> 00:14:47.360] que nós temos no sistema vai caçar
+[00:14:47.360 -> 00:14:51.360] e outra não, somente vai buscar uma melhor posição.
+[00:14:51.360 -> 00:14:53.360] Isso deve ser um valor muito pequeno,
+[00:14:53.360 -> 00:14:56.360] pois, para fazer tanto referência à biologia
+[00:14:56.360 -> 00:14:59.360] em que há menos caça e, sim, há mais busca dos felinos,
+[00:14:59.400 -> 00:15:02.400] eles devem permitir a exploração,
+[00:15:02.400 -> 00:15:05.400] tanto quanto a explotação do espaço de busca,
+[00:15:05.400 -> 00:15:08.400] a fim de impedir com que tenhamos mínimos locais
+[00:15:08.400 -> 00:15:11.400] ou uma convergência prematura do algoritmo.
+[00:15:11.400 -> 00:15:12.400] Olá, meu nome é Caio,
+[00:15:12.400 -> 00:15:14.400] e eu vou apresentar um pouco mais
+[00:15:14.400 -> 00:15:16.400] sobre como o algoritmo funciona.
+[00:15:20.320 -> 00:15:21.320] A gente vai entrar na primeira parte
+[00:15:21.320 -> 00:15:23.320] do funcionamento matemático do algoritmo,
+[00:15:23.320 -> 00:15:25.320] que é chamado da Seeking Mode,
+[00:15:25.320 -> 00:15:27.320] o modo de busca.
+[00:15:27.320 -> 00:15:29.320] O comportamento foi inspirado na forma
+[00:15:29.360 -> 00:15:31.360] como que um gato observa o ambiente
+[00:15:31.360 -> 00:15:32.360] antes de agir.
+[00:15:32.360 -> 00:15:33.360] Quando o gato está parado,
+[00:15:33.360 -> 00:15:35.360] ele parece descansando,
+[00:15:35.360 -> 00:15:37.360] mas está atento ao que acontece ao redor dele.
+[00:15:37.360 -> 00:15:39.360] O algoritmo tenta reproduzir
+[00:15:39.360 -> 00:15:40.360] exatamente esse tipo de comportamento.
+[00:15:40.360 -> 00:15:42.360] Em vez de mover imediatamente
+[00:15:42.360 -> 00:15:43.360] o agente para outra posição,
+[00:15:43.360 -> 00:15:45.360] ele cria várias cópias da solução atual.
+[00:15:45.360 -> 00:15:47.360] Essas cópias representam diferentes
+[00:15:47.360 -> 00:15:48.360] possibilidades do movimento,
+[00:15:48.360 -> 00:15:50.360] como se o gato estivesse avaliando
+[00:15:50.360 -> 00:15:52.360] vários caminhos antes de tomar uma decisão.
+[00:15:52.360 -> 00:15:53.360] Em cada uma dessas cópias,
+[00:15:53.360 -> 00:15:55.360] apenas algumas variáveis de solução
+[00:15:55.360 -> 00:15:56.360] são modificadas.
+[00:15:56.360 -> 00:15:57.360] O parâmetro CDC
+[00:15:57.400 -> 00:15:59.400] determina quantas dimensões
+[00:15:59.400 -> 00:16:00.400] sofrerão a alteração,
+[00:16:00.400 -> 00:16:01.400] enquanto o SRD
+[00:16:01.400 -> 00:16:03.400] define o percentual máximo dessa mudança.
+[00:16:03.400 -> 00:16:05.400] A equação no centro do slide
+[00:16:05.400 -> 00:16:06.400] está representando
+[00:16:06.400 -> 00:16:08.400] uma alteração proposicional.
+[00:16:08.400 -> 00:16:10.400] Isso significa que uma posição nova
+[00:16:10.400 -> 00:16:11.400] será muito parecida com a atual,
+[00:16:11.400 -> 00:16:13.400] sofrendo apenas pequenas variações.
+[00:16:13.400 -> 00:16:15.400] Essa estratégia permite que o algoritmo
+[00:16:15.400 -> 00:16:16.400] explore cuidadosamente
+[00:16:16.400 -> 00:16:18.400] a região próxima da solução atual,
+[00:16:18.400 -> 00:16:19.400] aumentando a chance
+[00:16:19.400 -> 00:16:20.400] de encontrar uma solução melhor
+[00:16:20.400 -> 00:16:21.400] sem perder informações
+[00:16:21.400 -> 00:16:22.400] importantes de obtidas.
+[00:16:22.400 -> 00:16:24.400] Essa é a seleção por fitness.
+[00:16:24.400 -> 00:16:25.400] Depois que todas as soluções
+[00:16:25.400 -> 00:16:26.400] que os candidatos são criadas,
+[00:16:26.440 -> 00:16:27.440] o próximo passo do algoritmo
+[00:16:27.440 -> 00:16:28.440] é descobrir qual delas
+[00:16:28.440 -> 00:16:29.440] que é mais promissora.
+[00:16:29.440 -> 00:16:30.440] Para isso, o algoritmo
+[00:16:30.440 -> 00:16:32.440] calcula o fitness de cada candidato.
+[00:16:32.440 -> 00:16:33.440] O fitness é uma medida
+[00:16:33.440 -> 00:16:34.440] de que indicação com boa
+[00:16:34.440 -> 00:16:35.440] aquela solução
+[00:16:35.440 -> 00:16:36.440] é em relação a um problema
+[00:16:36.440 -> 00:16:37.440] que estamos tentando resolver.
+[00:16:37.440 -> 00:16:38.440] Em seguida,
+[00:16:38.440 -> 00:16:39.440] utiliza a fórmula
+[00:16:39.440 -> 00:16:40.440] apresentada no slide
+[00:16:40.440 -> 00:16:41.440] para calcular a probabilidade
+[00:16:41.440 -> 00:16:43.440] de cada candidato ser escolhido.
+[00:16:43.440 -> 00:16:44.440] O ponto importante
+[00:16:44.440 -> 00:16:45.440] é que esse escolho
+[00:16:45.440 -> 00:16:46.440] não é feito simplesmente
+[00:16:46.440 -> 00:16:47.440] selecionando a melhor solução.
+[00:16:47.440 -> 00:16:48.440] O algoritmo utiliza
+[00:16:48.440 -> 00:16:49.440] um método de seleção
+[00:16:49.440 -> 00:16:50.440] por boleta,
+[00:16:50.440 -> 00:16:51.440] em que seleções com melhor fitness
+[00:16:51.440 -> 00:16:52.440] possuem maior probabilidades
+[00:16:52.440 -> 00:16:53.440] de serem escolhidas,
+[00:16:53.440 -> 00:16:54.440] mas não são as únicas.
+[00:16:54.480 -> 00:16:55.480] Isso é essencialmente importante
+[00:16:55.480 -> 00:16:56.480] porque mantém a diversidade
+[00:16:56.480 -> 00:16:57.480] da população.
+[00:16:57.480 -> 00:16:58.480] Se sempre escolhíssemos
+[00:16:58.480 -> 00:16:59.480] apenas a melhor solução,
+[00:16:59.480 -> 00:17:00.480] o algoritmo poderia
+[00:17:00.480 -> 00:17:01.480] convertir muito cedo
+[00:17:01.480 -> 00:17:02.480] para um ótimo local
+[00:17:02.480 -> 00:17:03.480] e deixar de explorar regiões
+[00:17:03.480 -> 00:17:04.480] que poderiam conter
+[00:17:04.480 -> 00:17:05.480] soluções ainda melhores.
+[00:17:05.480 -> 00:17:06.480] Portanto, esse mecanismo
+[00:17:06.480 -> 00:17:07.480] cria um equilíbrio
+[00:17:07.480 -> 00:17:08.480] entre aproveitar boas soluções
+[00:17:08.480 -> 00:17:09.480] e continuar explorando
+[00:17:09.480 -> 00:17:10.480] novas possibilidades.
+[00:17:10.480 -> 00:17:11.480] Depois de terem como
+[00:17:11.480 -> 00:17:12.480] o algoritmo explora
+[00:17:12.480 -> 00:17:13.480] novas soluções,
+[00:17:13.480 -> 00:17:14.480] a gente vai conhecer
+[00:17:14.480 -> 00:17:15.480] o segundo comportamento
+[00:17:15.480 -> 00:17:16.480] do gato,
+[00:17:16.480 -> 00:17:17.480] que é chamado tracing mode
+[00:17:17.480 -> 00:17:18.480] ou modo de perseguição.
+[00:17:18.480 -> 00:17:19.480] Enquanto o psiqui mode
+[00:17:19.480 -> 00:17:20.480] o gato explora
+[00:17:20.480 -> 00:17:21.480] cuidadosamente
+[00:17:21.480 -> 00:17:22.480] o ambiente,
+[00:17:22.480 -> 00:17:23.480] no tracing mode,
+[00:17:23.520 -> 00:17:24.520] ele passa a perseguir
+[00:17:24.520 -> 00:17:25.520] a melhor solução encontrada
+[00:17:25.520 -> 00:17:26.520] pela população
+[00:17:26.520 -> 00:17:27.520] até aquele momento.
+[00:17:27.520 -> 00:17:28.520] Esse comportamento
+[00:17:28.520 -> 00:17:29.520] é muito parecido com
+[00:17:29.520 -> 00:17:30.520] o algoritmo particle
+[00:17:30.520 -> 00:17:31.520] sword optimization,
+[00:17:31.520 -> 00:17:32.520] que é o PSO.
+[00:17:32.520 -> 00:17:33.520] A primeira etapa
+[00:17:33.520 -> 00:17:34.520] consiste em autorizar
+[00:17:34.520 -> 00:17:35.520] a velocidade do gato
+[00:17:35.520 -> 00:17:36.520] utilizando essa equação.
+[00:17:36.520 -> 00:17:37.520] Podemos observar
+[00:17:37.520 -> 00:17:38.520] que essa velocidade
+[00:17:38.520 -> 00:17:39.520] depende de 4 elementos
+[00:17:39.520 -> 00:17:40.520] principais,
+[00:17:40.520 -> 00:17:41.520] a velocidade atual do gato,
+[00:17:41.520 -> 00:17:42.520] uma constante aceleração,
+[00:17:42.520 -> 00:17:43.520] número aleatório
+[00:17:43.520 -> 00:17:44.520] e a diferença
+[00:17:44.520 -> 00:17:45.520] entre a posição atual
+[00:17:45.520 -> 00:17:46.520] e a melhor posição global
+[00:17:46.520 -> 00:17:47.520] representada por XBEST.
+[00:17:47.520 -> 00:17:48.520] O fator aleatório
+[00:17:48.520 -> 00:17:49.520] é importante
+[00:17:49.520 -> 00:17:50.520] porque ele evita
+[00:17:50.520 -> 00:17:51.520] que todos os gatos movimentem
+[00:17:51.520 -> 00:17:52.520] exatamente da mesma forma,
+[00:17:52.560 -> 00:17:53.560] aumentando a diversidade
+[00:17:53.560 -> 00:17:54.560] de uma busca.
+[00:17:54.560 -> 00:17:55.560] Já a diversidade
+[00:17:55.560 -> 00:17:56.560] entre XBEST
+[00:17:56.560 -> 00:17:57.560] e a posição atual
+[00:17:57.560 -> 00:17:58.560] faz com que o gato
+[00:17:58.560 -> 00:17:59.560] seja naturalmente atraído
+[00:17:59.560 -> 00:18:00.560] para a melhor solução
+[00:18:00.560 -> 00:18:01.560] conhecida até aquele momento.
+[00:18:01.560 -> 00:18:02.560] Depois de calcular
+[00:18:02.560 -> 00:18:03.560] a nova velocidade,
+[00:18:03.560 -> 00:18:04.560] o algoritmo realiza
+[00:18:04.560 -> 00:18:05.560] a autorização
+[00:18:05.560 -> 00:18:06.560] da posição do gato.
+[00:18:06.560 -> 00:18:07.560] A autorização é bastante simples,
+[00:18:07.560 -> 00:18:08.560] basta somar a velocidade
+[00:18:08.560 -> 00:18:09.560] calculada da posição atual.
+[00:18:09.560 -> 00:18:10.560] Entretanto,
+[00:18:10.560 -> 00:18:11.560] antes desse movimento
+[00:18:11.560 -> 00:18:12.560] acontecer,
+[00:18:12.560 -> 00:18:13.560] existe uma etapa
+[00:18:13.560 -> 00:18:14.560] muito importante
+[00:18:14.560 -> 00:18:15.560] que é de controle.
+[00:18:15.560 -> 00:18:16.560] O algoritmo verifica
+[00:18:16.560 -> 00:18:17.560] se a velocidade calculada
+[00:18:17.560 -> 00:18:18.560] ultrapassou um limite máximo
+[00:18:18.560 -> 00:18:19.560] chamado Vmax.
+[00:18:19.560 -> 00:18:20.560] Caso esse limite
+[00:18:20.560 -> 00:18:21.560] seja excedido,
+[00:18:21.600 -> 00:18:22.600] a velocidade é reduzida
+[00:18:22.600 -> 00:18:23.600] para o valor máximo permitido.
+[00:18:24.600 -> 00:18:25.600] Esse controle impede
+[00:18:25.600 -> 00:18:26.600] que o gato faça
+[00:18:26.600 -> 00:18:27.600] movimentos muito grandes
+[00:18:27.600 -> 00:18:28.600] dentro do espaço de busca,
+[00:18:28.600 -> 00:18:29.600] evitando que ele
+[00:18:29.600 -> 00:18:30.600] ultrapasse as regiões promissoras
+[00:18:30.600 -> 00:18:31.600] e tornando a convergência
+[00:18:31.600 -> 00:18:32.600] do algoritmo
+[00:18:32.600 -> 00:18:33.600] muito mais estável.
+[00:18:33.600 -> 00:18:34.600] Como a gente já entendeu
+[00:18:34.600 -> 00:18:35.600] os dois moldes de funcionamento,
+[00:18:35.600 -> 00:18:36.600] a gente pode visualizar
+[00:18:36.600 -> 00:18:37.600] como o algoritmo
+[00:18:37.600 -> 00:18:38.600] opera do início ao fim.
+[00:18:38.600 -> 00:18:39.600] Primeiramente,
+[00:18:39.600 -> 00:18:40.600] são criados N gatos,
+[00:18:40.600 -> 00:18:41.600] distribuídos
+[00:18:41.600 -> 00:18:42.600] aleatorialmente
+[00:18:42.600 -> 00:18:43.600] no espaço de busca,
+[00:18:43.600 -> 00:18:44.600] cada um recebe
+[00:18:44.600 -> 00:18:45.600] uma posição inicial
+[00:18:45.600 -> 00:18:46.600] e uma velocidade
+[00:18:46.600 -> 00:18:47.600] também iniciada aleatorialmente.
+[00:18:47.600 -> 00:18:48.600] Em seguida,
+[00:18:48.600 -> 00:18:49.600] a gente define quais gatos
+[00:18:49.600 -> 00:18:50.600] irão iniciar
+[00:18:50.640 -> 00:18:51.640] e quais irão iniciar
+[00:18:51.640 -> 00:18:52.640] os moldes de perseguição.
+[00:18:52.640 -> 00:18:53.640] Essa distribuição
+[00:18:53.640 -> 00:18:54.640] é feita de acordo com
+[00:18:54.640 -> 00:18:55.640] um parâmetro chamado
+[00:18:55.640 -> 00:18:56.640] Mixer Ratio,
+[00:18:56.640 -> 00:18:57.640] ou simplesmente OMR.
+[00:18:57.640 -> 00:18:58.640] Na sequência,
+[00:18:58.640 -> 00:18:59.640] calculo seu fitness
+[00:18:59.640 -> 00:19:00.640] de todos os gatos
+[00:19:00.640 -> 00:19:01.640] e identifico se qual deles
+[00:19:01.640 -> 00:19:02.640] possui a melhor solução
+[00:19:02.640 -> 00:19:03.640] encontrada até que instante.
+[00:19:04.640 -> 00:19:05.640] Depois de isso,
+[00:19:05.640 -> 00:19:06.640] cada gato executa
+[00:19:06.640 -> 00:19:07.640] o comportamento
+[00:19:07.640 -> 00:19:08.640] correspondente a seu molde.
+[00:19:08.640 -> 00:19:09.640] Alguns exploram
+[00:19:09.640 -> 00:19:10.640] soluções próximas,
+[00:19:10.640 -> 00:19:11.640] utilizando o Trace Mode,
+[00:19:11.640 -> 00:19:12.640] enquanto outros
+[00:19:12.640 -> 00:19:13.640] caminham em direção
+[00:19:13.640 -> 00:19:14.640] ao melhor indivíduo
+[00:19:14.640 -> 00:19:15.640] utilizando o Trace Mode.
+[00:19:15.640 -> 00:19:16.640] Ao final da interação,
+[00:19:16.640 -> 00:19:17.640] os moldes são
+[00:19:17.640 -> 00:19:18.640] redistribuídos novamente,
+[00:19:18.640 -> 00:19:19.640] isso significa que um gato
+[00:19:19.680 -> 00:19:20.680] pode passar a perseguir
+[00:19:20.680 -> 00:19:21.680] e vice-versa.
+[00:19:21.680 -> 00:19:22.680] Esse ciclo é repetido
+[00:19:22.680 -> 00:19:23.680] constantemente
+[00:19:23.680 -> 00:19:24.680] até que esteja atingindo
+[00:19:24.680 -> 00:19:25.680] o critério de parada
+[00:19:25.680 -> 00:19:26.680] definido para o problema.
+[00:19:26.680 -> 00:19:27.680] Agora vamos para o
+[00:19:27.680 -> 00:19:28.680] pseudocódico.
+[00:19:28.680 -> 00:19:29.680] Esse slide
+[00:19:29.680 -> 00:19:30.680] deve estar resumindo
+[00:19:30.680 -> 00:19:31.680] como toda a lógica
+[00:19:31.680 -> 00:19:32.680] do algoritmo funciona.
+[00:19:32.680 -> 00:19:33.680] O processo,
+[00:19:33.680 -> 00:19:34.680] ele começa criando
+[00:19:34.680 -> 00:19:35.680] os gatos,
+[00:19:35.680 -> 00:19:36.680] inicializando suas posições
+[00:19:36.680 -> 00:19:37.680] e velocidades.
+[00:19:37.680 -> 00:19:38.680] Depois,
+[00:19:38.680 -> 00:19:39.680] cada gato recebe
+[00:19:39.680 -> 00:19:40.680] um estado inicial,
+[00:19:40.680 -> 00:19:41.680] indicando se ele executará
+[00:19:41.680 -> 00:19:42.680] o Seeking Mode
+[00:19:42.680 -> 00:19:43.680] ou Trace Mode.
+[00:19:43.680 -> 00:19:44.680] Em seguida,
+[00:19:44.680 -> 00:19:45.680] a gente inicia
+[00:19:45.680 -> 00:19:46.680] um laço de repetição
+[00:19:46.680 -> 00:19:47.680] que permanece ativo
+[00:19:47.680 -> 00:19:48.680] até que o critério
+[00:19:48.720 -> 00:19:49.720] de cada gato
+[00:19:49.720 -> 00:19:50.720] primeiro é calculado
+[00:19:50.720 -> 00:19:51.720] o fitness de todos os gatos.
+[00:19:51.720 -> 00:19:52.720] Em seguida,
+[00:19:52.720 -> 00:19:53.720] o algoritmo identifica
+[00:19:53.720 -> 00:19:54.720] e armazena a melhor solução
+[00:19:54.720 -> 00:19:55.720] encontrada.
+[00:19:55.720 -> 00:19:56.720] Depois,
+[00:19:56.720 -> 00:19:57.720] percorre toda a população
+[00:19:57.720 -> 00:19:58.720] executando um comportamento
+[00:19:58.720 -> 00:19:59.720] correspondente
+[00:19:59.720 -> 00:20:00.720] de cada gato,
+[00:20:00.720 -> 00:20:01.720] dependendo do modo atual.
+[00:20:01.720 -> 00:20:02.720] Ao final da interação,
+[00:20:02.720 -> 00:20:03.720] os estados dos gatos
+[00:20:03.720 -> 00:20:04.720] são autorizados novamente,
+[00:20:04.720 -> 00:20:05.720] de acordo com o parâmetro
+[00:20:05.720 -> 00:20:06.720] MR,
+[00:20:06.720 -> 00:20:07.720] iniciando um novo
+[00:20:07.720 -> 00:20:08.720] ciclo de busca.
+[00:20:08.720 -> 00:20:09.720] Esse processo continua
+[00:20:09.720 -> 00:20:10.720] até que o algoritmo
+[00:20:10.720 -> 00:20:11.720] encontre uma solução
+[00:20:11.720 -> 00:20:12.720] satisfatória
+[00:20:12.720 -> 00:20:13.720] ou atinge o número
+[00:20:13.720 -> 00:20:14.720] máximo de interações.
+[00:20:14.720 -> 00:20:15.720] A gente consegue perceber
+[00:20:15.720 -> 00:20:16.720] que o CatSwarp
+[00:20:16.720 -> 00:20:17.720] optimization alterna
+[00:20:17.760 -> 00:20:18.760] os comportamentos
+[00:20:18.760 -> 00:20:19.760] inspirados nos gatos.
+[00:20:19.760 -> 00:20:20.760] A exploração cuidadosa
+[00:20:20.760 -> 00:20:21.760] do ambiente,
+[00:20:21.760 -> 00:20:22.760] representada pelo
+[00:20:22.760 -> 00:20:23.760] sync mode,
+[00:20:23.760 -> 00:20:24.760] é a perseguição
+[00:20:24.760 -> 00:20:25.760] da melhor solução
+[00:20:25.760 -> 00:20:26.760] representada pelo
+[00:20:26.760 -> 00:20:27.760] terceim mode.
+[00:20:27.760 -> 00:20:28.760] Essa combinação
+[00:20:28.760 -> 00:20:29.760] entre exploração
+[00:20:29.760 -> 00:20:30.760] e intensificação
+[00:20:30.760 -> 00:20:31.760] é justamente o que torna
+[00:20:31.760 -> 00:20:32.760] o algoritmo eficiente
+[00:20:32.760 -> 00:20:33.760] para resolver direto
+[00:20:33.760 -> 00:20:34.760] o problema de otimização,
+[00:20:34.760 -> 00:20:35.760] pois ele permite que
+[00:20:35.760 -> 00:20:36.760] explorar algumas regiões
+[00:20:36.760 -> 00:20:37.760] de espaço de busca
+[00:20:37.760 -> 00:20:38.760] sem deixar de aproveitar
+[00:20:38.760 -> 00:20:39.760] as melhores soluções
+[00:20:39.760 -> 00:20:40.760] já encontradas.
+[00:20:40.760 -> 00:20:41.760] Agora que a gente entendeu
+[00:20:41.760 -> 00:20:42.760] como o algoritmo funciona,
+[00:20:42.760 -> 00:20:43.760] o Vinicius vai apresentar
+[00:20:43.760 -> 00:20:44.760] agora algumas aplicações
+[00:20:44.760 -> 00:20:45.760] práticas do CSO
+[00:20:45.760 -> 00:20:46.760] e compará-lo
+[00:20:46.760 -> 00:20:47.760] com o PSO.
+[00:20:47.760 -> 00:20:48.760] Agora eu vou explicar
+[00:20:48.760 -> 00:20:49.760] um pouquinho
+[00:20:49.760 -> 00:20:50.760] sobre os resultados
+[00:20:50.760 -> 00:20:52.760] experimentais do CSO.
+[00:20:52.760 -> 00:20:54.760] Como a gente já viu
+[00:20:54.760 -> 00:20:56.760] como o algoritmo funciona,
+[00:20:56.760 -> 00:20:57.760] a gente vai ver
+[00:20:57.760 -> 00:20:58.760] se os resultados
+[00:20:58.760 -> 00:21:01.760] realmente cumprem o que prometem.
+[00:21:01.760 -> 00:21:03.760] Os autores escolheram
+[00:21:03.760 -> 00:21:05.760] comparar justamente com o PSO,
+[00:21:05.760 -> 00:21:06.760] que é o algoritmo
+[00:21:06.760 -> 00:21:08.760] que o CSO mais se aproxima
+[00:21:08.760 -> 00:21:10.760] em termos conceituais,
+[00:21:10.760 -> 00:21:12.760] e também a variante do PSO
+[00:21:12.760 -> 00:21:13.760] com fator de peso,
+[00:21:13.760 -> 00:21:15.760] que é considerada melhor
+[00:21:15.760 -> 00:21:17.760] do PSO original.
+[00:21:17.760 -> 00:21:18.760] E a métrica avaliada
+[00:21:18.760 -> 00:21:20.760] é o valor de fitness
+[00:21:20.760 -> 00:21:21.760] ao longo das iterações
+[00:21:21.760 -> 00:21:23.760] nas funções.
+[00:21:23.760 -> 00:21:24.760] Bom, o único gráfico
+[00:21:24.760 -> 00:21:26.760] que tem no Nortiga
+[00:21:26.760 -> 00:21:28.760] é da função de Rosenbrock,
+[00:21:28.760 -> 00:21:30.760] que é uma função feita
+[00:21:30.760 -> 00:21:32.760] realmente para avaliar
+[00:21:32.760 -> 00:21:35.760] problemas de otimização.
+[00:21:35.760 -> 00:21:38.760] E, no caso,
+[00:21:38.760 -> 00:21:40.760] ela tem um valor ideal
+[00:21:40.760 -> 00:21:42.760] em que todas as coordenadas são 1,
+[00:21:42.760 -> 00:21:43.760] que é um problema
+[00:21:43.760 -> 00:21:45.760] de minimização,
+[00:21:45.760 -> 00:21:47.760] onde o valor mínimo
+[00:21:47.760 -> 00:21:49.760] está onde todas as coordenadas são 1.
+[00:21:49.760 -> 00:21:52.760] E, bom, não vou entrar muito
+[00:21:52.760 -> 00:21:54.760] em detalhes porque ele é difícil
+[00:21:54.760 -> 00:21:57.760] de você ter um bom resultado,
+[00:21:57.760 -> 00:21:59.760] mas ele é e é usado
+[00:21:59.760 -> 00:22:02.760] para fazer esse benchmarking
+[00:22:02.760 -> 00:22:04.760] de potência de 10.
+[00:22:04.760 -> 00:22:06.760] Então, a diferença é bem maior
+[00:22:06.760 -> 00:22:08.760] do que parece à primeira vista.
+[00:22:08.760 -> 00:22:11.760] Então, você vê que
+[00:22:11.760 -> 00:22:12.760] na linha verde
+[00:22:12.760 -> 00:22:13.760] é onde a gente está
+[00:22:13.760 -> 00:22:15.760] representando o CSO,
+[00:22:15.760 -> 00:22:18.760] benchmark de otimização.
+[00:22:18.760 -> 00:22:20.760] Então, os autores dizem
+[00:22:20.760 -> 00:22:22.760] que foi por limite de espaço
+[00:22:22.760 -> 00:22:24.760] do artigo que eles fizeram
+[00:22:24.760 -> 00:22:25.760] esse único gráfico aqui
+[00:22:25.760 -> 00:22:27.760] com essa função.
+[00:22:27.760 -> 00:22:29.760] E, bom, você for reparar que
+[00:22:29.760 -> 00:22:32.760] no eixo vertical, o eixo y,
+[00:22:32.760 -> 00:22:33.760] você vai ver que ele está
+[00:22:33.760 -> 00:22:34.760] em escala logarítmica.
+[00:22:34.760 -> 00:22:37.760] Então, cada ponto aqui
+[00:22:37.760 -> 00:22:40.760] na verdade é uma grandeza,
+[00:22:40.760 -> 00:22:41.760] um nível de grandeza,
+[00:22:41.760 -> 00:22:43.760] porque você está falando em...
+[00:22:43.760 -> 00:22:45.760] Então, o CSO ele despenca
+[00:22:45.760 -> 00:22:47.760] de 10 elevado a 8
+[00:22:47.760 -> 00:22:48.760] para 10 elevado a 2
+[00:22:48.760 -> 00:22:50.760] em relativamente poucas iterações,
+[00:22:50.760 -> 00:22:53.760] ali menos de 400 iterações,
+[00:22:53.760 -> 00:22:57.760] enquanto o PSO com o fator de peso,
+[00:22:57.760 -> 00:23:00.760] que é esse PSO com o WF,
+[00:23:00.760 -> 00:23:03.760] ele, representado pela cor azul,
+[00:23:03.760 -> 00:23:05.760] ele só vai convergir ali
+[00:23:05.760 -> 00:23:09.760] para 10 elevado a 2, mais ou menos,
+[00:23:09.760 -> 00:23:12.760] com mais de 1.500 iterações.
+[00:23:12.760 -> 00:23:15.760] E já o PSO puro, ele fica estagnado
+[00:23:15.760 -> 00:23:18.760] em 10 elevado a 9
+[00:23:18.760 -> 00:23:20.760] por todas as 2.000 iterações
+[00:23:20.760 -> 00:23:22.760] das quais ele passou.
+[00:23:22.760 -> 00:23:25.760] Bom, então o artigo com esse gráfico
+[00:23:25.760 -> 00:23:27.760] ele afirma que foi superior,
+[00:23:27.760 -> 00:23:29.760] o CSO foi superior ao PSO
+[00:23:29.760 -> 00:23:31.760] e ao PSO com fator de peso,
+[00:23:31.760 -> 00:23:33.760] mas não só na função de Rosenbrock.
+[00:23:33.760 -> 00:23:34.760] Como eles disseram,
+[00:23:34.760 -> 00:23:36.760] não teve espaço no artigo,
+[00:23:36.760 -> 00:23:38.760] mas em todas as 6 funções
+[00:23:38.760 -> 00:23:40.760] nas quais eles testaram,
+[00:23:40.760 -> 00:23:44.760] o CSO foi superior ao PSO
+[00:23:44.760 -> 00:23:46.760] e ao PSO com fator de peso.
+[00:23:46.760 -> 00:23:48.760] E o principal ganho foi nessa
+[00:23:48.760 -> 00:23:49.760] velocidade de convergência,
+[00:23:49.760 -> 00:23:52.760] em que em muito menos iterações
+[00:23:52.760 -> 00:23:54.760] o CSO chega a convergir
+[00:23:54.760 -> 00:23:56.760] para um valor de fitness
+[00:23:56.760 -> 00:23:58.760] perto do ideal.
+[00:23:58.760 -> 00:24:00.760] Mais um ponto de atenção aqui
+[00:24:00.760 -> 00:24:04.760] é que o artigo não cita pontos fracos,
+[00:24:04.760 -> 00:24:06.760] não cita situações em que
+[00:24:06.760 -> 00:24:10.760] os outros algoritmos de otimização serão melhores.
+[00:24:10.760 -> 00:24:16.100] Então, fazer uma comparação aqui mais conceitual
+[00:24:16.100 -> 00:24:18.100] e falar por que o CSO se sai melhor
+[00:24:18.100 -> 00:24:21.100] nessas 6 funções e na de Rosenbrock.
+[00:24:21.100 -> 00:24:25.100] Bom, o que acontece é que no PSO
+[00:24:25.100 -> 00:24:27.100] todas as partículas sempre se movem
+[00:24:27.100 -> 00:24:29.100] em direção ao melhor global,
+[00:24:29.100 -> 00:24:34.100] então é puramente o comportamento de explotação.
+[00:24:34.100 -> 00:24:39.100] Então, quando você vai ver o CSO,
+[00:24:39.100 -> 00:24:42.100] ele é equivalente, em termos do PSO,
+[00:24:42.100 -> 00:24:45.100] ao comportamento de perseguição,
+[00:24:45.100 -> 00:24:47.100] que é buscar o melhor global.
+[00:24:47.100 -> 00:24:49.100] Então ele não tem a parte de exploração
+[00:24:49.100 -> 00:24:54.100] que tem o CSO, que é o comportamento da busca.
+[00:24:54.100 -> 00:24:58.100] Então, dependendo do MR,
+[00:24:58.100 -> 00:25:00.100] que é aquele parâmetro utilizado,
+[00:25:00.100 -> 00:25:03.100] que os colegas já explicaram,
+[00:25:03.100 -> 00:25:07.100] vai alterar esses dois comportamentos,
+[00:25:07.100 -> 00:25:09.100] enquanto o PSO é unicamente a explotação,
+[00:25:09.100 -> 00:25:13.100] unicamente equivalente à perseguição do CSO.
+[00:25:13.100 -> 00:25:17.100] Então, como o artigo cita que o MR tem que ser um valor pequeno,
+[00:25:17.100 -> 00:25:21.100] o CSO mantém a maior parte da população explorando localmente
+[00:25:21.100 -> 00:25:24.100] e só uma fração persegue o melhor global.
+[00:25:24.100 -> 00:25:27.100] Então, na teoria é justamente por isso
+[00:25:27.100 -> 00:25:30.100] que ele equilibra melhor a exploração e a explotação.
+[00:25:30.100 -> 00:25:33.100] E explica por que nos gráficos anteriores
+[00:25:33.100 -> 00:25:36.100] o CSO tem uma convergência muito mais rápida.
+[00:25:36.100 -> 00:25:42.500] Então, algumas limitações aqui do algoritmo
+[00:25:42.500 -> 00:25:45.500] é que, primeiro, são bem mais parâmetros.
+[00:25:45.500 -> 00:25:47.500] Então, a gente tem aqui cinco parâmetros
+[00:25:47.500 -> 00:25:50.500] contra dois ou três do PSO
+[00:25:50.500 -> 00:25:54.500] e um ajuste fino que é mais trabalhoso por conta disso.
+[00:25:54.500 -> 00:25:55.500] Você tem mais parâmetros,
+[00:25:55.500 -> 00:25:57.500] você tem que ficar testando mais valores
+[00:25:57.500 -> 00:25:59.500] e isso é mais trabalhoso,
+[00:25:59.500 -> 00:26:01.500] tanto se você for fazer na mão,
+[00:26:01.500 -> 00:26:07.500] se você utilizar outras formas de otimizar esses parâmetros.
+[00:26:07.500 -> 00:26:11.500] E o MR também fala que deve ser um valor pequeno,
+[00:26:11.500 -> 00:26:13.500] a tiny value,
+[00:26:13.500 -> 00:26:17.500] mas ele não explica exatamente qual a grandeza,
+[00:26:17.500 -> 00:26:19.500] qual o número, não fala nada.
+[00:26:19.500 -> 00:26:24.500] Outra situação, outra coisa que deve se atentar nesse artigo
+[00:26:24.500 -> 00:26:27.500] é que ele não faz autocrítica, como já disse,
+[00:26:27.500 -> 00:26:30.500] ele só apresenta resultados favoráveis ao próprio algoritmo,
+[00:26:30.500 -> 00:26:33.500] que não é exatamente uma boa prática.
+[00:26:33.500 -> 00:26:38.500] E essa observação sobre a quantidade de parâmetros
+[00:26:38.500 -> 00:26:40.500] é um consenso da literatura, que veio depois
+[00:26:40.500 -> 00:26:44.500] de outros artigos da literatura
+[00:26:44.500 -> 00:26:47.500] que falaram sobre o CSO, que fizeram mais testes.
+[00:26:47.500 -> 00:26:51.500] Eles basicamente têm consenso sobre isso,
+[00:26:51.500 -> 00:26:56.500] que muitos parâmetros é algo ruim, negativo.
+[00:26:57.500 -> 00:27:01.500] Também é bom dizer que esse artigo não entra muito
+[00:27:01.500 -> 00:27:04.500] nas aplicações práticas que vão ter depois.
+[00:27:04.500 -> 00:27:09.500] Na literatura, a gente vê aplicações do CSO
+[00:27:09.500 -> 00:27:12.500] em problemas de clustering, situações de robótica,
+[00:27:12.500 -> 00:27:14.500] seleção de características,
+[00:27:14.500 -> 00:27:16.500] e nada disso está nesse artigo,
+[00:27:16.500 -> 00:27:19.500] são trabalhos posteriores que usaram o algoritmo do paper.
+[00:27:19.500 -> 00:27:26.500] Concluindo, o CSO mostra como esses comportamentos naturais
+[00:27:26.500 -> 00:27:31.500] eles podem traduzir em estratégias boas de otimização,
+[00:27:31.500 -> 00:27:35.500] como a gente vê em toda a parte de inteligência coletiva
+[00:27:35.500 -> 00:27:37.500] e de computação bio-inspirada.
+[00:27:37.500 -> 00:27:42.500] E esses dois comportamentos do gato, de perseguição e busca,
+[00:27:42.500 -> 00:27:47.500] são suficientes para você ter bons resultados.
+[00:27:47.500 -> 00:27:52.500] Então, o CSO é um bom exemplo de por que a gente deve seguir
+[00:27:53.500 -> 00:28:00.500] essas estratégias de meteorísticas baseadas
+[00:28:00.500 -> 00:28:03.500] na inteligência de enxames na computação bio-inspirada
+[00:28:03.500 -> 00:28:06.500] e que isso pode trazer grandes resultados.
+[00:28:06.500 -> 00:28:09.500] Então, para encerrar, muito obrigado pela atenção de todos.
